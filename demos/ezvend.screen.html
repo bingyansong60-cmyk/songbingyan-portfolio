@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>EZvend E-Wallet</title>
+  <style>
+    :root{
+      --primary:#0865FE;
+      --primary-disabled:rgba(8,101,254,.40);
+      --success:#08BE75;
+      --success-bg:rgba(8,190,117,.08);
+      --danger:#F03E3E;
+      --danger-bg:rgba(240,62,62,.08);
+      --warning:#F69900;
+      --warning-bg:rgba(246,153,0,.08);
+      --text-1:#0A1317;
+      --text-2:#5D6C7B;
+      --text-3:#A2A7B0;
+      --border:#DDE2E8;
+      --input:#FAFAFA;
+      --bg:#F7F7F7;
+      --white:#FFFFFF;
+      --shadow:0 8px 24px rgba(10,19,23,.035);
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      min-height:100%;
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      color:var(--text-1);
+      background:#EEF1F5;
+    }
+    button,input{font:inherit}
+    button{border:0;cursor:pointer}
+    .stage{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .phone{
+      position:relative;
+      width:375px;
+      height:812px;
+      overflow:hidden;
+      background:var(--white);
+      box-shadow:0 20px 60px rgba(10,19,23,.16);
+    }
+
+    /* iOS status + home */
+    .status-bar{
+      position:absolute;
+      top:0;left:0;right:0;
+      height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 22px 0 44px;
+      z-index:10;
+      background:var(--white);
+      font-size:17px;
+      font-weight:650;
+      letter-spacing:-.2px;
+    }
+    .status-icons{display:flex;align-items:center;gap:7px}
+    .signal{display:flex;align-items:flex-end;gap:2px;height:13px}
+    .signal i{display:block;width:3px;background:var(--text-1);border-radius:2px}
+    .signal i:nth-child(1){height:5px}
+    .signal i:nth-child(2){height:8px}
+    .signal i:nth-child(3){height:11px}
+    .signal i:nth-child(4){height:13px}
+    .wifi{font-size:14px;line-height:1}
+    .battery{
+      width:27px;height:13px;border:1.5px solid var(--text-1);
+      border-radius:4px;position:relative;padding:1.5px;
+    }
+    .battery:after{
+      content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;
+      background:var(--text-1);border-radius:0 2px 2px 0;
+    }
+    .battery-fill{height:100%;width:88%;background:var(--text-1);border-radius:2px}
+    .home-indicator{
+      position:absolute;left:50%;bottom:9px;transform:translateX(-50%);
+      width:134px;height:5px;border-radius:100px;background:var(--text-1);
+      z-index:30;
+    }
+
+    /* Shared screen */
+    .screen{
+      position:absolute;
+      inset:44px 0 0;
+      display:none;
+      flex-direction:column;
+      background:var(--white);
+    }
+    .screen.active{display:flex}
+    .nav-header{
+      height:44px;
+      display:flex;
+      align-items:center;
+      padding:0 12px;
+      gap:12px;
+      flex:0 0 auto;
+    }
+    .back{
+      width:20px;height:20px;background:transparent;padding:0;
+      display:grid;place-items:center;color:var(--text-1);
+    }
+    .back svg{width:20px;height:20px}
+    .title{
+      margin:0;
+      font-size:18px;
+      line-height:normal;
+      font-weight:500;
+      letter-spacing:-.2px;
+    }
+    .body{
+      flex:1;
+      overflow:auto;
+      padding:24px 20px 88px;
+      scrollbar-width:none;
+    }
+    .body::-webkit-scrollbar{display:none}
+    .card{
+      border:1px solid var(--border);
+      background:var(--white);
+      border-radius:14px;
+    }
+    .primary-button{
+      width:100%;
+      height:50px;
+      border-radius:100px;
+      color:#fff;
+      background:var(--primary);
+      font-size:16px;
+      font-weight:500;
+    }
+    .primary-button:active{transform:scale(.99)}
+    .primary-button:disabled{
+      background:var(--primary-disabled);
+      cursor:not-allowed;
+    }
+    .text-button{
+      background:transparent;
+      color:var(--primary);
+      font-size:14px;
+      font-weight:500;
+    }
+
+    /* Overview */
+    .wallet-summary{
+      padding:20px;
+      margin-top:0;
+    }
+    .summary-label{
+      font-size:14px;
+      color:var(--text-2);
+      font-weight:500;
+    }
+    .total{
+      margin-top:8px;
+      font-size:36px;
+      line-height:1.15;
+      font-weight:600;
+      letter-spacing:-.8px;
+    }
+    .balance-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px 16px;
+      margin-top:26px;
+      padding-top:20px;
+      border-top:1px solid var(--border);
+    }
+    .balance-item:last-child{grid-column:1/-1}
+    .balance-name{
+      font-size:12px;color:var(--text-2);line-height:1.4;
+    }
+    .balance-value{
+      margin-top:5px;
+      font-size:16px;font-weight:600;
+    }
+    .balance-value.pending{color:var(--warning)}
+    .overview-actions{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      margin-top:28px;
+    }
+    .outline-button{
+      width:100%;height:50px;border-radius:100px;
+      border:1px solid var(--primary);
+      background:#fff;color:var(--primary);
+      font-size:16px;font-weight:500;
+    }
+
+    /* Withdraw */
+    .bank-card{
+      height:74px;
+      display:flex;
+      align-items:center;
+      padding:0 16px;
+      gap:12px;
+      background:var(--input);
+      border:1px solid var(--border);
+      border-radius:14px;
+    }
+    .bank-icon{
+      width:40px;height:40px;border-radius:10px;
+      display:grid;place-items:center;
+      background:var(--primary);
+      color:#fff;
+      flex:0 0 auto;
+    }
+    .bank-icon svg{width:24px;height:24px}
+    .bank-name{font-size:14px;font-weight:600}
+    .bank-number{font-size:10px;color:var(--text-2);margin-top:6px}
+    .amount-area{margin-top:32px}
+    .field-label{font-size:14px;color:var(--text-2);font-weight:500}
+    .money-row{
+      height:70px;
+      display:flex;
+      align-items:center;
+      border-bottom:1px solid var(--border);
+    }
+    .currency{
+      font-size:36px;font-weight:600;line-height:1;
+      margin-right:10px;
+    }
+    .money-input{
+      width:100%;border:0;outline:none;background:transparent;
+      font-size:36px;font-weight:600;color:var(--text-1);
+      padding:0;
+    }
+    .available-line{
+      margin-top:30px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-size:13px;color:var(--text-2);
+    }
+    .withdraw-actions{margin-top:32px}
+    .record-link{
+      display:block;
+      margin:16px auto 0;
+    }
+
+    /* Transaction */
+    .transaction-screen{background:var(--bg)}
+    .transaction-screen .nav-header{background:var(--white)}
+    .transaction-body{
+      padding:20px 15px 90px;
+    }
+    .filters{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-bottom:12px;
+    }
+    .filter-button{
+      height:40px;
+      border:1px solid var(--border);
+      background:var(--white);
+      border-radius:10px;
+      padding:0 12px;
+      display:flex;align-items:center;justify-content:space-between;
+      color:var(--text-2);
+      font-size:12px;
+      min-width:0;
+    }
+    .filter-button span{
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
+    .filter-button svg{width:14px;height:14px;flex:0 0 auto}
+    .timezone{
+      font-size:11px;
+      line-height:1.5;
+      color:var(--text-3);
+      padding:0 3px 12px;
+    }
+    .transaction-list{display:flex;flex-direction:column;gap:10px}
+    .transaction-card{
+      min-height:91px;
+      border-radius:14px;
+      padding:14px 14px 13px;
+      background:var(--white);
+      box-shadow:var(--shadow);
+    }
+    .transaction-top{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .transaction-date{
+      font-size:11px;color:var(--text-3);
+    }
+    .transaction-title{
+      margin-top:6px;
+      font-size:14px;
+      line-height:1.3;
+      font-weight:600;
+    }
+    .transaction-id{
+      margin-top:5px;
+      font-size:10px;
+      color:var(--text-2);
+    }
+    .transaction-amount{
+      margin-top:18px;
+      font-size:14px;
+      font-weight:600;
+      white-space:nowrap;
+    }
+    .positive{color:var(--success)}
+    .negative{color:var(--danger)}
+    .empty{
+      display:none;
+      padding:70px 20px;
+      text-align:center;
+      color:var(--text-2);
+      font-size:13px;
+    }
+    .empty.show{display:block}
+    .bottom-nav{
+      position:absolute;
+      left:0;right:0;bottom:0;
+      height:72px;
+      padding-bottom:15px;
+      background:rgba(255,255,255,.96);
+      border-top:1px solid var(--border);
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      z-index:8;
+    }
+    .nav-item{
+      background:transparent;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      color:var(--text-3);
+      font-size:10px;
+    }
+    .nav-item.active{color:var(--text-1)}
+    .nav-item svg{width:20px;height:20px;stroke:currentColor}
+    .nav-indicator{
+      position:absolute;top:0;height:2px;width:33.33%;
+      background:var(--text-1);right:0;
+    }
+
+    /* Bottom sheets */
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(10,19,23,.38);
+      z-index:50;
+      opacity:0;
+      pointer-events:none;
+      transition:.2s ease;
+    }
+    .overlay.show{opacity:1;pointer-events:auto}
+    .sheet{
+      position:absolute;
+      left:15px;right:15px;bottom:28px;
+      background:#fff;
+      border-radius:14px;
+      overflow:hidden;
+      z-index:60;
+      transform:translateY(120%);
+      transition:.22s ease;
+    }
+    .sheet.show{transform:translateY(0)}
+    .sheet-title{
+      padding:16px 14px 10px;
+      font-size:14px;
+      font-weight:600;
+    }
+    .sheet-option{
+      width:100%;
+      min-height:47px;
+      padding:0 14px;
+      background:#fff;
+      border-top:1px solid var(--border);
+      text-align:left;
+      color:var(--text-1);
+      font-size:13px;
+    }
+    .sheet-option.selected{color:var(--primary);font-weight:600}
+    .sheet-cancel{
+      width:100%;
+      min-height:50px;
+      background:#fff;
+      border-top:8px solid var(--bg);
+      color:var(--text-2);
+      font-size:13px;
+    }
+    .modal{
+      position:absolute;
+      top:50%;left:20px;right:20px;
+      transform:translateY(-48%) scale(.97);
+      opacity:0;pointer-events:none;
+      z-index:70;
+      background:#fff;
+      border-radius:14px;
+      padding:18px 14px 14px;
+      transition:.2s ease;
+    }
+    .modal.show{
+      opacity:1;pointer-events:auto;
+      transform:translateY(-50%) scale(1);
+    }
+    .modal-title{
+      margin:0 0 18px;
+      font-size:16px;font-weight:600;text-align:center;
+    }
+    .date-fields{
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    }
+    .date-fields label{
+      font-size:11px;color:var(--text-2);
+    }
+    .date-fields input{
+      width:100%;
+      height:40px;
+      margin-top:6px;
+      padding:0 8px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:var(--input);
+      color:var(--text-1);
+      font-size:11px;
+    }
+    .date-note{
+      margin-top:10px;
+      font-size:10px;color:var(--text-3);
+    }
+    .modal-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:16px;
+    }
+    .modal-actions button{
+      height:40px;border-radius:8px;font-size:13px;
+    }
+    .cancel-btn{background:var(--bg);color:var(--text-2)}
+    .confirm-btn{background:var(--text-1);color:#fff}
+    .toast{
+      position:absolute;
+      left:50%;bottom:85px;
+      transform:translate(-50%,15px);
+      opacity:0;
+      pointer-events:none;
+      background:rgba(10,19,23,.92);
+      color:#fff;
+      border-radius:8px;
+      padding:10px 13px;
+      font-size:12px;
+      white-space:nowrap;
+      z-index:100;
+      transition:.2s ease;
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    @media(max-width:440px){
+      .stage{padding:0;background:#fff}
+      .phone{width:100vw;height:100vh;box-shadow:none}
+    }
+  
+html,body{margin:0;overflow:hidden}
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="phone">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-icons">
+        <span class="signal"><i></i><i></i><i></i><i></i></span>
+        <span class="wifi">◒</span>
+        <span class="battery"><i class="battery-fill"></i></span>
+      </div>
+    </div>
+
+    <!-- E-Wallet Overview -->
+    <section class="screen active" id="screen-overview">
+      <header class="nav-header">
+        <button class="back" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+        <h1 class="title">E-Wallet</h1>
+      </header>
+
+      <div class="body">
+        <article class="card wallet-summary">
+          <div class="summary-label">Total Wallet Balance</div>
+          <div class="total">$1,268.50</div>
+
+          <div class="balance-grid">
+            <div class="balance-item">
+              <div class="balance-name">Available Balance</div>
+              <div class="balance-value">$27.72</div>
+            </div>
+            <div class="balance-item">
+              <div class="balance-name">Pending Settlement</div>
+              <div class="balance-value pending">$326.20</div>
+            </div>
+            <div class="balance-item">
+              <div class="balance-name">Frozen Funds</div>
+              <div class="balance-value">$50.00</div>
+            </div>
+          </div>
+        </article>
+
+        <div class="overview-actions">
+          <button class="primary-button" data-go="withdraw">Withdraw</button>
+          <button class="outline-button" data-go="transaction">Transaction</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Withdraw -->
+    <section class="screen" id="screen-withdraw">
+      <header class="nav-header">
+        <button class="back" data-go="overview" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+        <h1 class="title">Withdraw</h1>
+      </header>
+
+      <div class="body">
+        <article class="bank-card">
+          <div class="bank-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3.5" y="5" width="17" height="14" rx="2.5"/>
+              <path d="M3.5 9h17M7 15h4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="bank-name">Bank Transfer</div>
+            <div class="bank-number">Bank Account ****1234</div>
+          </div>
+        </article>
+
+        <section class="amount-area">
+          <div class="field-label">Amount</div>
+          <div class="money-row">
+            <span class="currency">$</span>
+            <input class="money-input" id="withdrawAmount" inputmode="decimal" placeholder="0.00" />
+          </div>
+          <div class="available-line">
+            <span>Available Balance: $27.72</span>
+            <button class="text-button" id="withdrawAll">Withdraw All</button>
+          </div>
+        </section>
+
+        <div class="withdraw-actions">
+          <button class="primary-button" id="withdrawButton" disabled>Withdraw</button>
+          <button class="text-button record-link">Withdraw Record</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transaction records -->
+    <section class="screen transaction-screen" id="screen-transaction">
+      <header class="nav-header">
+        <button class="back" data-go="overview" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+        <h1 class="title">Transaction Records</h1>
+      </header>
+
+      <div class="body transaction-body">
+        <div class="filters">
+          <button class="filter-button" id="dateFilter">
+            <span id="dateFilterLabel">Date Range</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="m7 10 5 5 5-5"/>
+            </svg>
+          </button>
+          <button class="filter-button" id="typeFilter">
+            <span id="typeFilterLabel">All Type</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="m7 10 5 5 5-5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="timezone">
+          Transaction time is displayed according to the time zone currently used by the app.
+        </div>
+
+        <div class="transaction-list" id="transactionList"></div>
+        <div class="empty" id="emptyState">No transaction records</div>
+      </div>
+
+      <nav class="bottom-nav">
+        <span class="nav-indicator"></span>
+        <button class="nav-item" data-go="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
+            <path d="M4 10.5 12 4l8 6.5V20H4z"/>
+          </svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-go="withdraw">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
+            <rect x="3" y="5" width="18" height="14" rx="3"/>
+            <path d="M3 10h18M16 15h2"/>
+          </svg>
+          <span>Payout</span>
+        </button>
+        <button class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
+            <path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3"/>
+          </svg>
+          <span>Transaction</span>
+        </button>
+      </nav>
+    </section>
+
+    <div class="overlay" id="overlay"></div>
+
+    <section class="sheet" id="dateSheet">
+      <div class="sheet-title">Select Date Range</div>
+      <button class="sheet-option" data-date="Today">Today</button>
+      <button class="sheet-option" data-date="Yesterday">Yesterday</button>
+      <button class="sheet-option" data-date="Last 7 Days">Last 7 Days</button>
+      <button class="sheet-option" data-date="Last 30 Days">Last 30 Days</button>
+      <button class="sheet-option" data-date="Custom Range">Custom Range</button>
+      <button class="sheet-cancel" data-close>Cancel</button>
+    </section>
+
+    <section class="sheet" id="typeSheet">
+      <div class="sheet-title">Select Transaction Type</div>
+      <button class="sheet-option selected" data-type="All Type">All Type</button>
+      <button class="sheet-option" data-type="Order Settlement Income">Order Settlement Income</button>
+      <button class="sheet-option" data-type="Platform Commission Deduction">Platform Commission Deduction</button>
+      <button class="sheet-option" data-type="Affiliate Influencer Commission">Affiliate Influencer Commission</button>
+      <button class="sheet-option" data-type="Refund Reverse">Refund Reverse</button>
+      <button class="sheet-option" data-type="Withdrawal Deduction">Withdrawal Deduction</button>
+      <button class="sheet-option" data-type="Penalty & Fine">Penalty & Fine</button>
+      <button class="sheet-cancel" data-close>Cancel</button>
+    </section>
+
+    <section class="modal" id="customModal">
+      <h2 class="modal-title">Custom Date Range</h2>
+      <div class="date-fields">
+        <label>
+          Start Date
+          <input type="date" id="startDate" value="2026-07-01" />
+        </label>
+        <label>
+          End Date
+          <input type="date" id="endDate" value="2026-07-16" />
+        </label>
+      </div>
+      <div class="date-note">Maximum selectable range: 6 months.</div>
+      <div class="modal-actions">
+        <button class="cancel-btn" data-close>Cancel</button>
+        <button class="confirm-btn" id="confirmDate">Confirm</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+    <div class="home-indicator"></div>
+  </section>
+</main>
+
+<script>
+  const screens = [...document.querySelectorAll('.screen')];
+
+  function go(screen){
+    screens.forEach(item=>{
+      item.classList.toggle('active', item.id === `screen-${screen}`);
+    });
+    closeLayers();
+  }
+
+  document.addEventListener('click', event=>{
+    const goButton = event.target.closest('[data-go]');
+    if(goButton) go(goButton.dataset.go);
+  });
+
+  const withdrawAmount = document.getElementById('withdrawAmount');
+  const withdrawButton = document.getElementById('withdrawButton');
+
+  function validateWithdraw(){
+    const value = Number(withdrawAmount.value);
+    withdrawButton.disabled = !(value > 0 && value <= 27.72);
+  }
+
+  withdrawAmount.addEventListener('input',validateWithdraw);
+
+  document.getElementById('withdrawAll').addEventListener('click',()=>{
+    withdrawAmount.value = '27.72';
+    validateWithdraw();
+  });
+
+  withdrawButton.addEventListener('click',()=>{
+    showToast('Withdrawal request submitted');
+    withdrawAmount.value = '';
+    validateWithdraw();
+  });
+
+  const overlay = document.getElementById('overlay');
+  const dateSheet = document.getElementById('dateSheet');
+  const typeSheet = document.getElementById('typeSheet');
+  const customModal = document.getElementById('customModal');
+
+  function openLayer(layer){
+    closeLayers();
+    overlay.classList.add('show');
+    layer.classList.add('show');
+  }
+
+  function closeLayers(){
+    overlay.classList.remove('show');
+    dateSheet.classList.remove('show');
+    typeSheet.classList.remove('show');
+    customModal.classList.remove('show');
+  }
+
+  overlay.addEventListener('click',closeLayers);
+  document.querySelectorAll('[data-close]').forEach(button=>{
+    button.addEventListener('click',closeLayers);
+  });
+
+  document.getElementById('dateFilter').addEventListener('click',()=>openLayer(dateSheet));
+  document.getElementById('typeFilter').addEventListener('click',()=>openLayer(typeSheet));
+
+  let selectedType = 'All Type';
+
+  document.querySelectorAll('[data-date]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const value = button.dataset.date;
+      if(value === 'Custom Range'){
+        closeLayers();
+        setTimeout(()=>openLayer(customModal),80);
+        return;
+      }
+
+      document.getElementById('dateFilterLabel').textContent = value;
+      document.querySelectorAll('[data-date]').forEach(item=>{
+        item.classList.toggle('selected',item === button);
+      });
+      closeLayers();
+    });
+  });
+
+  document.querySelectorAll('[data-type]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      selectedType = button.dataset.type;
+      document.getElementById('typeFilterLabel').textContent = selectedType;
+      document.querySelectorAll('[data-type]').forEach(item=>{
+        item.classList.toggle('selected',item === button);
+      });
+      closeLayers();
+      renderTransactions();
+    });
+  });
+
+  document.getElementById('confirmDate').addEventListener('click',()=>{
+    const start = document.getElementById('startDate').value;
+    const end = document.getElementById('endDate').value;
+
+    if(!start || !end || new Date(start) > new Date(end)){
+      showToast('Please select a valid date range');
+      return;
+    }
+
+    const maximumEnd = new Date(start);
+    maximumEnd.setMonth(maximumEnd.getMonth()+6);
+
+    if(new Date(end) > maximumEnd){
+      showToast('Date range cannot exceed 6 months');
+      return;
+    }
+
+    document.getElementById('dateFilterLabel').textContent =
+      `${start.slice(5).replace('-','/')} - ${end.slice(5).replace('-','/')}`;
+    closeLayers();
+  });
+
+  const transactions = [
+    {
+      date:'2026-07-14 10:22',
+      id:'ORD20260714001',
+      idLabel:'Order ID',
+      title:'Order Settlement Income',
+      amount:128.60
+    },
+    {
+      date:'2026-07-13 15:05',
+      id:'ORD20260714001',
+      idLabel:'Order ID',
+      title:'Platform Commission Deduction',
+      amount:-12.86
+    },
+    {
+      date:'2026-07-12 09:18',
+      id:'ORD20260714001',
+      idLabel:'Order ID',
+      title:'Affiliate Influencer Commission',
+      amount:-25.72
+    },
+    {
+      date:'2026-07-11 16:40',
+      id:'WD20260711002',
+      idLabel:'Withdraw ID',
+      title:'Withdrawal Deduction',
+      amount:-200.00
+    },
+    {
+      date:'2026-07-10 11:36',
+      id:'RF20260710008',
+      idLabel:'Order ID',
+      title:'Refund Reverse',
+      amount:38.00
+    },
+    {
+      date:'2026-07-08 14:16',
+      id:'PN20260708002',
+      idLabel:'Transaction ID',
+      title:'Penalty & Fine',
+      amount:-8.00
+    }
+  ];
+
+  function renderTransactions(){
+    const filtered = transactions.filter(item=>{
+      return selectedType === 'All Type' || item.title === selectedType;
+    });
+
+    const list = document.getElementById('transactionList');
+    const empty = document.getElementById('emptyState');
+
+    list.innerHTML = filtered.map(item=>`
+      <article class="transaction-card">
+        <div class="transaction-top">
+          <div>
+            <div class="transaction-date">${item.date}</div>
+            <div class="transaction-title">${item.title}</div>
+            <div class="transaction-id">${item.idLabel}: ${item.id}</div>
+          </div>
+          <div class="transaction-amount ${item.amount >= 0 ? 'positive' : 'negative'}">
+            ${item.amount >= 0 ? '+' : '-'}$${Math.abs(item.amount).toFixed(2)}
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    empty.classList.toggle('show', filtered.length === 0);
+  }
+
+  renderTransactions();
+
+  let toastTimer;
+  function showToast(message){
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'),1800);
+  }
+</script>
+</body>
+</html>

@@ -1,29 +1,59 @@
 (() => {
-  window.mountDetailShell = function({root, sections, backHref='#projects', demo=[], onDemo}) {
+  window.mountDetailShell = function ({root, projectId, title, backHref = '#projects'}) {
     window.cleanupDetailShell?.();
     document.body.classList.add('detail-shell-page');
     root.classList.add('detail-shell-content');
-    const header=document.createElement('header');header.className='detail-shell-header';
-    const back=document.createElement('a');back.className='detail-shell-back';back.href=backHref;back.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回作品</span>';
-    const trial=document.createElement('button');trial.type='button';trial.className='detail-shell-trial';trial.textContent='试用演示版';
-    header.append(back,trial);
-    const sidebar=document.createElement('aside');sidebar.className='detail-shell-sidebar';
-    const toggle=document.createElement('button');toggle.className='detail-shell-toggle';toggle.textContent='项目目录';toggle.setAttribute('aria-expanded','false');
-    const nav=document.createElement('nav');nav.setAttribute('aria-label','项目内容目录');
-    sections.forEach(([id,label])=>{const a=document.createElement('a');a.href='#'+id;a.textContent=label;a.addEventListener('click',e=>{e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});sidebar.classList.remove('is-expanded');toggle.setAttribute('aria-expanded','false');});nav.append(a);});
-    const caption=document.createElement('p');caption.textContent='目录';caption.className='detail-shell-caption';sidebar.append(caption,toggle,nav);
-    toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('is-expanded');toggle.setAttribute('aria-expanded',String(open));});
-    root.before(header,sidebar);
-    let observer;
-    if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-100px 0px -55% 0px',threshold:0});sections.forEach(([id])=>{const el=document.getElementById(id);if(el)observer.observe(el);});}
+    const header = document.createElement('header');
+    header.className = 'detail-shell-header';
+    header.innerHTML = '<a class="detail-shell-back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 5-7 6 7 6M5 11h9a6 6 0 0 1 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回</span></a>';
+    header.firstElementChild.href = backHref;
+    if (title) {
+      const name = document.createElement('h1');
+      name.className = 'portfolio-detail-title';
+      name.textContent = title.split('｜')[0];
+      header.append(name);
+    }
+    root.before(header);
+    const demo = window.portfolioDemoViewer.projects[projectId];
     let dialog;
-    if(onDemo)trial.addEventListener('click',onDemo);
-    else if(demo.length){
-      dialog=document.createElement('dialog');dialog.className='detail-shell-demo';dialog.setAttribute('aria-label','界面流程演示');
-      dialog.innerHTML='<div class="detail-demo-bar"><div><strong>界面流程演示</strong><p>浏览项目现有设计界面</p></div><button type="button" aria-label="关闭演示">关闭</button></div><div class="detail-demo-stage"><img alt=""></div><div class="detail-demo-controls"><button type="button" data-step="-1">上一页</button><span role="status"></span><button type="button" data-step="1">下一页</button></div>';
-      document.body.append(dialog);let index=0;const update=()=>{dialog.querySelector('img').src=demo[index].src;dialog.querySelector('img').alt=demo[index].label;dialog.querySelector('[role="status"]').textContent=(index+1)+' / '+demo.length+' · '+demo[index].label;dialog.querySelector('[data-step="-1"]').disabled=index===0;dialog.querySelector('[data-step="1"]').disabled=index===demo.length-1;};
-      dialog.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{index+=Number(b.dataset.step);update();}));dialog.querySelector('[aria-label="关闭演示"]').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});trial.addEventListener('click',()=>{index=0;update();dialog.showModal();});
-    }else{trial.disabled=true;trial.title='此项目暂未提供可用的演示界面';}
-    window.cleanupDetailShell=()=>{observer?.disconnect();header.remove();sidebar.remove();dialog?.remove();document.body.classList.remove('detail-shell-page');window.cleanupDetailShell=null;};
+    let unmountViewer;
+    if (demo?.url) {
+      const trial = document.createElement('a');
+      trial.className = 'detail-shell-trial';
+      trial.textContent = '试用演示版 ↗';
+      trial.href = demo.url;
+      trial.target = '_blank';
+      trial.rel = 'noopener noreferrer';
+      trial.setAttribute('aria-label', demo.name + ' 演示版（在新标签页打开）');
+      header.append(trial);
+    } else if (demo?.screen) {
+      const trial = document.createElement('button');
+      trial.type = 'button';
+      trial.className = 'detail-shell-trial';
+      trial.textContent = '试用演示版 ↓';
+      header.append(trial);
+      trial.setAttribute('aria-haspopup', 'dialog');
+      dialog = document.createElement('dialog');
+      dialog.className = 'detail-shell-demo';
+      dialog.setAttribute('aria-label', demo.name + '交互演示');
+      document.body.append(dialog);
+      trial.addEventListener('click', () => {
+        if (dialog.open) return;
+        unmountViewer = window.portfolioDemoViewer.mount(dialog, projectId, () => dialog.close());
+        dialog.showModal();
+        dialog.querySelector('.viewer-return').focus({preventScroll:true});
+      });
+      dialog.addEventListener('close', () => {
+        unmountViewer?.();
+        unmountViewer = null;
+        trial.focus({preventScroll:true});
+      });
+    }
+    window.cleanupDetailShell = () => {
+      unmountViewer?.();
+      header.remove(); dialog?.remove();
+      document.body.classList.remove('detail-shell-page');
+      window.cleanupDetailShell = null;
+    };
   };
 })();

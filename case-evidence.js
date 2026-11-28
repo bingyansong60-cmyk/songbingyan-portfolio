@@ -354,3 +354,209 @@ const caseEvidence = {
     ]
   }
 };
+
+Object.assign(caseEvidence.screens, {
+  "car": [
+    {
+      "src": "assets/case-screens/archive-car-1.webp",
+      "w": 1600,
+      "h": 2336
+    },
+    {
+      "src": "assets/case-screens/archive-car-2.webp",
+      "w": 1600,
+      "h": 4609
+    },
+    {
+      "src": "assets/case-screens/archive-car-3.webp",
+      "w": 1600,
+      "h": 2345
+    },
+    {
+      "src": "assets/case-screens/archive-car-4.webp",
+      "w": 1600,
+      "h": 3893
+    },
+    {
+      "src": "assets/case-screens/archive-car-5.webp",
+      "w": 1600,
+      "h": 5196
+    },
+    {
+      "src": "assets/case-screens/archive-car-6.webp",
+      "w": 1600,
+      "h": 3697
+    },
+    {
+      "src": "assets/case-screens/archive-car-7.webp",
+      "w": 1600,
+      "h": 3076
+    },
+    {
+      "src": "assets/case-screens/archive-car-8.webp",
+      "w": 1600,
+      "h": 2722
+    },
+    {
+      "src": "assets/case-screens/archive-car-9.webp",
+      "w": 1600,
+      "h": 3945
+    },
+    {
+      "src": "assets/case-screens/archive-car-10.webp",
+      "w": 1600,
+      "h": 987
+    }
+  ],
+  "song": [
+    {
+      "src": "assets/case-screens/archive-song-1.webp",
+      "w": 1600,
+      "h": 3771
+    },
+    {
+      "src": "assets/case-screens/archive-song-2.webp",
+      "w": 1600,
+      "h": 4482
+    },
+    {
+      "src": "assets/case-screens/archive-song-3.webp",
+      "w": 1600,
+      "h": 3282
+    },
+    {
+      "src": "assets/case-screens/archive-song-4.webp",
+      "w": 1600,
+      "h": 3084
+    },
+    {
+      "src": "assets/case-screens/archive-song-5.webp",
+      "w": 1600,
+      "h": 5414
+    },
+    {
+      "src": "assets/case-screens/archive-song-6.webp",
+      "w": 1600,
+      "h": 3201
+    },
+    {
+      "src": "assets/case-screens/archive-song-7.webp",
+      "w": 1600,
+      "h": 3744
+    },
+    {
+      "src": "assets/case-screens/archive-song-8-trimmed.webp",
+      "w": 1600,
+      "h": 3953
+    }
+  ],
+  "saas-admin": [
+    {
+      "src": "assets/case-screens/archive-admin-1.webp",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "assets/case-screens/archive-admin-2.webp",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "assets/case-screens/archive-admin-3.webp",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "assets/case-screens/archive-admin-4.webp",
+      "w": 1600,
+      "h": 1190
+    },
+    {
+      "src": "assets/case-screens/archive-admin-5.webp",
+      "w": 1600,
+      "h": 1640
+    },
+    {
+      "src": "assets/case-screens/archive-admin-6.webp",
+      "w": 1600,
+      "h": 990
+    },
+    {
+      "src": "assets/case-screens/archive-admin-7.webp",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "assets/case-screens/archive-admin-8.webp",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "assets/case-screens/archive-admin-9.webp",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "assets/case-screens/archive-admin-10.webp",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "assets/case-screens/archive-admin-11.webp",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "assets/case-screens/archive-admin-12.webp",
+      "w": 1600,
+      "h": 900
+    }
+  ],
+  "saas-mini": [
+    {
+      "src": "assets/case-screens/archive-mini-1.webp",
+      "w": 1600,
+      "h": 900
+    },
+    {
+      "src": "assets/case-screens/archive-mini-2.webp",
+      "w": 1600,
+      "h": 877
+    },
+    {
+      "src": "assets/case-screens/archive-mini-3.webp",
+      "w": 1600,
+      "h": 2996
+    },
+    {
+      "src": "assets/case-screens/archive-mini-4.webp",
+      "w": 1600,
+      "h": 1685
+    },
+    {
+      "src": "assets/case-screens/archive-mini-5.webp",
+      "w": 1600,
+      "h": 1685
+    },
+    {
+      "src": "assets/case-screens/archive-mini-6.webp",
+      "w": 1600,
+      "h": 1685
+    },
+    {
+      "src": "assets/case-screens/archive-mini-7.webp",
+      "w": 1600,
+      "h": 1685
+    },
+    {
+      "src": "assets/case-screens/archive-mini-8.webp",
+      "w": 1600,
+      "h": 1819
+    },
+    {
+      "src": "assets/case-screens/archive-mini-9.webp",
+      "w": 1600,
+      "h": 1645
+    }
+  ]
+});

@@ -48,7 +48,6 @@ body{margin:0;color:#111;font-family:"PingFang SC","Microsoft YaHei","Noto Sans 
 .artboard[data-page="home"] :is([data-node-id="612:13640"],[data-node-id="612:13672"]){inset:auto;top:55px;right:max(18px,calc(50% - 550px));width:78px;height:78px}
 .artboard[data-page="home"] [data-node-id="612:13672"]{top:374px;right:auto;left:max(18px,calc(50% - 530px));width:96px;height:96px}
 .artboard :is([data-node-id="297:2783"],[data-node-id="614:16777"],[data-node-id="330:47612"]){position:relative;inset:auto;width:min(1200px,calc(100% - 48px));margin:0 auto;padding-bottom:72px}
-.artboard [data-node-id="330:47612"]{max-width:900px}
 .artboard [data-node-id="297:2685"]>[data-action]>div:first-child{height:auto;aspect-ratio:584/435;overflow:hidden}
 .artboard [data-node-id="297:2685"] [class*="w-[650px]"]{width:100%;min-width:0}
 .artboard [data-node-id="297:2685"] [class*="h-[31px]"]{height:auto;min-height:31px}
@@ -206,7 +205,7 @@ body{margin:0;color:#111;font-family:"PingFang SC","Microsoft YaHei","Noto Sans 
 .sticker-system{left:6%;bottom:13%;color:#236b52;background:#c9f4d5;rotate:-12deg}
 .sticker-cross{left:21%;bottom:8%;color:#572da0;background:#e0d0ff;rotate:11deg}
 .sticker-figma{right:8%;bottom:12%;color:#144b8c;background:#c4e9ff;rotate:9deg}
-.artboard [data-node-id="330:46795"]{scroll-margin-top:84px}
+.artboard [data-node-id="288:1598"]{scroll-margin-top:84px}
 
 /* Keep navigation readable over artwork, including on the homepage. */
 .site-nav,#app:has([data-page="home"]) .site-nav{
@@ -421,3 +420,14 @@ body{margin:0;color:#111;font-family:"PingFang SC","Microsoft YaHei","Noto Sans 
 @media(prefers-reduced-motion:reduce){.motion-enter{opacity:1;translate:none;transition:none}}
 
 .project-visit-link{margin-left:auto;align-self:center;white-space:nowrap;font-size:14px;line-height:1.5;color:#75757d;text-decoration:none;cursor:pointer;transition:color .2s}.project-visit-link:hover{color:#111;text-decoration:underline;text-underline-offset:4px}.project-visit-link:focus-visible{outline:2px solid #786de8;outline-offset:4px}
+
+.archive-designs a{display:block;cursor:zoom-in}
+.archive-designs img{display:block;width:100%;height:auto}
+
+.portfolio-page-footer {
+  box-sizing:border-box; width:100%; margin-inline:auto; align-self:center;
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  text-align:center; font-family:"PingFang SC","Microsoft YaHei",sans-serif; font-weight:400;
+}
+.portfolio-page-footer p {margin:0; color:#999; font-size:12px; line-height:19.2px}
+.portfolio-page-footer small {margin:0; color:#ccc; font-size:10px; line-height:16px}

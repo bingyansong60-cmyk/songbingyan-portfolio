@@ -1,0 +1,176 @@
+{
+  "project": "恒智易 Work",
+  "file_key": "FggtaDd7YJ4V5XHj1DLnfR",
+  "date": "2026-11-23",
+  "primary_color": "#006DFE",
+  "assets": [
+    {
+      "file": "assets/home.png",
+      "node_id": "501:38496",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=501-38496"
+    },
+    {
+      "file": "assets/windows.png",
+      "node_id": "499:38172",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=499-38172"
+    },
+    {
+      "file": "assets/sidebar.png",
+      "node_id": "493:15415",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-15415"
+    },
+    {
+      "file": "assets/ppt-outline.png",
+      "node_id": "493:17541",
+      "pixel_width": 4320,
+      "pixel_height": 3123,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-17541"
+    },
+    {
+      "file": "assets/ppt-edit.png",
+      "node_id": "493:18034",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-18034"
+    },
+    {
+      "file": "assets/ppt-style.png",
+      "node_id": "493:17641",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-17641"
+    },
+    {
+      "file": "assets/ppt-generating.png",
+      "node_id": "493:17704",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-17704"
+    },
+    {
+      "file": "assets/ppt-complete.png",
+      "node_id": "493:17849",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-17849"
+    },
+    {
+      "file": "assets/data-complete.png",
+      "node_id": "493:18773",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-18773"
+    },
+    {
+      "file": "assets/data-preview.png",
+      "node_id": "493:18848",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-18848"
+    },
+    {
+      "file": "assets/image-create.png",
+      "node_id": "493:18991",
+      "pixel_width": 4320,
+      "pixel_height": 4410,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-18991"
+    },
+    {
+      "file": "assets/assets.png",
+      "node_id": "493:16750",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-16750"
+    },
+    {
+      "file": "assets/agents.png",
+      "node_id": "493:17047",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-17047"
+    },
+    {
+      "file": "assets/insufficient.png",
+      "node_id": "493:20698",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-20698"
+    },
+    {
+      "file": "assets/no-file.png",
+      "node_id": "493:18693",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-18693"
+    },
+    {
+      "file": "assets/identity.png",
+      "node_id": "604:67",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=604-67"
+    },
+    {
+      "file": "assets/enterprise-points.png",
+      "node_id": "607:2440",
+      "pixel_width": 4320,
+      "pixel_height": 2700,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=607-2440"
+    },
+    {
+      "file": "assets/components.png",
+      "node_id": "89:13518",
+      "pixel_width": 3354,
+      "pixel_height": 900,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=89-13518"
+    },
+    {
+      "file": "assets/identity-detail.png",
+      "node_id": "647:3002",
+      "pixel_width": 1644,
+      "pixel_height": 1584,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=647-3002"
+    },
+    {
+      "file": "assets/insufficient-detail.png",
+      "node_id": "493:20700",
+      "pixel_width": 1524,
+      "pixel_height": 525,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=493-20700"
+    },
+    {
+      "file": "assets/points-detail.png",
+      "node_id": "646:11178",
+      "pixel_width": 1644,
+      "pixel_height": 2064,
+      "export_scale": 3,
+      "source": "https://www.figma.com/design/FggtaDd7YJ4V5XHj1DLnfR/Work?node-id=646-11178"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 const workbookProjects = {
   "ai": {
     "row": 2,
-    "name": "恒智易 AI｜智能体创作平台 2.0、3.0",
+    "name": "恒智易 AI｜智能体创作平台 2.0",
     "platform": "APP",
     "date": "2026年4月至5月 · 2个月",
     "type": "AI 智能体应用、产品改版、多端适配",

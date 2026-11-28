@@ -1,2 +1,72 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>宋冰艳 · UI 设计作品集</title><link rel="stylesheet" href="figma.css"><link rel="stylesheet" href="style.css?v=grabot-visit-20261123"><script defer src="artboards.js"></script><script defer src="case-evidence.js?v=3x-20261123"></script><script defer src="cases.js?v=1ee3467535"></script><script defer src="project-data.js?v=project-dates-halfday-20261123"></script><script defer src="detail-shell.js?v=39c53f089780"></script><script defer src="app.js?v=445c000bd0fe"></script><link rel="stylesheet" href="detail-shell.css?v=work-shell-20261123"></head><body><main id="app"></main><div id="notice" role="status"></div></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>宋冰艳 · UI 设计作品集</title>
+<script>
+const portfolioFooterHtml = '<footer class="portfolio-page-footer"><p>感谢你的访问，保持好奇，认真设计。</p><small>© 宋冰艳 2026</small></footer>';
+const projectLongforms = {
+  ai3: [1579,3650,34763],
+  studio: [1900,3700,23393],
+  ezvend: [1200,2177,23216],
+  work: [1272,2268,21789],
+  life: [1309,2609,34699],
+  grabot: [1311,2295,20245],
+  merchant: [0,0,23093]
+};
+const caseImageSizes = '(max-width: 600px) 100vw, (max-width: 1489px) 94vw, 1400px';
+function caseImageSources(path) {
+  if (path.includes('/merchant-') || path.includes('/grabot-')) {
+    const version = path.endsWith('/grabot-18') ? '?v=2' : '';
+    return [[800,'-mobile'],[1440,'-sm'],[2800,'-2x'],[5760,'']].map(([w,suffix]) => path + suffix + '.webp' + version + ' ' + w + 'w').join(', ');
+  }
+  // This photo's 4200px original is lighter than a quality-matched 2800px copy.
+  const middle = path.endsWith('/life-08') ? '' : path + '-2x.webp?v=2 2800w, ';
+  return path + '-sm.webp?v=2 1440w, ' + middle + path + '.webp 4200w';
+}
+
+const loadedPageFiles = new Map();
+function loadPageFile(src) {
+  if (!loadedPageFiles.has(src)) {
+    const script = document.createElement('script');
+    script.src = src;
+    const ready = new Promise((resolve, reject) => {
+      script.onload = resolve;
+      script.onerror = () => {
+        loadedPageFiles.delete(src);
+        script.remove();
+        reject(new Error('页面资料加载失败'));
+      };
+    });
+    loadedPageFiles.set(src, ready);
+    document.head.append(script);
+  }
+  return loadedPageFiles.get(src);
+}
+
+function preparePageAssets(hash) {
+  const [page,id] = hash.slice(1).split('/');
+  if (page === 'project' && id === 'charging') return Promise.resolve();
+  if (page === 'project' && Object.hasOwn(projectLongforms,id)) {
+    const path = 'assets/case-artwork/' + id + '-00';
+    let link = document.querySelector('link[data-case-cover]');
+    if (link?.dataset.caseCover !== id) {
+      link?.remove();
+      link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.dataset.caseCover = id;
+      link.fetchPriority = 'high';
+      link.imageSizes = caseImageSizes;
+      link.imageSrcset = caseImageSources(path);
+      link.href = path + '-sm.webp?v=2';
+      document.head.append(link);
+    }
+    return projectLongforms[id][0] < projectLongforms[id][1] ? loadPageFile('case-intros.js?v=grabot-2') : Promise.resolve();
+  }
+  if (page === 'article' || page === 'work' || page === 'projects') return Promise.resolve();
+  if (page === 'project') {
+    return Promise.all(['case-evidence.js?v=archive-edge-trim','cases.js?v=1ee3467535','detail-images.js?v=1'].map(loadPageFile));
+  }
+  return loadPageFile('artboards.js?v=merchant-footer-1');
+}
+preparePageAssets(location.hash).catch(() => {});
+</script>
+<link rel="stylesheet" href="figma.css"><link rel="stylesheet" href="style.css?v=merchant-footer-1"><script defer src="project-data.js?v=ai-2-0-title-1"></script><script defer src="demos/available.js?v=hengzhiying-demo-1"></script><script defer src="demos/viewer.js?v=work-desktop-2"></script><script defer src="detail-shell.js?v=grabot-demo-1"></script><link rel="stylesheet" href="home-intro.css?v=portfolio-scope-2"><script defer src="interview-data.js?v=portfolio-scope-2"></script><script defer src="home-intro.js?v=pages-chat-1"></script><link rel="stylesheet" href="project-browser.css?v=merchant-footer-1"><script defer src="case-text.js"></script><script defer src="project-browser.js?v=merchant-footer-1"></script><script defer src="app.js?v=merchant-footer-1"></script><link rel="stylesheet" href="detail-shell.css?v=grabot-intro-3"><link rel="stylesheet" href="demos/viewer.css?v=work-desktop-2"></head><body><main id="app"></main><div id="notice" role="status"></div></body></html>

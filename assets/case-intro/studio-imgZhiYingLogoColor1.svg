@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ZhiYing-Logo-color 1" clip-path="url(#clip0_0_57)">
+<path id="Vector" d="M43.0435 0H16.9565C7.59169 0 0 7.59169 0 16.9565V43.0435C0 52.4083 7.59169 60 16.9565 60H43.0435C52.4083 60 60 52.4083 60 43.0435V16.9565C60 7.59169 52.4083 0 43.0435 0Z" fill="url(#paint0_linear_0_57)"/>
+<path id="Vector_2" d="M22.5 18.1641V41.6423L44.6739 29.9032L22.5 18.1641Z" fill="white" stroke-width="7.17391" stroke-linejoin="round" stroke="white"/>
+<g id="Group">
+<path id="Vector_3" d="M46.6101 9.375C47.2949 12.8967 47.9796 13.5815 51.5014 14.2663C47.9796 14.9511 47.2949 15.6359 46.6101 19.1576C45.9253 15.6359 45.2405 14.9511 41.7188 14.2663C45.2405 13.5815 45.9253 12.8967 46.6101 9.375Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_57" x1="-1.88649e-07" y1="3" x2="60" y2="58.8" gradientUnits="userSpaceOnUse">
+<stop stop-color="#22D3EE"/>
+<stop offset="0.5" stop-color="#6366F1"/>
+<stop offset="1" stop-color="#A855F7"/>
+</linearGradient>
+<clipPath id="clip0_0_57">
+<rect width="60" height="60" fill="white"/>
+</clipPath>
+</defs>
+</svg>

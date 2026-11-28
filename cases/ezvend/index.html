@@ -11,7 +11,9 @@
   <link rel="icon" type="image/webp" href="assets/app-icon.webp">
   <link rel="stylesheet" href="styles.css?v=portfolio-20261123">
   <link rel="stylesheet" href="../../detail-shell.css?v=work-shell-20261123">
-  <script src="../../detail-shell.js?v=1" defer></script>
+  <script defer src="../../demos/available.js?v=ezvend-app-1"></script>
+  <script defer src="../../demos/viewer.js?v=work-desktop-2"></script>
+  <script defer src="../../detail-shell.js?v=grabot-demo-1"></script>
   <script src="app.js?v=portfolio-20261123" defer></script>
 </head>
 <body>
@@ -236,9 +238,7 @@
   </dialog>
 <script>
 window.addEventListener('DOMContentLoaded',()=>window.mountDetailShell({
-root:document.getElementById('ezvend-detail'),backHref:'../../index.html#projects',
-sections:[['top','项目概览'],['workflow','业务与任务'],['restock','双模式补货'],['planogram','陈列复用'],['capture','新品采集'],['system','设计规范'],['reflection','项目沉淀'],['gallery','设计稿展示']],
-onDemo:()=>window.open('../../demos/ezvend/', '_blank', 'noopener,noreferrer')
+root:document.getElementById('ezvend-detail'),projectId:'ezvend',title:'EZvend',backHref:'../../index.html#projects'
 }));
 </script></body>
 </html>

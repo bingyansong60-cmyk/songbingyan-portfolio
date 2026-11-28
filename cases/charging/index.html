@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2efe9">
+  <meta name="description" content="宋冰艳独立负责的劲来电小程序 UI/UX 改版。用真实充电界面拆解设备选择、插枪反馈、分时费用与订单结算。">
+  <title>劲来电 · 宋冰艳 UI 设计作品集</title>
+  <link rel="stylesheet" href="../../detail-shell.css">
+  <link rel="stylesheet" href="case.css?v=charging-journeys-1">
+  <script defer src="../../demos/available.js?v=charging-journeys-1"></script>
+  <script defer src="../../demos/viewer.js"></script>
+  <script defer src="../../detail-shell.js"></script>
+  <script defer src="case.js?v=charging-journeys-1"></script>
+</head>
+<body>
+<a class="skip" href="#content">跳至项目内容</a>
+<div id="app"><main id="content" class="portfolio-case" tabindex="-1">
+  <section class="cover" aria-labelledby="cover-title">
+    <div class="cover-frame">
+      <div class="cover-copy">
+        <p class="overline"><i class="signal" aria-hidden="true"></i>充电服务小程序 <span> / </span> 2025</p>
+        <h1 id="cover-title">劲来电<i aria-hidden="true">.</i></h1>
+        <p class="hero-question">这把枪，现在能充吗？</p>
+        <p class="cover-description">为电瓶车骑行者和新能源车主设计。<br>从对准眼前的接口，到核对最后一笔扣款。</p>
+        <dl class="credits">
+          <div><dt>设计负责</dt><dd>宋冰艳 · 独立 UI/UX</dd></div>
+          <div><dt>交付范围</dt><dd>4 天完成视觉与交互改版 · 后续设计走查</dd></div>
+        </dl>
+      </div>
+      <figure class="cover-art">
+        <img class="set-photo" src="assets/charging-set.webp" width="1536" height="1024" alt="" fetchpriority="high">
+        <button type="button" class="hero-device device inspect" aria-label="放大查看汽车充电中原稿" data-image="charging" data-title="汽车 · 充电中">
+          <span class="glass"><img src="assets/charging.webp" alt="汽车正在充电的订单，显示枪号、白色汽车、已充电量、时长和金额" width="1125" height="3420" fetchpriority="high"></span>
+          <i class="island" aria-hidden="true"></i>
+        </button>
+        <figcaption>汽车 · 充电中</figcaption>
+      </figure>
+    </div>
+    <nav class="contents wrap" aria-label="案例章节">
+      <a href="#journey">充电流程</a><a href="#devices">设备选择</a><a href="#connection">连接反馈</a><a href="#pricing">计价规则</a><a href="#orders">订单结算</a><a href="#review">设计走查</a>
+      <span aria-hidden="true">↓</span>
+    </nav>
+  </section>
+
+    <section class="journey section" id="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <div class="heading-row">
+        <div><p class="eyebrow">充电流程</p><h2 id="journey-title">从选接口，到看账单。</h2></div>
+        <p class="intro">我把两类车主各自最关心的三步放在一起。汽车要先确认枪线连接，电瓶车要先找到空闲插座，两条路径最后都落到一笔能核对的订单。</p>
+      </div>
+      <div class="journey-controls" role="group" aria-label="切换充电流程">
+        <button type="button" data-journey="car" aria-controls="journey-car" aria-pressed="true">新能源车</button>
+        <button type="button" data-journey="bike" aria-controls="journey-bike" aria-pressed="false">电瓶车</button>
+      </div>
+      <div class="journey-track" id="journey-car" aria-label="新能源车充电路径">
+        <figure class="journey-step">
+          <button class="screen-frame inspect" type="button" data-image="guns-clean" data-title="新能源车 · 核对枪位" data-full aria-label="放大新能源车核对枪位完整界面">
+            <img src="assets/guns-clean.webp" width="1125" height="2436" alt="新能源车核对枪位界面" loading="lazy" decoding="async">
+          </button>
+          <figcaption><h3>核对枪位</h3><p>先看机号和枪号，再核对是否已插枪。</p></figcaption>
+        </figure>
+        <figure class="journey-step">
+          <button class="screen-frame inspect" type="button" data-image="plugged" data-title="新能源车 · 确认并启动" data-full aria-label="放大新能源车确认并启动完整界面">
+            <img src="assets/plugged.webp" width="1125" height="2823" alt="新能源车确认并启动界面" loading="lazy" decoding="async">
+          </button>
+          <figcaption><h3>确认并启动</h3><p>核对连接状态、当前费率和预付金额。</p></figcaption>
+        </figure>
+        <figure class="journey-step">
+          <button class="screen-frame inspect" type="button" data-image="car-done" data-title="新能源车 · 核对结算" data-full aria-label="放大新能源车核对结算完整界面">
+            <img src="assets/car-done.webp" width="1125" height="3792" alt="新能源车核对结算界面" loading="lazy" decoding="async">
+          </button>
+          <figcaption><h3>核对结算</h3><p>充电结束后，逐项查看预付、实付和退款。</p></figcaption>
+        </figure>
+      </div>
+      <div class="journey-track" id="journey-bike" aria-label="电瓶车充电路径" hidden>
+        <figure class="journey-step">
+          <button class="screen-frame inspect" type="button" data-image="sockets-clean" data-title="电瓶车 · 选空闲插座" data-full aria-label="放大电瓶车选空闲插座完整界面">
+            <img src="assets/sockets-clean.webp" width="1125" height="2436" alt="电瓶车选空闲插座界面" loading="lazy" decoding="async">
+          </button>
+          <figcaption><h3>选空闲插座</h3><p>在编号矩阵里，对照现场插座找空位。</p></figcaption>
+        </figure>
+        <figure class="journey-step">
+          <button class="screen-frame inspect" type="button" data-image="pay-bike" data-title="电瓶车 · 选充电套餐" data-full aria-label="放大电瓶车选充电套餐完整界面">
+            <img src="assets/pay-bike.webp" width="1125" height="2658" alt="电瓶车选充电套餐界面" loading="lazy" decoding="async">
+          </button>
+          <figcaption><h3>选充电套餐</h3><p>在确认页查看计费方式，再选择套餐。</p></figcaption>
+        </figure>
+        <figure class="journey-step">
+          <button class="screen-frame inspect" type="button" data-image="bike-done" data-title="电瓶车 · 核对订单" data-full aria-label="放大电瓶车核对订单完整界面">
+            <img src="assets/bike-done.webp" width="1125" height="3420" alt="电瓶车核对订单界面" loading="lazy" decoding="async">
+          </button>
+          <figcaption><h3>核对订单</h3><p>用插座号认回这笔订单，再核对实付金额。</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section devices wrap" id="devices" aria-labelledby="devices-title">
+    <div class="heading-row">
+      <div><p class="eyebrow">设备选择</p><h2 id="devices-title">骑行者找插座，<br>车主核对枪号。</h2></div>
+      <p class="intro">站在同一个充电站，两类用户手里的参照物不同。我让骑行者按插座编号找空位，让车主先对上机号和枪号，再看连接状态。</p>
+    </div>
+    <div class="scenario-selector" role="group" aria-label="选择现场设备">
+      <button type="button" data-scenario="bike" aria-controls="bike-panel" aria-pressed="false">电瓶车插座</button>
+      <button type="button" data-scenario="car" aria-controls="car-panel" aria-pressed="false">汽车充电枪</button>
+      <button type="button" data-scenario="both" aria-controls="bike-panel car-panel" aria-pressed="true">并排对照</button>
+    </div>
+    <div class="paired scenario-grid" data-mode="both">
+      <figure class="plate" id="bike-panel">
+        <div class="stage socket-stage"><button class="paper-button inspect" type="button" data-image="sockets" data-title="电瓶车 · 选择插座" aria-label="放大插座矩阵"><img src="assets/sockets.webp" alt="插座矩阵，每格并列展示编号和空闲、充电中或故障状态" width="1053" height="642" loading="lazy"></button></div>
+        <figcaption><span class="caption-mark"></span><div><h3>在一排插座里找空位</h3><p>编号和状态放在同一格。对着实物找号时，眼睛无需在图例和插座之间来回移动。</p></div></figcaption>
+      </figure>
+      <figure class="plate" id="car-panel">
+        <div class="stage gun-stage"><button class="paper-button inspect" type="button" data-image="guns" data-title="汽车 · 枪位列表" aria-label="放大枪位列表"><img src="assets/guns.webp" alt="枪位列表，第二行同时显示空闲与未插枪" width="1053" height="507" loading="lazy"></button></div>
+        <figcaption><span class="caption-mark"></span><div><h3>找到空闲枪位，再确认有没有插好</h3><p>同一行可以同时出现「空闲」和「未插枪」。前者说明枪位可用，后者提醒车主还需要完成连接。</p></div></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="connection" id="connection" aria-labelledby="connection-title">
+    <div class="connect-wrap wrap">
+      <div class="connect-copy">
+        <p class="eyebrow">连接反馈</p><h2 id="connection-title">插枪前后，<br>按钮跟着变。</h2>
+        <p class="intro">选中枪位后，我让机号上方的状态条与底部「开启充电」同步变化。车主留在确认页，就能判断下一步。</p>
+        <div class="switch" role="group" aria-label="选择插枪状态"><button type="button" data-state="off" aria-pressed="true">未插枪</button><button type="button" data-state="on" aria-pressed="false">已插枪</button></div>
+        <div class="state-crop" aria-live="polite">
+          <div><p>连接状态</p><img id="state-strip" src="assets/status-off.webp" alt="未插枪，灰色连接状态条" width="981" height="120"></div>
+          <div><p>底部主操作</p><img id="state-cta" src="assets/start-off.webp" alt="浅橙色开启充电按钮" width="1053" height="150"></div>
+          <strong id="state-description">还未插好，启动入口呈浅橙色。</strong>
+        </div>
+        <details class="state-compare"><summary>并排对照两种状态</summary><div class="compare-pair">
+          <figure><figcaption>未插枪</figcaption><img src="assets/status-off.webp" alt="未插枪状态条" width="981" height="120" loading="lazy"><img src="assets/start-off.webp" alt="浅橙色按钮" width="1053" height="150" loading="lazy"></figure>
+          <figure><figcaption>已插枪</figcaption><img src="assets/status-on.webp" alt="已插枪状态条" width="981" height="120" loading="lazy"><img src="assets/start-on.webp" alt="亮橙色按钮" width="1053" height="150" loading="lazy"></figure>
+        </div></details>
+      </div>
+      <figure class="pay-stage"><button type="button" class="pay-device device inspect" data-image="unplugged" data-title="汽车确认支付 · 未插枪" aria-label="放大查看当前确认支付原稿"><img id="pay-screen" src="assets/unplugged.webp" alt="确认支付原稿，未插枪" width="1125" height="2823" loading="lazy"></button><figcaption id="pay-caption">确认支付 · 未插枪</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section pricing wrap" id="pricing" aria-labelledby="pricing-title">
+    <div class="heading-row"><div><p class="eyebrow">计价规则</p><h2 id="pricing-title">现在多少钱一度？</h2></div><p class="intro">准备启动时，车主首先关心眼前的价格。我把当前时段和单价收在确认页的一行里，想了解怎么算，再展开收费标准。</p></div>
+    <div class="price-board">
+      <figure><figcaption><h3>先看当前费率</h3><p>就在枪号下方，时间和每度单价同一行。</p></figcaption><button type="button" class="price-image inspect" data-image="rate-entry" data-title="确认支付 · 当前时段计费" aria-label="放大当前费率入口"><img src="assets/rate-entry.webp" alt="枪号下方的当前时段计费、单价及展开箭头" width="1053" height="480" loading="lazy"></button><button type="button" class="fee-toggle" id="fee-toggle" aria-expanded="false" aria-controls="fee-detail">展开收费标准 <span aria-hidden="true">＋</span></button></figure>
+      <figure id="fee-detail" hidden><figcaption><h3>再核对费用构成</h3><p>按时段并列电费、服务费和总计，橙色标签定位当前时段。</p></figcaption><button type="button" class="price-image inspect" data-image="rate-columns" data-title="收费标准 · 表头与当前时段" aria-label="放大收费标准中的列名及当前时段标签"><img src="assets/rate-columns.webp" alt="原稿表头，时段、电费、服务费、总计以及当前时段标签" width="1125" height="309" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section class="section order-section" id="orders" aria-labelledby="orders-title"><div class="wrap">
+    <div class="heading-row"><div><p class="eyebrow">订单结算</p><h2 id="orders-title">充了多少电，<br>最后扣了多少钱？</h2></div><p class="intro">同一笔订单，用户关心的事会变。我把进行中的重点放在电量、时长和金额，结束后再让用户逐项核对预付、实付与退款。</p></div>
+    <div class="paired orders-pair">
+      <figure class="order-item"><figcaption><h3>充电中</h3><p>已充电量、已充时长、已充金额并排，便于快速查看。</p></figcaption><button type="button" class="order-image inspect" data-image="meter" data-title="进行中订单 · 用量" aria-label="放大充电中的用量信息"><img src="assets/meter.webp" alt="订单中并列展示的电量、时长和金额" width="1053" height="414" loading="lazy"></button></figure>
+      <figure class="order-item"><figcaption><h3>充电完成</h3><p>原稿里的这笔示例预付 2 元、实付 1 元、退款 1 元。</p></figcaption><button type="button" class="order-image inspect" data-image="receipt" data-title="已完成订单 · 支付信息" aria-label="放大预付、实付和退款明细"><img src="assets/receipt.webp" alt="原稿支付信息，预付两元、实付一元、退款一元" width="1053" height="462" loading="lazy"></button></figure>
+    </div>
+  </div></section>
+
+  <section class="section review wrap" id="review" aria-labelledby="review-title">
+    <div class="heading-row"><div><p class="eyebrow">设计走查</p><h2 id="review-title">站在桩前，用户找的是<br>几号机、几号枪。</h2></div><p class="intro">后续走查时，我发现重复的长地址挤占了枪号。我在原稿上标出要保留的小区、机号和枪号，也逐项核对插座数字的字形与标签间距。</p></div>
+    <div class="review-board">
+      <figure><button type="button" class="review-image inspect" data-image="review" data-title="走查批注 · 设备名称的取值" aria-label="放大原始走查批注"><img src="assets/review.webp" alt="走查原始红线批注，圈出被长地址占据的设备名，并标明用小区、机号和枪号识别设备" width="1908" height="666" loading="lazy"></button><figcaption>设备名称 · 原始走查批注</figcaption></figure>
+      <div class="review-note"><h3>把现场能对上的信息留下来</h3><p>用户抬头看设备、低头看手机，两边都能找到同一个机号和枪号，才有把握选对。</p><p>我也核对了插座数字的 D-DIN-PRO 字体，以及标题的 16 px 字号和上下 12 px 间距。</p></div>
+    </div>
+  </section>
+<footer class="end"><div class="wrap"><div><span class="footer-dot"></span><strong>劲来电</strong><p>© 宋冰艳 2026</p></div><a class="bottom-back" data-return href="../../#projects">返回全部项目 <span aria-hidden="true">↗</span></a></div></footer>
+</main></div>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-toolbar"><h2 id="viewer-title">界面细节</h2><button type="button" id="zoom-size" aria-pressed="false">原尺寸</button><button type="button" id="close-view" aria-label="关闭大图">关闭 ×</button></div><div class="viewer-canvas"><img id="viewer-img" alt=""></div></dialog>
+</body>
+</html>

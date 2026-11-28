@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>恒智影 AI · 产品交互演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 24% 32%,#e4f7ff,transparent 50%),radial-gradient(ellipse at 79% 75%,#ebe1ff,transparent 60%),#f6f7fc;color:#171936;font:14px system-ui,"PingFang SC",sans-serif}main{max-width:960px;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(280px,390px) minmax(265px,1fr);gap:36px;align-items:start}.phone{background:#fff;border:7px solid #17171e;border-radius:36px;overflow:hidden;box-shadow:0 22px 56px #33286735;max-height:calc(100svh - 48px);overflow-y:auto;scrollbar-width:none;position:relative}.screen{position:relative;width:100%;isolation:isolate}.screen img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}.screen.enter{animation:reveal .24s ease-out}.hit{position:absolute;border:0;background:transparent;color:transparent;cursor:pointer;padding:0;border-radius:10px;touch-action:manipulation}.hit:hover{background:#8273e51b}.hit:focus-visible{outline:2px solid #6852ec;background:#8273e51b}.mark .hit{background:#8266fb27;outline:1px solid #7158e7}.side{padding:22px;background:#ffffffd9;border:1px solid #fff;border-radius:24px;max-height:calc(100svh - 48px);overflow:auto}h1{margin:4px 0 8px;font-size:25px}p{margin:6px 0 16px;color:#555c78;line-height:1.55}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}button, input, select{font:inherit;color:inherit}button{cursor:pointer}.buttons button,.flat{background:#eeebff;border:0;border-radius:10px;padding:8px 10px}.buttons button:hover,.flat:hover{background:#e0d9ff}.current{padding:12px;border-radius:10px;background:#f4f5fb;font-weight:650}.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#search,#screens{width:100%;margin-top:8px;border:1px solid #dadbec;border-radius:10px;padding:8px;background:white}.toast{position:fixed;bottom:20px;left:50%;translate:-50%;background:#241e49;color:white;padding:8px 14px;border-radius:24px;z-index:10}.toast:empty{display:none}.draft{position:absolute;background:#fafafe;border:none;padding:0 8px;border-radius:8px;outline:1px solid #c9befc;z-index:2}.typing{position:absolute;background:white;border-radius:11px;box-shadow:0 2px 16px #25234b1a;padding:9px;z-index:2;white-space:pre-wrap;line-height:1.55}.typing::after{content:'▍';color:#6b4fe0;animation:blink .8s step-end infinite}@keyframes blink{50%{opacity:0}}@keyframes reveal{from{opacity:.62;transform:translateY(5px)}}@media(max-width:680px){main{width:min(100%,440px);display:flex;flex-direction:column;padding:12px;gap:16px}.phone,.side{width:100%;max-height:none}.side{order:2}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.sent-demo{position:absolute;top:12%;right:4%;max-width:81%;background:#ebe8ff;border-radius:13px;padding:8px 10px;font-size:12px;pointer-events:none;z-index:2}
+body{background:white}
+main{display:block;width:100%;max-width:none;height:100dvh;margin:0;padding:0}
+.phone{width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;overflow:auto}
+#demo-navigation{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:85dvh;margin:auto 0 0;border:0;border-radius:20px 20px 0 0;padding:0;background:white;color:#171936}
+#demo-navigation::backdrop{background:#12142180}
+#demo-navigation .side{display:block;width:100%;max-height:none;border:none;border-radius:0;padding:16px 18px}
+.demo-nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.demo-nav-head h1{margin:0;font-size:18px}
+.demo-nav-head button{background:#f4f4f7;color:#211f2c;border:0;border-radius:20px;padding:7px 12px;font:inherit;cursor:pointer}
+
+html,body{margin:0;overflow:hidden}
+</style>
+<main><section class="phone" id="phone" aria-label="手机预览"><div class="screen" id="screen"></div></section><dialog id="demo-navigation" aria-labelledby="demo-nav-title"><aside class="side"><header class="demo-nav-head"><h1 id="demo-nav-title">演示导航</h1><button type="button" id="nav-done">完成</button></header><p>选择要体验的界面，或开启热区提示。</p><div id="current" class="current"></div><div class="tools"><button class="flat" id="back">返回</button><button class="flat" id="reset">回到首页</button><button class="flat" id="mark">显示热区</button></div><div id="quick" class="buttons"></div><strong>当前可操作</strong><div class="buttons" id="actions"></div><label for="search">全部界面</label><input id="search" placeholder="搜索画板名称"><select id="screens" size="8" aria-label="选择画板"></select></aside></dialog></main><div id="toast" class="toast" role="status"></div>
+<script>
+const source={"174:6186":["创作-弹窗02",375,812,"media/bb46845ae0a31db7.webp",812],"195:7617":["创作-弹窗01",375,812,"media/fe82385ef443a99d.webp",812],"187:136":["P2 登录注册｜手机号验证码",375,812,"media/a676240b31068691.webp",812],"187:158":["P3 登录注册｜验证码已填写",375,812,"media/49492f81acb5ec9d.webp",812],"753:5084":["登录成功",375,812,"media/f56901e3d04b1938.webp",812],"187:363":["认证成功",375,812,"media/1c9d66b5899690da.webp",812],"200:13485":["认证失败",375,812,"media/69ef6c53cafd8f30.webp",812],"256:16124":["积分规则",375,812,"media/af4c99e81f6bb278.webp",812],"188:2876":["全能 Agent",375,812,"media/44b4fd7485d2e024.webp",812],"200:12135":["对话中",375,812,"media/984a3d1f2533998c.webp",812],"226:11801":["对话中",375,812,"media/ea306e6d3be00e8f.webp",812],"1294:12080":["最后一条有底部操作icon",375,821,"media/08ed49ae778f82e9.webp",821],"1294:12329":["长按气泡出现操作",375,821,"media/d8c49c3d1427d3e3.webp",821],"200:12704":["对话中",375,812,"media/0b928a637fbaae61.webp",812],"1192:21279":["视频",375,812,"media/4fd8b83dc2ee6690.webp",812],"200:12214":["对话中 3:4多张",375,812,"media/9b0cc1348f2c888c.webp",812],"1192:21305":["图片",375,812,"media/00a1203ba8cb44ce.webp",812],"200:12286":["对话中 1:1 - 1张",375,812,"media/9da208dfe3993fb5.webp",812],"198:10415":["发布作品-未输入",375,815,"media/c367cc24b0ffc60f.webp",815],"216:1726":["发布作品 - 输入",375,815,"media/7fdc7bc6a254214c.webp",815],"200:14892":["发布作品",375,815,"media/c367cc24b0ffc60f.webp",815],"200:14356":["发布作品",375,815,"media/02d5bcfaf8d2876f.webp",815],"222:2636":["发布作品",375,815,"media/02d5bcfaf8d2876f.webp",815],"200:14389":["预览图文",375,812,"media/950fd5b3419c8ec3.webp",812],"216:1766":["预览视频",375,812,"media/f735ab17e9c3a9a9.webp",812],"226:11491":["预览视频9:16",375,812,"media/f8c4316c7ad0b2e4.webp",812],"222:2306":["预览图文",375,812,"media/349c005768a55eef.webp",812],"200:14528":["预览16:9",375,812,"media/19c4dc5bed4dfad5.webp",812],"226:11979":["预览16:9",375,812,"media/c18659c47e5ba5a8.webp",812],"200:14695":["预览",375,812,"media/36eb315fa000a260.webp",812],"198:8778":["生成图片",375,812,"media/799f0e5c51091019.webp",812],"198:9363":["生成视频",375,812,"media/0f3b391731d10d2b.webp",812],"198:9396":["小红书素材",375,812,"media/24c15f4a927533f4.webp",812],"198:9429":["抖音素材",375,812,"media/08f61bc3a004be53.webp",812],"190:5112":["P6 多轮对话｜生成视频",375,812,"media/cd48ffdfca3df33e.webp",812],"190:5463":["对话中",375,812,"media/d6ec593dff3e5f16.webp",812],"1192:21377":["小红书",375,812,"media/bdd83dfb55cbd757.webp",812],"223:6831":["9:16- 1张",375,934,"media/2ffa15bccdcc257c.webp",934],"1288:10304":["9:16- 2张",375,934,"media/2f1b78211d68e105.webp",934],"1288:10481":["9:16- 3张",375,934,"media/2f1b78211d68e105.webp",934],"222:2763":["图片 - 3:4 - 1张",375,849,"media/5b66d7bec1a56188.webp",849],"222:3040":["图片 - 3:4 - 2张",375,849,"media/d6c83d8b865e1d0b.webp",849],"200:13073":["图片 - 3:4 - 3张",375,849,"media/8b6c8c552adad771.webp",849],"222:3167":["图片 - 16:9- 1张",375,812,"media/f60c7221915b8214.webp",812],"222:3293":["图片 - 16:9- 2张",375,812,"media/da1239d4225b7a5f.webp",812],"222:3418":["图片 - 16:9- 3张",375,812,"media/da1239d4225b7a5f.webp",812],"222:3551":["图片 - 4:3- 1张",375,812,"media/9c0d3a5b3a44f22e.webp",812],"222:3677":["图片 - 4:3- 2张",375,812,"media/52ab86d38869d543.webp",812],"222:3803":["图片 - 4:3- 3张",375,812,"media/52ab86d38869d543.webp",812],"222:3929":["图片 - 3:2- 1张",375,812,"media/d4813b6cfe914756.webp",812],"222:4055":["图片 - 3:2- 2张",375,812,"media/56785b3370bb1118.webp",812],"222:4181":["图片 - 3:2- 3张",375,812,"media/4c2a70a62720d252.webp",812],"190:6434":["回答中",375,812,"media/630ee26bc7f5fb13.webp",812],"200:13773":["生成图文",375,900,"media/eba53961b0705451.webp",900],"1192:21476":["抖音",375,900,"media/43dbf4ac2a8a1ced.webp",900],"222:2349":["生成视频",375,900,"media/eba53961b0705451.webp",900],"190:7010":["P12 实名认证｜已认证信息",375,812,"media/1d534735d84be2a9.webp",812],"190:6977":["身份认证",375,812,"media/8fad4fbb8e0027f4.webp",812],"216:1846":["身份认证",375,812,"media/e0a91084db3de2bd.webp",812],"219:1893":["身份认证",375,812,"media/d983ae29a57dc12c.webp",812],"192:7111":["实名认证-未输入",375,812,"media/338a2148f87446ff.webp",812],"192:7215":["实名认证-已输入",375,812,"media/c9020ec992cc4b7f.webp",812],"200:14575":["预览9:16",375,812,"media/859774d54d573a6b.webp",812],"251:15417":["订阅",375,812,"media/2197de462e0b0b83.webp",812],"256:15553":["我的积分 - 增购积分",375,812,"media/cdded0f87efa352e.webp",812],"256:15744":["我的积分 - 活动积分",375,812,"media/edd16e80f34ce64d.webp",812],"256:15812":["我的积分 - 消耗积分",375,812,"media/9e054cd0b5c9a46a.webp",812],"256:15996":["我的积分 - 消耗积分",375,812,"media/def22f9f4abd18e8.webp",812],"256:18479":["侧边栏-默认",375,812,"media/2f62951ebb7502a2.webp",812],"256:18803":["长按 - 删除/置顶",375,812,"media/932ef7afb06a9a70.webp",812],"256:20210":["长按 - 置顶",375,812,"media/864a52bfc5d5cf0f.webp",812],"256:20319":["长按 - 取消置顶",375,812,"media/c1b0643be78b9f28.webp",812],"256:18968":["长按 - 删除",375,812,"media/0498ca8991121a2c.webp",812],"256:19207":["对话空",375,812,"media/9f94268d13c14589.webp",812],"256:16931":["删除确认",375,812,"media/440738e0df7de895.webp",812],"925:16172":["删除确认",375,812,"media/b28711512b0fdfd0.webp",812],"925:16517":["删除确认",375,812,"media/b28711512b0fdfd0.webp",812],"925:16814":["删除确认",375,812,"media/b28711512b0fdfd0.webp",812],"292:5242":["一键登录",375,812,"media/d0c15f7cb64dffd1.webp",812],"292:5244":["Toast",375,812,"media/199d6d0d08bc904e.webp",812],"292:5271":["Toast",375,812,"media/915efcebd664e321.webp",812],"901:12448":["我的作品 - 全部",375,1092,"media/5506e8894e6db03e.webp",1092],"1015:7773":["我的作品 - 图片",375,1092,"media/dfd1876063f2aa31.webp",1092],"1015:7961":["我的作品 - 视频",375,1092,"media/a038276017048a2b.webp",1092],"1015:8172":["我的作品 - 图文笔记",375,1092,"media/36f86b1836704dba.webp",1092],"1015:8313":["我的作品 - 短视频爆款",375,1092,"media/0b72c682c57f1cc5.webp",1092],"901:12501":["我的点赞",375,812,"media/de96c72bd1c4da87.webp",812],"907:14301":["我的收藏",375,812,"media/30ff8fca6ac8337f.webp",812],"901:12390":["我的 - 未登录",375,812,"media/1bc5971a285784ac.webp",812],"901:12548":["我的 - 设置",375,812,"media/6d6632d8913809b2.webp",812],"901:12820":["用户信息 - 未编辑",375,812,"media/99a0a3384e67fe5f.webp",812],"907:13899":["在线客服",375,812,"media/492ba4ee90c61aa6.webp",812],"907:13913":["用户协议",375,812,"media/5069b92707b7df37.webp",812],"907:13915":["隐私政策",375,812,"media/594f612cfdc7b815.webp",812],"907:13474":["用户信息 - 已编辑",375,812,"media/e455647b3675b46c.webp",812],"907:13235":["编辑名字 - 编辑前",375,812,"media/6c5b9632955cc801.webp",812],"907:13370":["编辑名字 - 编辑后",375,812,"media/3da1c750edbc13cb.webp",812],"907:13545":["简介",375,812,"media/780fb95f7f9f8eb2.webp",812],"901:13028":["上传头像",375,812,"media/e8a5ad5b073947b2.webp",812],"907:13400":["实名认证 - 未输入",375,812,"media/a7157e0b165cf851.webp",812],"907:13437":["实名认证 - 已输入",375,812,"media/7cfbc2c2f4f847ee.webp",812],"907:13720":["创建密码-未输入",375,812,"media/7e5373688078719e.webp",812],"907:13738":["退出青少年模式 密码错误，请重试",375,812,"media/e3bbe1bf602c913b.webp",812],"907:13757":["退出青少年模式 请输入密码验证",375,812,"media/e828a348b565a7d7.webp",812],"907:13776":["创建密码-已输入",375,812,"media/d0a00c409f9b0223.webp",812],"907:13799":["确认密码 请再次输入密码",375,812,"media/fbba54b33cf3d242.webp",812],"907:14011":["退出登录",375,812,"media/848211d84e6170c8.webp",812],"907:14723":["抖音/短视频爆款",375,812,"media/31a18bf76aea09f0.webp",812],"920:14974":["作品 - 视频详情 16:9",375,812,"media/107ec57ac50f7ad7.webp",812],"920:15145":["作品 - 图文详情 16:9",375,812,"media/31a7dd77fad88919.webp",812],"920:15214":["9:16",375,812,"media/9c4d1b6650995ba6.webp",812],"1075:18686":["3:4",375,812,"media/5eaf7012563d778e.webp",812],"1075:18738":["4:3",375,812,"media/d00e34b359de6aca.webp",812],"1082:21501":["图文详情",375,812,"media/9cb3d8fc1131374e.webp",812],"1075:18790":["3:2",375,812,"media/17edfb332c25db2c.webp",812],"1075:18842":["1:1",375,812,"media/92e200bb3226542c.webp",812],"925:16111":["做同款",375,812,"media/1d52c89f27032b34.webp",812],"1082:27323":["做同款",375,812,"media/aa22e98ea91960a6.webp",812],"925:16166":["分享",375,812,"media/85d40269eda7aaf3.webp",812],"925:16574":["小红书/图文笔记",375,812,"media/54a9c4dd367d2887.webp",812],"1192:22165":["小红书笔记",375,812,"media/4b09a00e3aa2288a.webp",812],"1213:22285":["小红书笔记 - 下滑看评论",375,1192,"media/0b1b82e59e1341ce.webp",1192],"1213:22509":["小红书笔记 - 评论空",375,1132,"media/b32295bf0fdc49fd.webp",1132],"925:16732":["小红书/图文笔记",375,812,"media/d62c53f47183621d.webp",812],"1082:20730":["抖音视频详情",375,812,"media/8da44429394c1b42.webp",812],"1192:22096":["视频详情 - 默认",375,812,"media/f393f8083d9eb7c3.webp",812],"1213:22886":["视频详情 - 拖拉进度条",375,812,"media/885da91b42c09784.webp",812],"1082:20830":["删除确认",375,812,"media/b28711512b0fdfd0.webp",812],"1082:20841":["评论",375,812,"media/c286ea91bdea0c40.webp",812],"1082:20861":["激活输入框 - 默认高度",375,812,"media/dfc7c189595b61a9.webp",812],"1082:20872":["激活输入框 - 3行",375,812,"media/c4dbb8aeb85e1d7d.webp",812],"1082:20880":["激活输入框 - 最高尺寸",375,812,"media/6da307388fc5154e.webp",812],"1082:21818":["首页-未登录",375,1022,"media/b11e36359d6a13ca.webp",1022],"1082:22101":["已登录",375,1022,"media/447aa26bfc316e66.webp",1022],"1406:8749":["已登录",375,812,"media/a4738809f62d4610.webp",812],"1082:21838":["确认支付",375,812,"media/8b125577a38e79ea.webp",812],"1082:21864":["支付成功",375,812,"media/137e93c9ebb6ddc0.webp",812],"1082:22782":["正在输入-上面信息往上走（24px间距）",375,812,"media/19e33635c8bb31bf.webp",812],"1192:16003":["上传2张",375,812,"media/66a9327f3854589d.webp",812],"1192:16288":["上传多张图片 - 输入框最高尺寸",375,812,"media/1162523e91278b6f.webp",812],"1192:16616":["上传一个文件",375,812,"media/9b1bd6568f203014.webp",812],"1192:17006":["上传多个文件",375,1047,"media/a8504a21b91f4198.webp",1047],"1082:35849":["点+号后 - 按下语音",375,812,"media/4f0745fae6e029ad.webp",812],"1192:19650":["AI回复样式",375,2122,"media/07e9d78fe9b206f9.webp",2122],"1192:20064":["用户发送样式",375,1510,"media/045b58d2fe403c77.webp",1510],"1082:22881":["2行",375,812,"media/6b9c1548295074b8.webp",812],"1082:35948":["点语音icon样式",375,812,"media/ac4763bd3d1e4b2e.webp",812],"1082:22981":["3行",375,812,"media/acc79c8f52d77fa2.webp",812],"1082:36046":["语音-按住说话",375,812,"media/a2454ced346cf206.webp",812],"1192:17783":["松开取消",375,812,"media/24b4a6e943c012ce.webp",812],"1082:23081":["最高样式",375,812,"media/a0eccb94a21d4596.webp",812],"1082:23281":["对话生成中-输入框样式",375,812,"media/9cb90042293cbbad.webp",812],"1082:23381":["AI回答中-终止对话",375,812,"media/f6fcd74b02e8ff69.webp",812],"1082:33908":["往上翻记录（复位箭头出现）",375,812,"media/ce8a45555277cde0.webp",812],"1082:34077":["点击+号",375,812,"media/ab49569865bc025f.webp",812],"1082:27430":["展开",375,812,"media/42fb31d96153d02a.webp",812],"1082:28672":["选择图片",375,812,"media/ac947b4d859bd246.webp",812],"1082:28716":["可以勾选原图",375,812,"media/0991fa19d605cc27.webp",812]};
+const $=id=>document.getElementById(id), screen=$('screen');
+const flows=[
+ ['全能 Agent','188:2876','226:11801','1294:12080','1294:12329'],
+ ['生成图片','198:8778','200:12135','200:12214','200:14695'],
+ ['生成视频','198:9363','190:5112','200:12704','200:14575'],
+ ['小红书素材','198:9396','190:5463','200:13773','222:2306'],
+ ['抖音素材','198:9429','190:6434','222:2349','216:1766']
+];
+const HOME='1082:22101', CREATE='195:7617', PROFILE='901:12448';
+const quick=[['首页',HOME],['创作',CREATE],...flows.map(f=>[f[0],f[1]]),['我的作品',PROFILE],['历史对话','256:18479'],['登录','187:136'],['订阅积分','251:15417']];
+let id='', prev=[], epoch=0, prompt='', toastTimer;
+const replyText='可以围绕创作主题拆分内容，先明确受众，再确定画面、叙事和发布形式。';
+const btn=(label,fn)=>{const el=document.createElement('button');el.textContent=label;el.onclick=fn;return el;};
+const go=(key,record=true)=>{if(!source[key])return false;if(record&&id&&id!==key)prev.push(id);id=key;epoch++;render();return true;};
+const back=()=>go(prev.pop()||HOME,false);
+const note=t=>{$('toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',1600);};
+const nav=(name,key,x,y,w,h)=>[name,()=>go(key),x,y,w,h];
+function generate(f){
+ const token=epoch+1;
+ if(!go(f[2]))return;
+ setTimeout(()=>{if(epoch===token)go(f[3]);},1250);
+}
+function compose(f){
+ if(screen.querySelector('input'))return;
+ const el=document.createElement('input');el.className='draft';el.placeholder='输入创作需求，按 Enter 发送';el.value=prompt;
+ Object.assign(el.style,{left:'5%',width:'74%',top:'84%',height:'4.7%'});
+ el.onkeydown=e=>{if(e.key==='Enter'){prompt=el.value.trim();generate(f);}if(e.key==='Escape')el.remove();};
+ screen.append(el);el.focus({preventScroll:true});
+}
+function contacts(){
+ const items=[];
+ const add=(...v)=>{if(source[v[1]])items.push(nav(...v));};
+ const H=source[id][4], Y=H-89;
+ const navbar=()=>{add('首页',HOME,0,Y,124,57);add('创作',CREATE,125,Y,124,57);add('我的作品',PROFILE,250,Y,124,57);};
+ if(id===CREATE){
+   add('关闭创作入口',prev.at(-1)||HOME,0,0,375,286);
+   flows.forEach((f,i)=>add(f[0],f[1],20,312+93*i,335,81));return items;
+ }
+ if(id===HOME||id==='1082:21818'||id==='1406:8749'){
+   navbar();add('登录', '187:136',0,44,375,54);add('打开作品详情','1192:22165',10,150,170,220);add('打开视频详情','1082:20730',190,150,175,220);return items;
+ }
+ if([PROFILE,'901:12390','1015:7773','1015:7961','1015:8172','1015:8313','901:12501','907:14301'].includes(id)){
+   navbar();add('设置','901:12548',322,48,50,50);add('我的作品',PROFILE,12,245,65,45);add('我的点赞','901:12501',87,245,72,45);add('我的收藏','907:14301',164,245,76,45);
+   [['全部',PROFILE],['图片','1015:7773'],['视频','1015:7961'],['图文笔记','1015:8172'],['短视频爆款','1015:8313']].forEach(([name,key],i)=>add(name,key,10+i*70,296,70,36));
+   add('打开作品','1192:22165',8,347,170,220);add('打开视频','1082:20730',187,347,178,220);return items;
+ }
+ if(!/^1082:/.test(id)||H<900)items.push(['返回',back,0,41,42,46]);
+ for(const f of flows){
+   if(id===f[1]){
+     navbar();flows.slice(0,4).forEach((v,i)=>add(v[0],v[1],i*90,H-205,88,36));
+     items.push(['输入创作需求',()=>compose(f),12,H-145,271,42],['发送示例',()=>generate(f),285,H-145,83,43]);
+     add('历史对话','256:18479',325,43,49,46);add('添加附件','1082:34077',327,H-151,47,47);return items;
+   }
+   if(id===f[2]){add('查看生成结果',f[3],16,145,340,70);return items;}
+   if(id===f[3]){
+     if(f===flows[0])add('消息操作',f[4],12,160,351,440);
+     else add('预览生成作品',f[4],12,150,351,430);
+     items.push(['重新生成',()=>generate(f),11,H-154,170,50]);
+     if(f!==flows[0])add('发布作品','198:10415',195,H-130,175,49);
+     return items;
+   }
+   if(id===f[4]&&f!==flows[0]){add('发布作品','198:10415',195,H-111,177,69);add('分享','925:16166',10,H-111,175,69);return items;}
+ }
+ if(id==='1294:12329'){
+   items.push(['复制回复',async()=>{try{await navigator.clipboard.writeText(replyText);note('已复制');}catch{note('浏览器未允许访问剪贴板');}back();},180,377,154,42],['删除回复',()=>{go('188:2876');note('已删除演示回复');},0,0,0,0],['重新生成',()=>generate(flows[0]),180,420,154,43]);return items;
+ }
+ const extra={
+ '256:15553':[['活动积分','256:15744',122,97,118,52],['消耗积分','256:15812',243,97,118,52],['积分规则','256:16124',311,42,64,48]],
+ '256:15744':[['增购积分','256:15553',0,97,122,52],['消耗积分','256:15812',243,97,118,52]],
+ '256:15812':[['增购积分','256:15553',0,97,122,52],['活动积分','256:15744',122,97,118,52]],
+ '901:12820':[['上传头像','901:13028',14,85,347,58],['编辑名字','907:13235',14,143,347,58],['编辑简介','907:13545',14,200,347,55],['实名认证','907:13400',14,255,347,60]],
+ '907:13235':[['保存名字','907:13474',275,43,100,48]],
+ '907:13400':[['填写认证信息','907:13437',15,130,348,240]],
+ '907:13437':[['模拟认证','187:363',22,H-125,332,72]],
+ '907:14011':[['确认退出','901:12390',190,H-120,170,72]],
+ '1082:34077':[['选择图片','1082:28672',15,H-147,85,80],['选择文件','1192:16616',110,H-147,93,80],['语音输入','1082:35948',211,H-147,93,80]],
+ '1082:28672':[['确认选择','1192:16003',275,H-96,100,65]],
+ '1082:20841':[['输入评论','1082:20861',12,H-98,350,65]],
+ '1213:22285':[['评论输入','1082:20861',12,H-98,350,65]],
+ '174:6186':flows.map((f,i)=>[f[0],f[1],[0,64,146,228,306][i],[693,625,592,625,693][i],70,68]),
+
+ '187:136':[['获取验证码','187:158',40,260,300,74]],'187:158':[['登录','753:5084',28,472,319,60]],'753:5084':[['查看首页',HOME,30,470,315,85]],
+ '198:10415':[['编辑作品信息','216:1726',12,115,351,210],['发布作品',PROFILE,22,H-110,330,75]],
+ '216:1726':[['发布作品',PROFILE,22,H-110,330,75]],
+ '256:18479':[['打开历史对话','1294:12080',10,173,350,145],['新对话','188:2876',8,72,347,73]],
+ '901:12548':[['账户资料','901:12820',12,88,350,74],['联系客服','907:13899',12,276,350,64],['退出登录','907:14011',12,H-110,350,65]],
+ '251:15417':[['我的积分','256:15553',13,110,350,90],['确认订阅','1082:21838',16,H-122,345,80]],
+ '1082:21838':[['模拟确认支付','1082:21864',22,H-111,330,72]],'1082:21864':[['返回首页',HOME,22,H-111,330,72]],
+ '1192:22165':[['查看评论','1213:22285',12,H-131,350,90],['分享','925:16166',322,43,48,45]],
+ '1082:20730':[['查看评论','1082:20841',300,H-283,75,95],['分享','925:16166',300,H-171,75,83]],
+ '925:16166':[['关闭分享',prev.at(-1)||PROFILE,0,44,375,360]]
+ };(extra[id]||[]).forEach(v=>add(...v));return items;
+}
+function render(){
+ const [name,w,h,url,sourceHeight]=source[id];
+ $('current').textContent=name;
+ $('screens').value=id;
+ screen.replaceChildren();
+ screen.classList.remove('enter');void screen.offsetWidth;screen.classList.add('enter');
+ const image=new Image();image.src=url;image.alt=name;image.width=w;image.height=h;image.style.aspectRatio=w+'/'+h;image.style.height='auto';screen.append(image);
+ $('phone').scrollTop=0;
+ $('actions').replaceChildren();
+ for(const [label,fn,x,y,ww,hh] of contacts()){
+   if(!ww||!hh){$('actions').append(btn(label,fn));continue;}
+   const el=btn(label,fn);el.className='hit';el.setAttribute('aria-label',label);el.title=label;
+   Object.assign(el.style,{left:x/375*100+'%',top:y/sourceHeight*100+'%',width:ww/375*100+'%',height:hh/sourceHeight*100+'%'});
+   if(label==='消息操作'){
+     let timer;
+     el.onpointerdown=()=>{timer=setTimeout(fn,460);};
+     el.oncontextmenu=e=>{e.preventDefault();clearTimeout(timer);fn();};
+     ['pointerup','pointercancel','pointerleave'].forEach(event=>el.addEventListener(event,()=>clearTimeout(timer)));
+   }
+   screen.append(el);$('actions').append(btn(label,fn));
+ }
+ const flow=flows.find(f=>f[2]===id||f[3]===id);
+ if(prompt&&flow){
+    const inputBubble=document.createElement('div');inputBubble.className='sent-demo';inputBubble.title='本次输入，生成效果使用演示数据';inputBubble.textContent=prompt;screen.append(inputBubble);
+ }
+}
+function index(){
+ const q=$('search').value.toLocaleLowerCase().trim();$('screens').replaceChildren();
+ for(const [key,s] of Object.entries(source)){if(!s[0].toLocaleLowerCase().includes(q))continue;const o=new Option(s[0],key);$('screens').append(o);}
+ $('screens').value=id;
+}
+quick.forEach(([name,key])=>{if(source[key])$('quick').append(btn(name,()=>go(key)));});
+$('screens').onchange=()=>go($('screens').value);$('search').oninput=index;
+$('back').onclick=back;$('reset').onclick=()=>{prev=[];go(HOME,false);};
+$('mark').onclick=()=>{const shown=screen.classList.toggle('mark');$('mark').textContent=shown?'隐藏热区':'显示热区';};
+const demoNavigation = $('demo-navigation');
+$('nav-done').onclick = () => demoNavigation.close();
+demoNavigation.addEventListener('click', event => {
+  if (event.target.closest('#quick button,#actions button,#back,#reset')) demoNavigation.close();
+});
+$('screens').addEventListener('change', () => demoNavigation.close());
+index();go(source[HOME]?HOME:Object.keys(source)[0],false);
+</script></html>

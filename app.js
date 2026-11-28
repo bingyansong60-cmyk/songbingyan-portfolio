@@ -1,5 +1,5 @@
 const projects = [
-  ['ai','恒智易 AI｜智能体创作平台 2.0、3.0','APP','2026.04–05','AI 智能体应用 · 产品改版 · 多端适配','支持以文本、图像和视频指令进行智能对话与内容生成，也可创建个性化智能体。','home-imgRectangle2'],
+  ['ai','恒智易 AI｜智能体创作平台 2.0','APP','2026.04–05','AI 智能体应用 · 产品改版 · 多端适配','支持以文本、图像和视频指令进行智能对话与内容生成，也可创建个性化智能体。','home-imgRectangle2'],
   ['ai3','恒智易 AI｜智能体创作平台 3.0','APP','2026.09–10','AI 智能体应用 · 产品改版 · 多端适配','围绕智能对话和多模态内容创作进行视觉升级，覆盖手机与 iPad 场景。'],
   ['work','恒智易 Work｜AI 智能办公工作台','macOS / Win','2026.10–11','AI 智能办公 · 桌面端应用','以自然语言交互串联任务发起、过程处理、结果预览和交付。','work-imgRectangle4'],
   ['haieasy','Haieasy｜AI 录音与会议助手','APP','2026.05–06','海外 APP · 多语言本地化 · iPad 适配','面向海外市场的 AI 助手，结合智能对话与 AI 硬件，服务问答及办公记录。'],
@@ -33,6 +33,13 @@ projects.push(
   ['work-platform','智易 Work｜平台管理端','后台管理','','企业 AI 服务 · 多租户运营','连接企业租户、AI 服务审核与平台日常运营。'],
   ['work-enterprise','智易 Work｜企业后台','后台管理','','组织管理 · AI 应用与资源','围绕部门、成员、知识库与额度组织企业 AI 管理任务。']
 );
+const archiveProjects = [
+  ['car','车创客 H5','H5','2024.04','汽车服务 · 金融产品','面向中小微企业及渠道合伙人的融资服务平台，提供贷款申请、车辆估值和贷款计算。','archive-car'],
+  ['song','松珍心理 H5','H5','2023.09','心理健康 · 在线测评','围绕在线心理测评和一对一咨询预约，完成从零到一的界面与设计规范。','archive-song'],
+  ['saas-admin','电商 SaaS 后台管理系统','后台管理','2022.10 – 2023.03','电商产品 · 商家后台','面向商家的电商管理平台，独立负责从零到一的界面设计与视觉规范。','archive-admin'],
+  ['saas-mini','SaaS 电商小程序','小程序','2022.10 – 2023.03','电商产品 · 品牌小程序','为商家搭建品牌电商小程序，独立负责从零到一的界面设计与视觉规范组件。','archive-mini']
+];
+projects.push(...archiveProjects);
 projects.push(['channel','恒先锋｜渠道推广运营端','APP','','渠道推广 · 运营工具','面向行业从业者的智能推广与渠道运营工具。']);
 const cardDescriptions = Object.fromEntries(projects.map(p=>[p[0],p[5]]));
 for(const project of projects){
@@ -58,18 +65,9 @@ projects.push(
   ['operations','恒生活｜运营活动设计','UI运营活动','','本地生活 · 运营活动','覆盖签到与优惠券等运营活动。']
 );
 const categories = {
-  APP: ['APP','macOS / Win'],
+  APP: ['APP','macOS / Windows','macOS / Win'],
   '终端硬件':['硬件大屏'],
   '后台管理':['后台管理','Web']
-};
-const topics = {
-  AI:/AI|智能体|AIGC/i,
-  金融产品:/金融|分期/,
-  电商产品:/商城|零售|货柜|售货/,
-  海外产品:/海外|EZvend|Haieasy|GRABOT/i,
-  医疗健康:/医疗|健康/,
-  娱乐潮玩:/潮玩|娱乐|弹珠|小说|短剧/,
-  生活方式:/生活|充电|汽车/
 };
 function node(id){return app.querySelector('[data-node-id="'+id+'"]');}
 function action(el,fn){
@@ -108,55 +106,6 @@ function bindNavigation(page){
     });
   }
 }
-function bindWork(){
-  const grid=node('297:5334');
-  const baseCard=grid.firstElementChild;
-  const listedOrder=workOrder.slice(0,27);
-  grid.replaceChildren(...listedOrder.map(()=>baseCard.cloneNode(true)));
-  const allCards=[...grid.children];
-  const buttons=[...node('297:3022').children];
-  const topicButtons=[];
-  node('297:5437')?.remove();
-  topic='所有类别';
-  allCards.forEach((card,i)=>{
-    const project=projects.find(p=>p[0]===listedOrder[i]);
-    if(!project)return;
-    const record=workbookProjects[project[0]];
-    const source=record?.cover?.src||null;
-    if(source){
-      const holder=card.firstElementChild;
-      holder.replaceChildren();
-      const image=document.createElement('img');image.src=source;image.alt=project[1]+'项目封面';image.loading='lazy';holder.append(image);
-    }else{
-      card.firstElementChild.innerHTML='<div class="admin-cover">'+project[1]+'</div>';
-    }
-    const info=card.lastElementChild;
-    info.firstElementChild.textContent=project[1];
-    info.lastElementChild.textContent=project[3];
-    card.dataset.project=project[0];
-    card.setAttribute('aria-label',project[1]);
-    go(card,'project/'+project[0]);
-  });
-  const update=()=>{
-    buttons.forEach(b=>b.setAttribute('aria-pressed',b.textContent.trim()===platform));
-    topicButtons.forEach(b=>b.setAttribute('aria-pressed',b.textContent.trim()===topic));
-    allCards.forEach(c=>{
-      const p=projects.find(p=>p[0]===c.dataset.project);
-      c.hidden=!!p&&!((platform==='全部项目'||(categories[platform]||[platform]).includes(p[2]))&&(!topics[topic]||topics[topic].test(p.slice(1,6).join(' '))));
-    });
-    const empty=grid.querySelector('.no-projects');
-    empty.hidden=allCards.some(c=>!c.hidden);
-    installMotion();
-    if(!motion.matches)grid.animate([{opacity:.65,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
-  };
-  const empty=document.createElement('p');
-  empty.className='no-projects';
-  empty.textContent='当前筛选下暂无项目';
-  grid.append(empty);
-  buttons.forEach(b=>action(b,()=>{platform=b.textContent.trim();update();}));
-  topicButtons.forEach(b=>action(b,()=>{topic=b.textContent.trim();update();}));
-  update();
-}
 function prepareLayout(key){
   const frame=app.querySelector('.artboard');
   frame.dataset.page=key;
@@ -177,15 +126,7 @@ function prepareLayout(key){
   header?.remove();
   if(key!=='detail')app.prepend(nav);
   if(key==='home'){
-    app.querySelector('img[src="assets/figma/home-imgImage6.webp"]')?.remove();
-    node('612:13666')?.setAttribute('data-name','宋冰艳个人照片');
-    ['612:13640','612:13672'].forEach(id=>node(id)?.classList.add('hero-flower'));
-    const hero=document.createElement('section');
-    hero.className='compact-hero';
-    hero.innerHTML='<img src="assets/figma/home-imgCd43Dcf946985Cd8717Fffd12A5F020C1.webp" alt="宋冰艳"><h1>我是 <em>宋冰艳</em><br>5年 UI 设计经验</h1><p>设计项目超 50+ 并上线</p><div><a href="#contact">联系面试</a><a href="#resume">查看简历</a></div>';
-    node('297:2783').before(hero);
-
-
+    mountHomeIntro(frame,node('297:2783'));
   }
   if(key==='about'){
     const collage=node('330:47878');
@@ -200,7 +141,6 @@ function prepareLayout(key){
       <span class="tool-sticker sticker-cross" aria-hidden="true">跨端适配</span>
       <span class="tool-sticker sticker-figma" aria-hidden="true">Figma<br>可编辑</span>`;
   }
-  if(key==='home')node('612:13644')?.remove();
 }
 const caseNotes={
   ai:['梳理对话首页、侧边栏和智能体入口，支持写作、视频和图片生成。','将侧边栏从点击图标展开改为向右滑动打开，并适配 iPad。'],
@@ -211,20 +151,38 @@ const caseNotes={
   pos:['梳理刷卡授权、开门购物和支付流程，并覆盖欠款补缴与设备异常状态。'],
   'overseas-admin':['按准入、资料、订单、经营数据和渠道管理组织后台模块。']
 };
+const detailPaperSizes = '(max-width: 1236px) calc(100vw - 36px), 1200px';
+function detailImageAttributes(src,sizes) {
+  const dimensions = detailReadingImages[src];
+  if (!dimensions) return `src="${src}"`;
+  const [width,height,...variants] = dimensions;
+  const name = src.slice(src.lastIndexOf('/')+1,-5);
+  const sources = variants.map(w => `assets/detail-reading/${name}-${w}.webp ${w}w`);
+  sources.push(`${src} ${width}w`);
+  return `width="${width}" height="${height}" sizes="${sizes}" srcset="${sources.join(', ')}" src="${src}"`;
+}
 function caseView(project){
   const [id,title,platform,date,scope,summary,cover]=project;
+  if(archiveProjects.includes(project)){
+    const panels=caseEvidence.screens[id];
+    return `<article class="project-case editorial-case">
+      <div class="case-topline"><a class="case-back" href="#projects">全部项目</a><span>${platform} · UI 设计作品</span></div>
+      <header class="editorial-heading"><p class="case-scope">${scope}</p><h1>${title}</h1><p class="case-lead">${summary}</p><div class="case-facts"><div><span>项目日期</span><p>${date}</p></div></div></header>
+      <section class="interface-section archive-designs"><h2>设计稿展示</h2>${panels.map(({src,w,h},i)=>`<a href="${src}" target="_blank" rel="noopener" style="aspect-ratio:${w}/${h}" aria-label="查看${title}第${i+1}张原尺寸设计稿"><img ${detailImageAttributes(src,detailPaperSizes)} alt="${title}设计稿第${i+1}部分" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a>`).join('')}</section>
+    </article>`;
+  }
   const study=caseStudies[id];
   const record=workbookProjects[id];
   const next=projects.find(p=>p[0]===workOrder[(workOrder.indexOf(id)+1)%workOrder.length]);
   const screens=caseEvidence.screens[id]||[];
   const hero=cover?'assets/'+cover+'.webp':screens[0]?.src;
   const sections=[['overview','项目背景'],['strategy','设计策略'],['decisions','关键决策'],['ai-method','AI 协作'],['delivery','设计交付'],['review','复盘与验证'],...(screens.length?[['interfaces','设计稿展示']]:[])];
-  const gallery=screens.map((screen,i)=>`<figure class="evidence-screen ${screen.w/screen.h>1.1?'wide-screen':''}"><button type="button" class="case-enlarge" data-image="${screen.src}" aria-label="放大${screen.label}"><img loading="lazy" src="${screen.src}" alt="${screen.label}"></button><figcaption><strong>${screen.label}</strong></figcaption></figure>`).join('');
+  const gallery=screens.map((screen,i)=>`<figure class="evidence-screen ${screen.w/screen.h>1.1?'wide-screen':''}"><button type="button" class="case-enlarge" data-image="${screen.src}" aria-label="放大${screen.label}"><img loading="lazy" decoding="async" ${detailImageAttributes(screen.src,'auto, '+detailPaperSizes)} alt="${screen.label}"></button><figcaption><strong>${screen.label}</strong></figcaption></figure>`).join('');
   const theme={ai:'#1783ff',ai3:'#1783ff',work:'#1783ff','ai-web':'#1783ff',life:'#ff6b00',merchant:'#ff6b00',cabinet:'#ff6b00',ezvend:'#0865fe',grabot:'#0865fe',studio:'#8653df',charging:'#ff8a00','charge-h5':'#ff8a00',health:'#ff6b00','work-platform':'#222222','work-enterprise':'#222222',pos:'#0865fe',wine:'#9b6639',box:'#7251c7',arcade:'#7251c7'}[id]||'#252835';
   return `<article class="project-case editorial-case" style="--project-accent:${theme}" data-project-id="${id}" data-kind="${platform==='后台管理'?'admin':platform==='硬件大屏'?'hardware':'product'}">
     <div class="case-topline"><a class="case-back" href="#projects">全部项目</a><span>${platform} · UI 设计作品</span></div>
     <header class="editorial-heading"><p class="case-scope">${scope}</p><h1>${title}</h1><p class="case-lead">${study.angle}</p><div class="case-facts"><div><span>服务人群</span><p>${study.audience}</p></div><div><span>设计范围</span><p>${study.scope}</p></div>${date?`<div><span>项目日期</span><p>${date}</p></div>`:''}${record?.status?'<div><span>上线状态</span><p>'+record.status+'</p></div>':''}</div></header>
-    ${hero?`<figure class="editorial-hero"><button type="button" class="case-enlarge" data-image="${hero}" aria-label="放大项目主图"><img src="${hero}" alt="${title}项目展示"></button></figure>`:''}
+    ${hero?`<figure class="editorial-hero"><button type="button" class="case-enlarge" data-image="${hero}" aria-label="放大项目主图"><img ${detailImageAttributes(hero,detailPaperSizes)} fetchpriority="high" decoding="async" alt="${title}项目展示"></button></figure>`:''}
     <section id="overview" class="editorial-section"><div class="section-title"><p>项目背景</p><h2>业务是什么，<br>设计负责什么。</h2></div><div class="section-body"><p class="large-copy">${summary}</p>${study.problem!==summary?'<p>'+study.problem+'</p>':''}</div></section>
     <section class="flow-band"><h2>核心任务路径</h2><ol class="case-flow">${study.flow.map(step=>`<li>${step}</li>`).join('')}</ol></section>
     ${record?.responsibility?'<section class="editorial-section personal-role"><div class="section-title"><p>个人贡献</p><h2>我负责的设计工作</h2></div><div class="section-body"><p class="responsibility-copy">'+record.responsibility+'</p>'+(record.team?'<p class="case-source">'+record.team+'</p>':'')+'</div></section>':''}
@@ -234,7 +192,7 @@ function caseView(project){
     <section id="delivery" class="editorial-section delivery-section"><div class="section-title"><p>设计交付</p><h2>从视觉表达，<br>走向产品落地。</h2></div><div class="section-body"><p class="large-copy">${study.scope}</p><div class="delivery-facts"><div><span>项目进度</span><strong>${record?.status||'以项目资料为准'}</strong></div><div><span>产品形态</span><strong>${platform}</strong></div>${date?`<div><span>项目周期</span><strong>${date}</strong></div>`:''}</div><p>以上以现有项目资料与设计稿为依据。具体界面及细节统一收录在页面末尾，可点击放大查看。</p></div></section>
     <section id="review" class="editorial-section review-section"><div class="section-title"><p>复盘与验证</p><h2>用可检查的标准，<br>继续验证设计。</h2></div><div class="section-body"><h3>本项目的检查重点</h3><p>${study.verify}</p><h3>面向交付继续核对</h3><p>依据关键任务检查页面入口、状态反馈、返回路径和组件一致性，结合开发走查与使用反馈持续修正。</p><p class="case-source">案例资料 · ${study.evidence}。</p></div></section>
     ${screens.length?`<section id="interfaces" class="interface-section"><div class="interface-heading"><div><p class="section-kicker">设计稿展示</p><h2>项目界面与设计细节</h2></div></div>${study.screenNote?`<div class="screen-reading"><h3>${study.screenNote.title}</h3><p>${study.screenNote.body}</p></div>`:`<div class="screen-reading"><h3>页面范围与信息组织</h3><p>${study.scope}。以下设计分析结合现有项目说明与已读取的画板结构整理。</p></div>`}<div class="screen-gallery">${gallery}</div></section>`:''}
-    <dialog class="image-dialog" aria-label="设计稿大图"><button class="dialog-close" aria-label="关闭大图">关闭</button><img alt="设计稿大图"></dialog>
+    <dialog class="image-dialog" aria-label="设计稿大图"><div class="editorial-image-tools"><a class="editorial-original" target="_blank" rel="noopener">查看原图 ↗</a><button class="dialog-close" aria-label="关闭大图">关闭</button></div><img alt="设计稿大图"></dialog>
   </article>`;
 }
 function bindCase(){
@@ -243,26 +201,145 @@ function bindCase(){
     document.getElementById(link.dataset.section)?.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});
   }));
   const dialog=app.querySelector('.image-dialog');
+  if(!dialog)return;
   app.querySelectorAll('.case-enlarge').forEach(button=>button.addEventListener('click',()=>{
     const image=dialog.querySelector('img');
     image.src=button.dataset.image;
+    dialog.querySelector('.editorial-original').href=button.dataset.image;
     image.alt=button.querySelector('img').alt;
     dialog.showModal();
   }));
   dialog?.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
   dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
 }
+// Coordinates follow each 1920 px Figma frame and exclude its shared site footer.
+
+let projectListReturn='#projects';
+
+const projectSequence = ['ai3','studio','work','ezvend','life','grabot','merchant'];
+
+function loadImagesNearReader(root) {
+  const images = root.querySelectorAll('img[data-src]');
+  function load(image) {
+    image.removeAttribute('loading');
+    if (image.dataset.srcset) {
+      image.srcset = image.dataset.srcset;
+      delete image.dataset.srcset;
+    }
+    image.src = image.dataset.src;
+    delete image.dataset.src;
+  }
+  if (!('IntersectionObserver' in window)) {
+    images.forEach(load);
+    return () => {};
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (entry.target.hasAttribute('data-src')) load(entry.target);
+    }
+  }, {root, rootMargin:'360px 0px'});
+  images.forEach(image => observer.observe(image));
+  const loadForPrint = () => {
+    observer.disconnect();
+    root.querySelectorAll('img[data-src]').forEach(load);
+  };
+  window.addEventListener('beforeprint', loadForPrint);
+  return () => {
+    observer.disconnect();
+    window.removeEventListener('beforeprint', loadForPrint);
+  };
+}
+
+function renderProjectLongform([id,title]){
+  const [introStart,introEnd,end] = projectLongforms[id];
+  const imageWidth = ['grabot','merchant'].includes(id) ? 5760 : 4200;
+  const position = projectSequence.indexOf(id);
+  const neighbor = (offset,label) => {
+    const neighborIndex = (position + offset + projectSequence.length) % projectSequence.length;
+    const project = projects.find(([candidate]) => candidate === projectSequence[neighborIndex]);
+    return project ? `<a href="#project/${project[0]}"><span>${label}</span><strong>${project[1]}</strong></a>` : '';
+  };
+  let tile = 0;
+  const artwork = (start,stop) => {
+    const parts = [];
+    for (let y = start; y < stop; y += 1024) {
+      const nextY = Math.min(stop,y+1024);
+      const height = Math.round(nextY*imageWidth/1920) - Math.round(y*imageWidth/1920);
+      const path = 'assets/case-artwork/' + id + '-' + String(tile).padStart(2,'0');
+      const sources = caseImageSources(path);
+      const attributes = tile === 0
+        ? `sizes="${caseImageSizes}" srcset="${sources}" src="${path}-sm.webp?v=2" fetchpriority="high"`
+        : `sizes="${caseImageSizes}" data-srcset="${sources}" data-src="${path}-sm.webp?v=2"`;
+      parts.push(`<div class="portfolio-art-tile" data-art-height="${nextY-y}"><a class="artwork-zoom-link" href="${path}.webp${path.endsWith('/grabot-18') ? '?v=2' : ''}" style="aspect-ratio:${imageWidth} / ${height}" aria-label="放大${title}第 ${tile+1} 段设计稿"><img ${attributes} width="${imageWidth}" height="${height}" alt="${title} · ${tile===0?'项目封面':'设计稿第 '+(tile+1)+' 段'}" decoding="async"></a></div>`);
+      tile++;
+    }
+    return '<div class="portfolio-case-panel">'+parts.join('')+'</div>';
+  };
+  const intro = introEnd > introStart ? `<section class="portfolio-intro" aria-label="项目介绍" style="aspect-ratio:1920 / ${introEnd-introStart}"><div class="portfolio-intro-canvas" style="height:${introEnd-introStart}px">${caseIntros[id].replace(/(<img\b[^>]*?) src=/g, '$1 data-src=')}</div></section>` : '';
+  const content = intro ? artwork(0,introStart) + intro + artwork(introEnd,end) : artwork(0,end);
+  app.innerHTML = `<article class="portfolio-case" tabindex="0" aria-label="${title}">
+    <div class="portfolio-case-paper">
+      ${content}
+      <div class="portfolio-signoff"><img src="assets/case-artwork/end-note.webp" width="4200" height="900" alt="谢谢您看到这里！宋冰艳" loading="lazy" decoding="async"></div>
+      <nav class="portfolio-neighbors" aria-label="浏览其他项目">${neighbor(-1,'上一个项目')}${neighbor(1,'下一个项目')}</nav>
+    <footer class="portfolio-case-end">
+    <div class="portfolio-contacts">
+      <button type="button" class="portfolio-copy" aria-label="复制邮箱 3107177196@qq.com"><img src="assets/detail-mail.svg" alt="">3107177196@qq.com</button>
+      <a href="https://www.xiaohongshu.com/user/profile/6170d20f000000000201dafa?m_source=pinpai" aria-label="小红书" target="_blank" rel="noopener"><img src="assets/detail-xiaohongshu.svg" alt=""></a>
+      <a href="https://space.bilibili.com/1215267068/lists/8437406?type=season" aria-label="哔哩哔哩" target="_blank" rel="noopener"><img src="assets/detail-bilibili.svg" alt=""></a>
+      <a href="https://github.com/bingyansong60-cmyk" aria-label="GitHub" target="_blank" rel="noopener"><img src="assets/detail-github.svg" alt=""></a>
+    </div>
+    <p>感谢你的访问，保持好奇，认真设计。</p>
+    <small>© 宋冰艳 2026</small>
+    </footer>
+    </div>
+  </article>
+  <button type="button" class="portfolio-back-top" hidden>↑　返回顶部</button>`;
+  const root = app.querySelector('.portfolio-case');
+  window.mountDetailShell({root,projectId:id,title,backHref:projectListReturn});
+  enableCaseText(root,id);
+  bindArtworkZoom(root);
+  const introFrame = root.querySelector('.portfolio-intro');
+  let observer;
+  if (introFrame) {
+    const fitIntro = () => { introFrame.firstElementChild.style.transform = 'scale('+introFrame.clientWidth/1920+')'; };
+    fitIntro();
+    observer = new ResizeObserver(fitIntro);
+    observer.observe(introFrame);
+  }
+  const stopLoadingImages = loadImagesNearReader(root);
+  const cleanup = window.cleanupDetailShell;
+  window.cleanupDetailShell = () => { observer?.disconnect(); stopLoadingImages(); cleanup(); };
+  const top = app.querySelector('.portfolio-back-top');
+  root.addEventListener('scroll', () => { top.hidden = root.scrollTop <= 0; }, {passive:true});
+  top.addEventListener('click', () => {
+    root.focus({preventScroll:true});
+    root.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});
+  });
+  app.querySelector('.portfolio-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('3107177196@qq.com');
+      notify('邮箱已复制');
+    } catch {
+      notify('请手动复制邮箱 3107177196@qq.com');
+    }
+  });
+  window.scrollTo(0,0);
+}
+
 function render(){
   window.cleanupDetailShell?.();
   const [page,id]=(location.hash.slice(1)||'home').split('/');
+  if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':'#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
   const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
-  if(project?.[0]==='ai3'){location.replace('cases/ai3/index.html');return;}
-  if(project?.[0]==='work'){location.replace('cases/work/index.html');return;}
-  if(project?.[0]==='ezvend'){location.replace('cases/ezvend/index.html');return;}
+  if (project && id === 'charging') { location.replace('cases/charging/'); return; }
+  if(project && projectLongforms[id]){renderProjectLongform(project);return;}
   if(page==='article'){renderArticle(id);return;}
-  const board=artboards[key]||artboards.home;
-  app.innerHTML='<div class="artboard" style="height:'+board.height+'px">'+(project?caseView(project):board.html)+'</div>';
+  const content = project ? caseView(project) : key === 'work' ? '' : (artboards[key] || artboards.home).html;
+  app.innerHTML='<div class="artboard">'+content+'</div>';
   prepareLayout(key);
   bindNavigation(page);
   if(key==='home'){
@@ -309,21 +386,14 @@ function render(){
       go(card,'project/'+id);card.setAttribute('aria-label',project[1]);grid.append(card);
     });
   }
-  if(key==='work')bindWork();
+  if(key==='work')mountProjectBrowser(app.querySelector('.artboard'));
   bindArticles();
-  if(project){bindCase();
-    const demoUrls = {
-      life: 'https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/hengshenghuo/',
-      grabot: 'https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/grabot/',
-      studio: 'https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/Hengzhiying/'
-    };
-    const demoUrl = demoUrls[project[0]];
-    window.mountDetailShell({root:app.querySelector('.project-case'),onDemo:demoUrl?()=>window.open(demoUrl,'_blank','noopener,noreferrer'):undefined,sections:[['overview','项目背景'],['strategy','设计策略'],['decisions','关键决策'],['ai-method','AI 协作'],['delivery','设计交付'],['review','复盘与验证'],...(caseEvidence.screens[project[0]]?.length?[['interfaces','设计稿展示']]:[])],demo:(caseEvidence.screens[project[0]]||[]).filter(x=>!x.label.includes('总览'))});}
+  if(project){bindCase();window.mountDetailShell({root:app.querySelector('.project-case'),projectId:id,title:project[1],backHref:projectListReturn});}
   if(key==='resume'&&printResume){
     printResume=false;
     setTimeout(()=>window.print(),450);
   }
-  if(key==='about'&&id==='workflows')node('330:46795')?.scrollIntoView({block:'start'});
+  if(key==='about'&&id==='workflows')node('288:1598')?.scrollIntoView({block:'start'});
   else window.scrollTo({top:0,behavior:'instant'});
   installMotion();
   if(initialized){
@@ -332,8 +402,20 @@ function render(){
     frame.focus({preventScroll:true});
   }
 }
-function route(){
-  if(initialized&&document.startViewTransition&&!motion.matches)document.startViewTransition(render);
+let routeVersion = 0;
+async function route(){
+  const version = ++routeVersion;
+  try {
+    await preparePageAssets(location.hash);
+  } catch {
+    if (version !== routeVersion) return;
+    window.cleanupDetailShell?.();
+    app.innerHTML = '<p role="status">页面资料未能加载。<button type="button">重新加载</button></p>';
+    app.querySelector('button').addEventListener('click',route);
+    return;
+  }
+  if (version !== routeVersion) return;
+  if(initialized&&document.startViewTransition&&!motion.matches&&!location.hash.startsWith('#project/')&&!app.querySelector('.portfolio-case'))document.startViewTransition(() => { if (version === routeVersion) render(); });
   else render();
   initialized=true;
 }
@@ -347,7 +429,14 @@ const workflowArticles = [
  {id:'editable-source',node:'288:1638',title:'Codex 到 Figma 生成源文件的工作流',intro:'重点是可编辑、可维护和符合项目规范，而不只是生成一张界面。',parts:[['提供结构化需求','明确页面结构、文本内容、尺寸及复用组件，让输出有具体依据。'],['建立真实图层','页面里的文字、图标、按钮和内容区域需要有清晰结构，重复元素优先使用组件。'],['核对设计规范','检查自动布局、颜色变量、字体层级和图层命名，确保后续可以继续修改。'],['人工完成最后一轮','逐项走查对齐、间距、溢出及交互状态，把可用的输出整理成完整交付文件。']]},
  {id:'miniapp-redesign',node:'288:1645',title:'用 ChatGPT 辅助小程序 UI 改版',intro:'把生成思路与真实产品约束结合，让改版能继续落地。',parts:[['梳理原有页面','整理已有功能、操作路径及需要保留的内容，明确此次改版的范围。'],['辅助生成设计方向','让 AI 围绕信息层级、模块布局和视觉风格提供候选思路，再根据业务进行筛选。'],['落成可编辑界面','在 Figma 中结合现有组件完成细化，统一导航、卡片、按钮及反馈样式。'],['检查完整性','核对小程序的页面跳转、系统栏、安全区、长文案及空状态，把视觉方案补全为可交付设计。']]}
 ];
-const workflowArticleLinks = ["https://www.xiaohongshu.com/discovery/item/6a0f1e5c000000000803ddff", "https://www.xiaohongshu.com/discovery/item/6a03548e0000000006036346", "https://www.xiaohongshu.com/discovery/item/69d66a1900000000220263e6", "https://www.xiaohongshu.com/explore/6aad733f0000000025035832", "https://www.bilibili.com/video/BV1skR2BkEEs?t=81.4", "https://www.bilibili.com/video/BV1AxGn6FEnK?t=146.7"];
+const workflowArticleLinks = [
+  "https://www.xiaohongshu.com/discovery/item/6a0f1e5c000000000803ddff?source=webshare&xhsshare=pc_web&xsec_token=ABUaPJ0Y2fFTV9bFtp2ZZdemdnoVGEy6GF60uKFFfjSR8=&xsec_source=pc_share",
+  "https://www.xiaohongshu.com/discovery/item/6a03548e0000000006036346?source=webshare&xhsshare=pc_web&xsec_token=ABz8ZM79oNwEca-_wIYqsfJMUCXM-qsWbWXWE--69IGUE=&xsec_source=pc_share",
+  "https://www.xiaohongshu.com/discovery/item/69d66a1900000000220263e6?source=webshare&xhsshare=pc_web&xsec_token=ABe9iyK_z0rzdLSfxwuZ8nxUp-nZOptqibtEuIoVQBk78=&xsec_source=pc_share",
+  "https://www.xiaohongshu.com/explore/6aad733f0000000025035832?xsec_token=AB43fp8grF9ZS3HaUgiXcP2AqtQNyApVGyvadPwhC9rQY=&xsec_source=pc_user",
+  "https://www.bilibili.com/video/BV1skR2BkEEs?t=81.4",
+  "https://www.bilibili.com/video/BV1AxGn6FEnK?t=146.7"
+];
 function bindArticles(){workflowArticles.forEach((article,index)=>{
  const card=node(article.node);if(!card)return;
  const link=document.createElement('a');
@@ -355,7 +444,7 @@ function bindArticles(){workflowArticles.forEach((article,index)=>{
  link.innerHTML=card.innerHTML;link.href=workflowArticleLinks[index];link.target='_blank';link.rel='noopener noreferrer';
  link.removeAttribute('role');link.removeAttribute('tabindex');
  link.setAttribute('aria-label','阅读原文：'+article.title+'（新标签页）');
- link.style.textDecoration='none';link.style.color='inherit';card.replaceWith(link);
+ link.classList.add('workflow-note-link');card.replaceWith(link);
 });}
 function renderArticle(id){
  const article=workflowArticles.find(a=>a.id===id);
@@ -368,7 +457,7 @@ function installMotion(){
  if(motion.matches||!('IntersectionObserver' in window))return;
  const groups='[data-project],[data-node-id="297:2685"]>div,[data-node-id="288:1566"]>div,[data-node-id="288:1606"]>div,.tool-folder,.tool-sticker,.evidence-screen,.case-facts>div,.editorial-decisions>article,.strategy-list>div,.delivery-facts>div,.ai-responsibilities>div,.case-flow>li,.screen-reading,.workflow-article section';
  const blocks=[...app.querySelectorAll(groups)];
- const text=[...app.querySelectorAll('h1,h2,h3,.artboard p,.workflow-article header,.workflow-article>p,.workflow-article footer')].filter(el=>!el.closest(groups)&&!el.closest('.site-nav,.case-topline,dialog,.compact-hero')&&!el.closest('[data-node-id="612:13663"],[data-node-id="612:13692"]'));
+ const text=[...app.querySelectorAll('h1,h2,h3,.artboard p,.workflow-article header,.workflow-article>p,.workflow-article footer')].filter(el=>!el.closest(groups)&&!el.closest('.site-nav,.case-topline,dialog,.home-intro')&&!el.closest('[data-node-id="612:13663"],[data-node-id="612:13692"]'));
  const targets=[...new Set([...blocks,...text])];
  // A small visible strip is sufficient even for very tall screenshots.
  revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -388,7 +477,7 @@ function installMotion(){
 
 let revealObserver;
 addEventListener('hashchange',route);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!app.querySelector('dialog[open]')&&location.hash.startsWith('#project/'))location.hash='projects';});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]')&&location.hash.startsWith('#project/'))location.hash='projects';});
 route();
 function fitPaper(){
   app.style.setProperty('--paper-scale',Math.min(1,app.clientWidth/1200));
