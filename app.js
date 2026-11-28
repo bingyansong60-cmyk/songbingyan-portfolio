@@ -313,6 +313,7 @@ function render(){
   bindArticles();
   if(project){bindCase();
     const demoUrls = {
+      life: 'https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/hengshenghuo/',
       grabot: 'https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/grabot/',
       studio: 'https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/Hengzhiying/'
     };
