@@ -114,7 +114,7 @@ function mountHomeIntro(frame, featured) {
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </form>
-        <p id="intro-question-privacy" class="intro-privacy">你输入的问题仅在当前页面显示。</p>
+        <p id="intro-question-privacy" class="intro-privacy">你输入的问题仅在当前页面显示</p>
         <p class="intro-credit">5 年设计经验 · 50 余个项目上线</p>
         <p class="intro-chat-note" hidden>回复来自我的作品集资料。<a href="#contact">联系我 ↗</a></p>
         <span class="intro-sr" role="status" aria-atomic="true"></span>

@@ -132,15 +132,85 @@ function prepareLayout(key){
     const collage=node('330:47878');
     collage.className='personal-toolkit';
     collage.innerHTML=`
-      <a class="tool-folder tool-sites" href="#home"><div class="tool-preview sites-preview"><img src="assets/figma/home-imgRectangle2.webp" alt=""><img src="assets/figma/home-imgContainer2.webp" alt=""></div><span class="folder-front"></span><strong>我的网站</strong></a>
-      <a class="tool-folder tool-plugins" href="https://shiyong-figma-plugins.abcgajgwhb.chatgpt.site/"><div class="tool-preview plugin-preview"><small>拾用 · Figma 插件导航</small><span>PSD ↔ Figma</span></div><span class="folder-front"></span><strong>我的插件</strong></a>
-      <a class="tool-folder tool-articles" href="#about/workflows"><div class="tool-preview article-preview"><small>六六 UI 设计师</small><span>Codex + Figma 工作流</span></div><span class="folder-front"></span><strong>学习文章</strong></a>
+      <button type="button" class="tool-folder tool-sites" data-folder="sites" aria-haspopup="dialog"><span class="tool-preview sites-preview" aria-hidden="true"><img loading="lazy" src="${workbookProjects.work.cover.src}" alt=""><img loading="lazy" src="${workbookProjects.ezvend.cover.src}" alt=""></span><span class="folder-front"></span><strong>我的网站</strong></button>
+      <button type="button" class="tool-folder tool-plugins" data-folder="plugins" aria-haspopup="dialog"><span class="tool-preview plugin-preview" aria-hidden="true"><span>PS → Figma</span><span>Figma → PS</span></span><span class="folder-front"></span><strong>我的插件</strong></button>
+      <button type="button" class="tool-folder tool-articles" data-folder="articles" aria-haspopup="dialog"><span class="tool-preview article-preview" aria-hidden="true"><img loading="lazy" src="${workbookProjects.ai3.cover.src}" alt=""></span><span class="folder-front"></span><strong>学习文章</strong></button>
       <span class="tool-sticker sticker-ai" aria-hidden="true">✦ AI 工作流</span>
       <span class="tool-sticker sticker-ui" aria-hidden="true">六六<br>UI 设计师</span>
       <span class="tool-sticker sticker-system" aria-hidden="true">设计规范</span>
       <span class="tool-sticker sticker-cross" aria-hidden="true">跨端适配</span>
-      <span class="tool-sticker sticker-figma" aria-hidden="true">Figma<br>可编辑</span>`;
+      <span class="tool-sticker sticker-figma" aria-hidden="true">Figma<br>设计</span>`;
+    bindToolkit(collage);
   }
+}
+function bindToolkit(collage){
+  const dialog=document.createElement('dialog');
+  dialog.className='toolkit-dialog';
+  dialog.setAttribute('aria-labelledby','toolkit-folder-title');
+  dialog.innerHTML=`<header><h2 id="toolkit-folder-title"></h2><form method="dialog"><button aria-label="关闭文件夹">×</button></form></header><div class="toolkit-body"></div>`;
+  app.append(dialog);
+  const body=dialog.querySelector('.toolkit-body');
+  const external=link=>{link.target='_blank';link.rel='noopener noreferrer';return link};
+  const heading=text=>{const h=document.createElement('h3');h.textContent=text;body.append(h)};
+  const grid=()=>{const g=document.createElement('div');g.className='toolkit-grid';body.append(g);return g};
+  const entry=(parent,name,href,detail='',cover='')=>{
+    const item=document.createElement(href?'a':'div');
+    item.className='toolkit-item';
+    if(href){item.href=href;if(!href.startsWith('#'))external(item)}
+    if(cover){const image=new Image();image.loading='lazy';image.alt='';image.src=cover;item.append(image)}
+    const label=document.createElement('strong');label.textContent=name;item.append(label);
+    if(detail){const note=document.createElement('small');note.textContent=detail;item.append(note)}
+    parent.append(item);return item;
+  };
+  function websites(){
+    heading('设计网站');
+    const resources=grid();
+    entry(resources,'宋冰艳 · UI 设计作品集','#home','当前作品集');
+    entry(resources,'拾用 · Figma 插件导航','https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/','插件库');
+    entry(resources,'Figma 字体快速查询','https://bingyansong60-cmyk.github.io/font-library/','字体库');
+    entry(resources,'UI 设计资料库','https://bingyansong60-cmyk.github.io/ui-design-resource-library/','设计资源');
+    heading('已上线项目');
+    const cards=grid();
+    const newest=['box','arcade','charging','ezvend','ai3','work','studio','life','grabot','merchant'];
+    const casePages={ai3:'cases/ai3/',charging:'cases/charging/',ezvend:'cases/ezvend/',work:'cases/work/'};
+    for(const id of new Set([...newest,...workOrder])){
+      const record=workbookProjects[id];
+      if(record?.status!=='已上线'||!projects.some(project=>project[0]===id))continue;
+      const card=document.createElement('div');card.className='toolkit-project';cards.append(card);
+      entry(card,record.name,casePages[id]||'#project/'+id,record.platform,record.cover?.src);
+      const demo=window.portfolioDemoFiles?.[id];
+      if(demo?.url||demo?.entry){
+        const link=external(document.createElement('a'));
+        link.className='toolkit-demo';link.textContent='打开演示 ↗';
+        link.setAttribute('aria-label',record.name+' · 打开演示');
+        link.href=demo.url||'demos/'+demo.entry;card.append(link);
+      }
+    }
+  }
+  function articles(){
+    const list=document.createElement('div');list.className='toolkit-reading';body.append(list);
+    workflowArticles.forEach((article,i)=>{
+      const item=entry(list,article.title,workflowArticleLinks[i],i<4?'小红书 ↗':'哔哩哔哩 ↗');
+      const id=['ai3','work','studio','arcade','ezvend','charging'][i];
+      const cover=new Image();cover.loading='lazy';cover.src=workbookProjects[id].cover.src;
+      cover.alt='';item.prepend(cover);
+    });
+  }
+  function plugins(){
+    const cards=grid();
+    entry(cards,'PS 转 Figma',null,'把 Photoshop 设计稿导入 Figma');
+    entry(cards,'Figma 转 PS',null,'把 Figma 设计稿导出为 PSD');
+  }
+  const contents={sites:websites,articles,plugins};
+  collage.querySelectorAll('[data-folder]').forEach(button=>button.addEventListener('click',()=>{
+    dialog.querySelector('h2').textContent=button.querySelector('strong').textContent;
+    body.replaceChildren();contents[button.dataset.folder]();dialog.showModal();body.scrollTop=0;
+  }));
+  dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return;
+    const box=dialog.getBoundingClientRect();
+    if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
+  });
 }
 const caseNotes={
   ai:['梳理对话首页、侧边栏和智能体入口，支持写作、视频和图片生成。','将侧边栏从点击图标展开改为向右滑动打开，并适配 iPad。'],
