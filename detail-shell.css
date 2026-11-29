@@ -151,3 +151,16 @@ body.detail-shell-page:not(:has(.portfolio-case)){padding-top:80px!important}
 .grabot-overview dd {margin:0}
 .grabot-overview-copy {position:absolute;top:380px;left:973px;width:769px;font-size:32px;line-height:1.8}
 .grabot-overview-copy p + p {margin-top:1.8em}
+
+/* Standalone cases keep the cover full bleed until the visitor starts reading. */
+.detail-shell-header.detail-scroll-header {
+  height: 56px;
+  padding-inline: clamp(16px, 4vw, 80px);
+  background: #fafafa;
+}
+.detail-scroll-header[hidden] { display: none; }
+.detail-scroll-header .detail-shell-back { min-height: 44px; }
+html:has(.detail-scroll-header) { scroll-padding-top: 68px; }
+@media (max-width: 600px) {
+  .detail-shell-header.detail-scroll-header { padding-inline: 12px; column-gap: 6px; }
+}

@@ -1,18 +1,36 @@
 (() => {
-  window.mountDetailShell = function ({root, projectId, title, backHref = '#projects'}) {
-    window.cleanupDetailShell?.();
-    document.body.classList.add('detail-shell-page');
-    root.classList.add('detail-shell-content');
+  function createDetailHeader(title, backHref, titleElement) {
     const header = document.createElement('header');
     header.className = 'detail-shell-header';
     header.innerHTML = '<a class="detail-shell-back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 5-7 6 7 6M5 11h9a6 6 0 0 1 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回</span></a>';
     header.firstElementChild.href = backHref;
     if (title) {
-      const name = document.createElement('h1');
+      const name = document.createElement(titleElement);
       name.className = 'portfolio-detail-title';
       name.textContent = title.split('｜')[0];
       header.append(name);
     }
+    return header;
+  }
+
+  const scrollTitle = document.currentScript?.dataset.scrollTitle;
+  if (scrollTitle) {
+    const header = createDetailHeader(scrollTitle, '../../#projects', 'span');
+    header.classList.add('detail-scroll-header');
+    const updateVisibility = () => {
+      header.hidden = window.scrollY < 56;
+    };
+    updateVisibility();
+    document.body.prepend(header);
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('pageshow', updateVisibility);
+  }
+
+  window.mountDetailShell = function ({root, projectId, title, backHref = '#projects'}) {
+    window.cleanupDetailShell?.();
+    document.body.classList.add('detail-shell-page');
+    root.classList.add('detail-shell-content');
+    const header = createDetailHeader(title, backHref, 'h1');
     root.before(header);
     const demo = window.portfolioDemoViewer.projects[projectId];
     let dialog;
