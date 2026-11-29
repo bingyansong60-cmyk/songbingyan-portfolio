@@ -23,10 +23,20 @@
     }
     nav.append(link);
   }
-  document.body.prepend(nav);
+  let homeVisible=false;
+  function syncHomeBackground() {
+    nav.classList.toggle('is-scrolled',homeVisible && window.scrollY>1);
+  }
+  if(!isCase) window.addEventListener('scroll',syncHomeBackground,{passive:true});
   function selectPage() {
-    const page = location.hash.slice(1).split('/')[0] || 'home';
-    const active = isCase || page === 'project' || page === 'work' ? 'projects' : page;
+    const [page,id]=(location.hash.slice(1)||'home').split('/');
+    const detail=isCase || (page==='project' && projects.some(p=>p[0]===id));
+    homeVisible=!isCase && page==='home';
+    document.documentElement.classList.toggle('portfolio-home-page',homeVisible);
+    syncHomeBackground();
+    if(detail){nav.remove();return;}
+    if(!nav.isConnected) document.body.prepend(nav);
+    const active=page==='project' || page==='work'?'projects':page;
     for (const link of nav.children) {
       if (link.dataset.route === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

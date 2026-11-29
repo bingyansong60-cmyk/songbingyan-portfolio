@@ -72,15 +72,6 @@
         trial.focus({preventScroll:true});
       });
     }
-    if (!header.querySelector('.detail-shell-trial')) {
-      const gallery=root.querySelector('.interface-section, .portfolio-case-panel:nth-last-of-type(1), .portfolio-case-panel, #overview');
-      if (gallery) {
-        const button=document.createElement('button');
-        button.type='button'; button.className='detail-shell-trial'; button.textContent='查看设计稿 ↓';
-        button.addEventListener('click',()=>gallery.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}));
-        header.append(button);
-      }
-    }
     window.cleanupDetailShell = () => {
       unmountViewer?.();
       header.remove(); dialog?.remove();

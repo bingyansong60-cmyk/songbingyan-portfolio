@@ -15,9 +15,11 @@ nav.portfolio-main-nav > a[aria-current] {color:#171724;font-weight:600}
 nav.portfolio-main-nav > a:hover {color:#171724}
 nav.portfolio-main-nav > a:focus-visible {outline:2px solid #7378fb;outline-offset:2px;border-radius:6px}
 
-html.portfolio-case-document, html:has(body.detail-shell-page) {padding-top:var(--portfolio-nav-height)}
-.portfolio-case-document nav.portfolio-main-nav,
-.detail-shell-page nav.portfolio-main-nav {position:fixed;inset:0 0 auto}
+html.portfolio-home-page nav.portfolio-main-nav{position:fixed;inset:0 0 auto;transition:background-color .2s ease,box-shadow .2s ease}
+html.portfolio-home-page nav.portfolio-main-nav:not(.is-scrolled){background:transparent;box-shadow:none;backdrop-filter:none}
+html.portfolio-home-page .home-intro{padding-block-start:var(--portfolio-nav-height)}
+@media(prefers-reduced-motion:reduce){html.portfolio-home-page nav.portfolio-main-nav{transition:none}}
+html.portfolio-case-document,html:has(body.detail-shell-page){--portfolio-nav-height:0px}
 .portfolio-case-document .detail-shell-header,
 .detail-shell-page .detail-shell-header {
   top:var(--portfolio-nav-height); height:var(--portfolio-detail-height);
@@ -68,7 +70,7 @@ html.custom-pointer:has(dialog[open]) .design-cursor,body.custom-pointer:has(dia
 .custom-pointer dialog[open],.custom-pointer dialog[open] *,.custom-pointer .toolkit-inline,.custom-pointer .toolkit-inline *{cursor:auto!important}
 .custom-pointer :is(dialog[open],.toolkit-inline) :is(a[href],button,[role=button]),.custom-pointer :is(dialog[open],.toolkit-inline) :is(a[href],button,[role=button]) *{cursor:pointer!important}
 .custom-pointer:has(.toolkit-inline:hover) .design-cursor{opacity:0!important}
-portfolio-footer .folio-social a[aria-label="小红书"] {padding:4px}
+portfolio-footer .folio-social a[aria-label="小红书"] {padding:4px 10px}
 portfolio-footer .folio-social a[aria-label="小红书"] img {width:34px;height:34px}
 .play-corner[hidden]{display:none}
 .play-corner {
