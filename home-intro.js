@@ -140,6 +140,7 @@ function mountHomeIntro(frame, featured) {
   let previous = null;
 
   function projectLink(project) {
+    if (!projects.some(([id]) => id === project)) return {label: '浏览全部作品', href: '#projects/all'};
     return {label: '查看项目', href: '#project/' + project};
   }
   function demoLink(project) {

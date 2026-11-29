@@ -70,7 +70,7 @@ function changeHero(delta) {
   $('#hero-screen-btn').setAttribute('aria-label','放大'+title+'界面');$('#hero-caption').textContent=title;
 }
 $('#hero-prev').onclick=()=>changeHero(-1);$('#hero-next').onclick=()=>changeHero(1);
-$('#hero-screen-btn').onclick=$('#hero-zoom').onclick=()=>showViewer(heroViews[heroIndex][0],heroViews.map(s=>s[0]));
+$('#hero-screen-btn').onclick=()=>showViewer(heroViews[heroIndex][0],heroViews.map(s=>s[0]));
 swipe($('.hero-visual'),changeHero);
 
 function slideshow(area,control,kind,delay,next) {
@@ -164,10 +164,9 @@ function galleryGroup(copy) {
   const group=document.createElement('div');group.className='gallery-set';if(copy)group.setAttribute('aria-hidden','true');
   galleryItems.forEach(([key,name])=>{
     const card=document.createElement('button');card.className='gallery-card';card.setAttribute('aria-label','放大'+name);if(copy)card.tabIndex=-1;
-    const frame=document.createElement('span');frame.className='gallery-mat';
-    const img=document.createElement('img');img.loading='lazy';img.width=1080;img.height=1920;img.src=asset(key);img.alt='';frame.append(img);
+    const img=document.createElement('img');img.loading='lazy';img.width=1080;img.height=1920;img.src=asset(key);img.alt='';
     const label=document.createElement('span');label.className='gal-caption';label.textContent=name;
-    card.append(frame,label);card.onclick=()=>showViewer(key,allKeys);group.append(card);
+    card.append(img,label);card.onclick=()=>showViewer(key,allKeys);group.append(card);
   });track.append(group);return group;
 }
 const originalGroup=galleryGroup(false);galleryGroup(true);
@@ -179,7 +178,7 @@ function tick(now) {
   last=now;frameID=requestAnimationFrame(tick);
 }
 function syncMarquee() {
-  cancelAnimationFrame(frameID);last=0;measure();playButton($('#gallery-play'),marqueeOn,'图集');
+  cancelAnimationFrame(frameID);last=0;measure();
   if(marqueeOn&&span&&marqueeVisible&&!document.hidden&&!dialog.open&&!hover&&!touch&&!port.contains(document.activeElement))frameID=requestAnimationFrame(tick);
 }
 function nudge(dir) {
@@ -187,7 +186,6 @@ function nudge(dir) {
   const step=originalGroup.children[1].offsetLeft-originalGroup.children[0].offsetLeft;
   position=(port.scrollLeft+step*dir+span)%span;port.scrollLeft=position;
 }
-$('#gallery-prev').onclick=()=>nudge(-1);$('#gallery-next').onclick=()=>nudge(1);$('#gallery-play').onclick=()=>{marqueeOn=!marqueeOn;syncMarquee()};
 port.addEventListener('scroll',()=>{if(span&&port.scrollLeft>=span){port.scrollLeft-=span;position=port.scrollLeft}},{passive:true});
 port.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;syncMarquee()}});
 port.addEventListener('pointerleave',()=>{hover=false;syncMarquee()});

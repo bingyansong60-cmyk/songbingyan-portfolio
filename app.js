@@ -52,7 +52,7 @@ for(const project of projects){
   const record=workbookProjects[project[0]];
   if(!record)continue;
   project[1]=record.name;
-  project[2]=['work-platform','work-enterprise','overseas-admin'].includes(project[0])?'后台管理':record.platform||project[2];
+  project[2]=['work-platform','work-enterprise'].includes(project[0])?'后台管理':record.platform||project[2];
   project[3]=record.date||'';
   project[4]=(record.type||project[4]).replace(/\n/g,' · ');
   project[5]=record.background||project[5];
@@ -65,9 +65,8 @@ let initialized = false;
 let printResume = false;
 let platform = '全部项目';
 let topic = '所有类别';
-const workOrder = ["ai3", "work", "life", "ezvend", "merchant", "studio", "loan", "cabinet", "charging", "arcade", "box", "box-saas", "pinball", "grabot", "wine", "pos", "vertical", "charge-h5", "arcade-h5", "drama", "book", "auto", "installment", "local", "health", "work-platform", "work-enterprise", "haieasy", "ai", "ai-web", "retail", "overseas-admin", "red-coupon", "app-coupon", "newcomer-coupon", "channel"];
+const workOrder = ["ai3", "work", "life", "ezvend", "merchant", "studio", "loan", "cabinet", "charging", "arcade", "box", "box-saas", "pinball", "grabot", "wine", "pos", "vertical", "charge-h5", "arcade-h5", "drama", "book", "auto", "installment", "local", "health", "work-platform", "work-enterprise", "haieasy", "ai", "ai-web", "retail", "red-coupon", "app-coupon", "newcomer-coupon", "channel"];
 projects.push(
-  ['overseas-admin','海外经销商管理系统','后台管理','','海外渠道 · 运营管理','涵盖经销商准入、资料、订单及经营数据。'],
   ["red-coupon", "18 元券包｜红包领取活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒生活以红色红包突出 18 元券包，连接货柜弹窗、领取明细和手机号注册。"],
   ["app-coupon", "18 元货柜券｜APP 联动活动", "UI运营活动", "", "本地生活 · 货柜活动", "从货柜入口领券，再进入恒生活 APP 扫码购物。蓝绿色天空与草地贯穿弹窗、领取和下载环节。"],
   ["newcomer-coupon", "30 元新人券｜货柜拉新活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒小花 APP 的新人货柜券活动。小程序展示 30 元券包，下载页说明使用入口，H5 承接用户注册。"],
@@ -334,8 +333,7 @@ const caseNotes={
   ezvend:['梳理精细化补货与快捷补货两种流程，以及新品申请和货道图导入。','复用现有组件，适配英语和印尼语，并跟进界面走查。'],
   merchant:['围绕扫码开门、库存和订单管理组织商家端入口。'],
   life:['梳理首页、商城和 AI 入口，设计优惠券拉新、小橙币签到等活动界面。'],
-  pos:['梳理刷卡授权、开门购物和支付流程，并覆盖欠款补缴与设备异常状态。'],
-  'overseas-admin':['按准入、资料、订单、经营数据和渠道管理组织后台模块。']
+  pos:['梳理刷卡授权、开门购物和支付流程，并覆盖欠款补缴与设备异常状态。']
 };
 const detailPaperSizes = '(max-width: 1236px) calc(100vw - 36px), 1200px';
 function detailImageAttributes(src,sizes) {
