@@ -64,33 +64,17 @@
   });
   if (!isCase) {
     const corner=document.createElement('button');
-    corner.type='button';corner.className='play-corner';corner.setAttribute('aria-label','揭开页角，进入设计游乐场');corner.setAttribute('aria-haspopup','dialog');
-    corner.innerHTML='<span class="play-hint">揭开看看 ↴</span><span class="play-fold" aria-hidden="true"></span>';
-    const play=document.createElement('dialog');play.className='play-sheet';play.setAttribute('aria-labelledby','play-sheet-title');
-    play.innerHTML='<header><h2 id="play-sheet-title">设计游乐场</h2><form method="dialog"><button aria-label="关闭设计游乐场">关闭 ×</button></form></header><div class="play-cards"></div>';
+    corner.type='button';corner.className='play-corner';corner.setAttribute('aria-label','揭开页角，进入项目画廊');corner.setAttribute('aria-haspopup','dialog');
+    corner.innerHTML='<span class="play-hint" aria-hidden="true">揭开看看<svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5c0 6 11 2 8-1C7 1 3 6 8 10s12 3 17 6m-6-1 6 1-1-6"/></svg></span><span class="play-fold" aria-hidden="true"></span>';
+    const play=document.createElement('dialog');
     document.body.append(corner,play);
-    const openPlay=()=>{
-      if(play.open || corner.hidden)return;
-      if(!play.querySelector('.play-cards').childElementCount){
-        for(const id of ['ai3','work','studio','ezvend','life','grabot']){
-          const demo=window.portfolioDemoFiles?.[id]; const project=workbookProjects[id];
-          if(!project || !(demo?.url || demo?.entry))continue;
-          const link=document.createElement('a');link.href=demo.url||new URL('demos/'+demo.entry,root).href;
-          link.target='_blank';link.rel='noopener';
-          const cover=new Image();cover.src=project.cover.src;cover.alt='';
-          const label=document.createElement('strong');label.textContent=demo.name+' ↗';
-          link.append(cover,label);play.querySelector('.play-cards').append(link);
-        }
-      }
-      play.showModal();
-    };
+    const openPlay=createProjectGallery(play,corner);
     corner.addEventListener('click',openPlay);
     let start;
     corner.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];corner.setPointerCapture(e.pointerId);});
     corner.addEventListener('pointermove',e=>{if(start){const delta=Math.max(0,Math.min(95,(start[0]-e.clientX+start[1]-e.clientY)/2));corner.style.setProperty('--stretch',delta+'px');}});
     corner.addEventListener('pointerup',e=>{if(start && ((start[0]-e.clientX)+(start[1]-e.clientY)>42))openPlay();start=null;corner.style.removeProperty('--stretch');});
     corner.addEventListener('pointercancel',()=>{start=null;corner.style.removeProperty('--stretch');});
-    play.addEventListener('click',e=>{if(e.target===play)play.close();});
     function updateCorner(){
       const page=location.hash.slice(1).split('/')[0]||'home';
       corner.hidden=!['home','about','contact'].includes(page);

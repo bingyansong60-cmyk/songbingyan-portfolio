@@ -629,13 +629,38 @@ addEventListener('resize',fitPaper);
 fitPaper();
 
 // The reference uses a 22px difference-blend cursor on desktop.
-const finePointer=matchMedia('(pointer: fine) and (min-width: 1024px)');
+const finePointer=matchMedia('(pointer: fine) and (hover: hover) and (min-width: 641px)');
 const designCursor=document.createElement('div');
-designCursor.className='design-cursor';designCursor.setAttribute('aria-hidden','true');document.body.append(designCursor);
-function syncDesignCursor(){document.documentElement.classList.toggle('custom-pointer',finePointer.matches);designCursor.style.opacity='0';}
-syncDesignCursor();finePointer.addEventListener('change',syncDesignCursor);
-window.addEventListener('pointermove',e=>{if(!finePointer.matches||e.pointerType==='touch')return;designCursor.style.left=e.clientX+'px';designCursor.style.top=e.clientY+'px';designCursor.style.opacity='1';},{passive:true});
-document.addEventListener('pointerleave',()=>designCursor.style.opacity='0');
-window.addEventListener('blur',()=>designCursor.style.opacity='0');
+designCursor.className='design-cursor';
+designCursor.setAttribute('aria-hidden','true');
+designCursor.innerHTML='<svg class="career-cursor-arrow" viewBox="0 0 21 24" aria-hidden="true"><path d="M2 1 19 15l-9 .5L5 22z" fill="#505052" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="career-cursor-tip">点击翻面</span>';
+document.body.append(designCursor);
+function hideDesignCursor(){
+  designCursor.style.opacity='0';
+  designCursor.classList.remove('over-career','is-down');
+}
+function syncDesignCursor(){
+  document.documentElement.classList.toggle('custom-pointer',finePointer.matches);
+  hideDesignCursor();
+}
+function updateDesignCursor(e){
+  if(!finePointer.matches || e.pointerType==='touch'){hideDesignCursor();return;}
+  const career=e.target.closest?.('.career-flip');
+  designCursor.classList.toggle('over-career',!!career);
+  if(career){
+    designCursor.classList.toggle('tip-left',e.clientX>innerWidth-126);
+    designCursor.classList.toggle('tip-up',e.clientY>innerHeight-72);
+  }
+  designCursor.style.left=e.clientX+'px';
+  designCursor.style.top=e.clientY+'px';
+  designCursor.style.opacity='1';
+}
+syncDesignCursor();
+finePointer.addEventListener('change',syncDesignCursor);
+window.addEventListener('pointermove',updateDesignCursor,{passive:true});
+document.addEventListener('pointerover',updateDesignCursor,{passive:true});
+document.addEventListener('pointerleave',hideDesignCursor);
+window.addEventListener('blur',hideDesignCursor);
+window.addEventListener('hashchange',hideDesignCursor);
 window.addEventListener('pointerdown',()=>designCursor.classList.add('is-down'),{passive:true});
 window.addEventListener('pointerup',()=>designCursor.classList.remove('is-down'),{passive:true});

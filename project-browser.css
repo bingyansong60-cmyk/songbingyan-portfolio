@@ -45,7 +45,7 @@
 .project-browser-caption {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;padding:14px 5px 3px;font-size:14px;line-height:1.5}
 .project-browser-caption strong {font-weight:550}.project-browser-caption span {color:#888;white-space:nowrap;font-size:12px}
 .project-browser-empty {padding:38px;text-align:center;color:#737373}
-.project-browser-contact {margin:100px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(22px,4vw,52px);min-height:180px;border-radius:24px;background:#6661a0 url(assets/project-list/imgImage6346587.webp) center bottom/100% auto no-repeat;color:white}
+.project-browser-contact {margin:100px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(22px,4vw,52px);min-height:180px;border-radius:24px;background:#e2e9fb url(assets/portfolio-media/contact-mist.webp) center/cover no-repeat;color:#161616}
 .project-browser-contact p {font-size:clamp(18px,2.4vw,36px);font-weight:520;line-height:1.6}
 .project-browser-contact a {flex-shrink:0;background:white;border-radius:30px;padding:13px clamp(18px,3vw,50px);color:#161616;text-decoration:none}
 .project-browser-contact {margin-bottom:80px}
