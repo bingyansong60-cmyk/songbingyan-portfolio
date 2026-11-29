@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04050a">
+<meta name="description" content="宋冰艳的 UI/UX 设计案例。小橙游艺将四类线下设备的计费、购币、启动与售后整合进微信小程序。">
+<title>小橙游艺 · 宋冰艳 UI/UX 作品集</title>
+<link rel="icon" href="assets/mark.webp">
+<style>
+:root {
+ --gallery-black:#060608;--screen-radius:24px;--ink:#101118;--sub:#555963;--paper:#fff;--line:#dadce3;--orange:#36559a;--ice:#c3e3fb;
+ --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
+ --latin:"Helvetica Neue","Arial",sans-serif;--edge:clamp(22px,6.5vw,106px)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:0}body{margin:0;font:400 16px/1.55 var(--sans);background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}body.modal-open{overflow:hidden}button,a{touch-action:manipulation;color:inherit;-webkit-tap-highlight-color:transparent}a{text-decoration:none}button{appearance:none;font:inherit;background:none;border:0;cursor:pointer;padding:0}button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #5599e7;outline-offset:4px}img{display:block;max-width:100%;height:auto}h1,h2,h3,p,figure,dl,dt,dd{margin:0}[hidden]{display:none!important}
+main,footer{max-width:1920px;margin-inline:auto}.page{width:min(calc(100% - 2 * var(--edge)),1450px);margin-inline:auto}.invert-link span,.inline-link span{font:18px/1 var(--latin)}.skip{position:fixed;top:-70px;left:10px;background:#fff;z-index:20;padding:10px}.skip:focus{top:8px}
+.eyeline{font:680 11px/1.3 var(--latin),var(--sans);letter-spacing:.12em;margin-bottom:17px}.page h2,.balance h2{font:760 clamp(32px,3.2vw,58px)/1.18 var(--sans);letter-spacing:-.063em}.body-text,.edge-head>p,.card-caption p,.state-description p,.qa-list dd{font-size:clamp(14px,1.05vw,18px);line-height:1.85;color:var(--sub)}.overview,.devices,.account,.qa{padding-block:clamp(64px,7.2vw,126px)}.overview{display:grid;grid-template-columns:.95fr 1.05fr;gap:8%;align-items:start}.intro-brand{display:flex;align-items:center;gap:.38em;font-size:clamp(23px,2.05vw,34px)}.black-mark{filter:invert(1);height:1.25em;width:auto}.intro-brand strong{font:700 1em/1.15 var(--sans);letter-spacing:.015em}.overview h2{font-size:clamp(36px,4.1vw,70px)}.intro-main .body-text{margin-top:20px;max-width:42em}.facts{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:.65fr 1.2fr 1fr;gap:10px}.facts dt{font-size:11px;color:#696d77;margin-bottom:5px}.facts dd{font-size:clamp(12px,1.03vw,17px);font-weight:620}
+.edge-head{display:flex;align-items:flex-end;justify-content:space-between;gap:6%}.edge-head>p{max-width:35em;width:38%}.route,.wide-wall{background:#030407;color:#fff;padding-block:clamp(56px,6.2vw,106px)}.route {
+  position:relative;isolation:isolate;overflow:hidden;
+  color:#262319;background:#fff8dc;
+}
+.route::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle,#a99550 0.8px,transparent 1px);
+  background-size:18px 18px;opacity:.25;
+  mask-image:linear-gradient(180deg,transparent 4%,#000 32%,#000 78%,transparent 100%);
+}
+.route .edge-head>p {color:#5d574a}
+.route .flow-phone {box-shadow:none}.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;align-items:start;margin-top:clamp(35px,4.7vw,80px)}.route-grid figure{position:relative;display:flex;flex-direction:column;align-items:center}
+.device-shell{display:block;width:clamp(130px,16.1vw,280px);border:0;border-radius:var(--screen-radius);overflow:hidden;box-shadow:0 12px 30px #1510082b;transition:transform .25s}button.device-shell:hover{transform:translateY(-3px)}.device-shell img{width:100%;border-radius:inherit}.route-grid figcaption{text-align:center;margin-top:19px;font-size:clamp(16px,1.4vw,26px);line-height:1.4;font-weight:700}.route-grid figcaption small{display:block;font-size:12px;color:#625c4c;font-weight:450;line-height:1.5;margin-top:3px}
+.devices-grid,.account-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.35vw,23px);margin-top:clamp(28px,3vw,54px)}.device-card .card-caption{text-align:center}.flat-screen{display:block;width:100%;overflow:hidden;border:0;border-radius:var(--screen-radius);box-shadow:1px 6px 14px #171d2e13;transition:transform .25s}button.flat-screen:hover{transform:translateY(-3px)}.flat-screen img{width:100%}.card-caption{margin-top:13px}.card-caption h3{font-size:clamp(16px,1.38vw,25px);letter-spacing:-.04em}.card-caption p{margin-top:4px;font-size:clamp(12px,.95vw,16px);line-height:1.7}
+.balance{display:grid;grid-template-columns:1.08fr .92fr;background:#050608;color:white}.still{position:relative;min-height:clamp(340px,34vw,610px)}.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:61% center}.balance-main{padding:clamp(37px,4.3vw,82px) clamp(30px,5.75vw,101px) clamp(37px,4.3vw,82px) clamp(28px,3.9vw,73px)}.balance .body-text{color:#c3c9d5;margin-top:17px}.detail-clip{display:block;margin-top:24px;width:min(100%,415px);border-radius:var(--screen-radius);overflow:hidden}.detail-clip img{width:100%}.inline-link,.invert-link{display:inline-flex;align-items:center;gap:17px;font-size:13px;font-weight:650;line-height:1.5;padding-bottom:6px;border-bottom:1px solid currentColor}.inline-link{margin-top:20px}.inline-link:hover,.invert-link:hover{opacity:.72}
+.devices-grid,.account-grid {
+  padding:clamp(16px,2.5vw,44px);
+  gap:clamp(14px,1.8vw,30px);
+  border-radius:var(--screen-radius);
+  background:#f5f4ef;
+}
+.devices-grid {background:#fff6d7}
+.account-card .card-caption{text-align:center;margin-top:14px}.account-card .card-caption h3{font-size:clamp(12px,.95vw,15px);line-height:1.5;font-weight:550;letter-spacing:.015em}.orders{background:#f6f6f3;padding-block:clamp(45px,5vw,95px)}.order-inner{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.5fr);gap:7%;align-items:start}.state-description p{font-size:14px;max-width:32em}.order-stage{border-radius:var(--screen-radius);position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 12% 103%,#fff3ad 0,#e8c867 19%,#9b7932 42%,#473c24 69%,#1c1b17);padding:clamp(25px,3.2vw,60px)}.order-stage .device-shell{width:clamp(140px,15vw,270px)}.stage-index{position:absolute;bottom:14px;right:17px;color:#fff;font:650 11px var(--latin);letter-spacing:.1em}
+.wide-wall{background:var(--gallery-black);padding-bottom:clamp(38px,4.7vw,88px)}.wall-item{text-align:left;min-width:0}.wall-item img{width:100%;border-radius:var(--screen-radius)}.wall-item figcaption{display:block;text-align:center;color:#d0d4dd;font-size:12px;font-weight:550;margin-top:8px}.qa{display:grid;grid-template-columns:.96fr 1.04fr;gap:8%;align-items:center}.qa-proof{border-radius:var(--screen-radius);background:var(--gallery-black);color:#d2d4d7;padding:clamp(10px,1.4vw,23px)}.qa-proof > div{display:block;width:100%}.qa-proof img{max-height:430px;width:auto;margin-inline:auto;object-fit:contain;border-radius:var(--screen-radius)}.qa-proof figcaption{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding-top:10px}.qa-proof time{font:500 10px var(--latin)}.qa-list{margin-top:24px;border-top:1px solid var(--line)}.qa-list>div{display:grid;grid-template-columns:5em 1fr;gap:13px;border-bottom:1px solid var(--line);padding:13px 0}.qa-list dt{font-size:14px;font-weight:700}.qa-list dd{font-size:14px;line-height:1.75}footer{background:#08090c;color:white}footer .page{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-block:25px;font-size:12px}footer .page>span{color:#c8cbd1}.foot-sign{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.foot-sign img{width:20px;height:22px;object-fit:contain}
+
+
+dialog{background:transparent;border:0;padding:0;max-width:none;max-height:none;color:var(--ink);width:min(980px,94vw);margin:auto}dialog::backdrop{background:#141611c9;backdrop-filter:blur(5px)}.viewer-shell{border-radius:26px;background:var(--paper);overflow:hidden;padding:22px max(16px,3%) 15px;box-shadow:0 15px 100px #080a0866}.viewer-head,.detail-tools,.detail-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.viewer-head{padding-bottom:15px;border-bottom:1px solid var(--line)}.viewer-head h2{font-size:23px;letter-spacing:-.04em}.close-view,.prev,.next{width:38px;height:38px;border:1px solid #cdcdc3;border-radius:50%;font:24px/1 var(--latin);flex:none}.filterbar{display:flex;gap:5px;flex-wrap:wrap;padding:14px 0}.filterbar button{padding:7px 12px;border:1px solid #cecec2;font-size:12px}.thumb-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;max-height:62vh;max-height:62dvh;overflow-y:auto;overscroll-behavior:contain;padding:3px 5px 12px}.thumb-grid button{text-align:left;padding:0;min-width:0}.thumb-grid .thumb-img{background:#e8e7df;border-radius:16px;padding:9px;display:grid;place-items:center;height:160px}.thumb-img img{border-radius:var(--screen-radius);height:100%;max-height:142px;width:auto;max-width:100%;object-fit:contain}.thumb-grid b{display:block;font-size:12px;padding:6px 0}.detail-tools{padding:8px 0;font-size:11px}.detail-tools button{padding:6px;font-size:12px}.detail-count{color:#77796c}.detail-body{height:min(60vh,700px);height:min(60dvh,700px);overflow:auto;overscroll-behavior:contain;border-radius:var(--screen-radius);background:#e4e4da;text-align:center}.detail-img{border-radius:var(--screen-radius);margin:0 auto;max-width:100%;height:100%;width:auto;object-fit:contain}.detail-body.zoomed .detail-img{height:auto;width:min(100%,790px);max-width:none}.detail-footer{padding-top:10px}.detail-caption{text-align:center;font-size:12px;line-height:1.65;color:var(--sub)}.prev,.next{width:35px;height:35px;font-size:18px}.zoom[aria-pressed=true]{color:var(--orange)}
+@media(max-width:1000px){:root{--edge:4.5vw}.overview{grid-template-columns:.74fr 1.26fr;gap:6%}.edge-head>p{width:44%}.devices-grid{gap:12px}.balance-main{padding:26px}.eyeline{font-size:10px;margin-bottom:12px}}
+@media(max-width:700px){:root{--edge:20px}
+ .overview,.devices,.account,.qa{padding-block:45px}.page h2,.balance h2{font-size:clamp(28px,6vw,39px)}.overview{grid-template-columns:1fr;gap:25px}.intro-brand{font-size:21px}.overview h2{font-size:clamp(32px,8.7vw,47px)}.intro-main .body-text{margin-top:13px}.facts{margin-top:18px;padding-top:13px;gap:6px}.facts dt{font-size:10px}.facts dd{font-size:11px}.eyeline{font-size:9px;margin-bottom:10px}.edge-head{display:block}.edge-head>p{width:100%;margin-top:12px}.body-text,.edge-head>p{font-size:14px;line-height:1.75}
+ .route,.wide-wall{padding-block:43px}.route-grid{gap:6px;align-items:start;margin-top:24px}.route-grid .device-shell{width:100%;border-radius:var(--screen-radius)}.route-grid figcaption{font-size:13px;margin-top:8px}.route-grid figcaption small{font-size:10px;max-width:9em}
+ .devices-grid,.account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.devices-grid{margin-top:21px}.card-caption{margin-top:8px}.card-caption h3{font-size:16px}.card-caption p{font-size:12px;line-height:1.65}.balance{grid-template-columns:1fr}.still{min-height:0;aspect-ratio:1.75}.balance-main{padding:27px var(--edge) 34px}.balance-main .body-text{margin-top:12px}.detail-clip{max-width:420px;margin-top:16px}.inline-link,.invert-link{font-size:12px;gap:10px}.account-grid{margin-top:20px}.account-card .card-caption h3{font-size:12px}.order-inner,.qa{grid-template-columns:1fr;gap:24px}.order-stage .device-shell{width:clamp(130px,38vw,200px)}.order-stage{padding:24px 20px 35px}.stage-index{font-size:9px}.wide-wall .edge-head{display:flex;align-items:end;gap:10px}.wall-item figcaption{font-size:11px;margin-top:4px}.qa-proof{grid-row:2}.qa-proof img{max-height:350px}.qa-list>div{grid-template-columns:4.5em 1fr;gap:7px}.qa-list dt,.qa-list dd{font-size:13px}.qa .inline-link{margin-top:13px}footer .page{font-size:10px;padding-block:17px;gap:7px}.foot-sign{font-size:12px;gap:5px}.foot-sign img{width:17px}
+ .viewer-shell{padding:15px 13px 12px}.thumb-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.thumb-grid .thumb-img{height:110px}.thumb-img img{max-height:92px}.filterbar button{padding:5px 7px;font-size:10px}.detail-body.zoomed .detail-img{width:135%;max-width:none}.detail-caption{font-size:11px}
+}
+@media(max-width:355px){:root{--edge:15px}.facts{grid-template-columns:.56fr 1.1fr 1fr}.facts dd{font-size:10px}.wide-wall .edge-head{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.route-grid {
+  --phone-width:clamp(130px,16.1vw,280px);
+  grid-template-columns:var(--phone-width) minmax(8px,1fr) var(--phone-width) minmax(8px,1fr) var(--phone-width);
+  gap:clamp(8px,1.1vw,22px);
+  padding-inline:clamp(12px,4.2vw,82px);
+}
+.route-arrow {
+  position:relative;
+  height:1px;
+  margin-top:calc(var(--phone-width)*1.08);
+  background:#a3925b;
+  color:#a3925b;
+}
+.route-arrow::after {
+  content:"";
+  position:absolute;
+  right:0;
+  top:50%;
+  width:7px;
+  height:7px;
+  border-top:1px solid;
+  border-right:1px solid;
+  transform:translateY(-50%) rotate(45deg);
+}
+.state-description { margin-top:18px; }
+.wall-window {
+  --gap:clamp(14px,1.8vw,32px);
+  margin-top:clamp(24px,3vw,48px);
+  container-type:inline-size;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.wall-window::-webkit-scrollbar { display:none; }
+.wall-track,.wall-group { display:flex; width:max-content; }
+.wall-group { gap:var(--gap); padding-inline-end:var(--gap); }
+.wall-item { flex:none; width:clamp(170px,21cqw,350px); }
+.wall-item img { height:auto; }
+.wall-item:focus-visible { outline-offset:-3px; }
+@media(max-width:700px) {
+  .route-grid {
+    grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr) 8px minmax(0,1fr);
+    gap:3px;
+    padding-inline:0;
+  }
+  .route-arrow { align-self:center; margin-top:-36px; }
+  .route-arrow::after { width:4px; height:4px; }
+  .wall-item { width:min(67cqw,260px); }
+}
+
+
+
+.order-copy {align-self:center}
+.order-preview {min-width:0}
+.state-tabs {
+  position:relative;
+  display:flex;
+  align-items:stretch;
+  gap:clamp(5px,.6vw,10px);
+  width:fit-content;
+  max-width:100%;
+  margin:-16px auto 0;
+  padding:8px;
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 5px 20px #342c1615;
+}
+.state-tabs button {
+  display:grid;
+  gap:4px;
+  width:clamp(64px,6vw,94px);
+  border-radius:14px;
+  font-size:11px;
+  line-height:1.4;
+  color:#62615c;
+  padding-bottom:2px;
+}
+.state-thumb {
+  display:block;
+  overflow:hidden;
+  border:0;position:relative;
+  border-radius:var(--screen-radius);
+  aspect-ratio:1.85;
+  background:#ecebe5;
+}
+.state-thumb img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 10%;
+  opacity:.52;
+}
+.state-tabs button:hover img,.state-tabs button[aria-pressed=true] img {opacity:1}
+.state-tabs button[aria-pressed=true] {color:#201d13;font-weight:700}
+.state-tabs button[aria-pressed=true] .state-thumb::after {
+  content:""; position:absolute; inset:0; border:3px solid #ffdd00;
+  border-radius:inherit; pointer-events:none;
+}
+.state-tabs button:focus-visible {outline:2px solid #553e0b;outline-offset:3px}
+@media(max-width:700px) {
+
+
+
+  .order-copy {padding-top:0}
+  .state-description {margin-top:12px}
+  .state-tabs {margin-top:-12px;padding:6px;gap:4px;border-radius:18px}
+
+  .devices-grid,.account-grid {row-gap:24px;column-gap:12px}
+}
+.hero {
+  position:relative; isolation:isolate; overflow:hidden;
+  aspect-ratio:2.18; background:#f3f661; color:#13130c;
+}
+.hero-copy {
+  position:absolute; left:var(--edge); top:50%; transform:translateY(-50%);
+  width:44%; z-index:2;
+}
+.hero-kicker {display:flex;align-items:center;gap:.7em;font-size:clamp(12px,1.03vw,18px);font-weight:600;letter-spacing:.06em}
+.hero-kicker img {height:1.6em;width:auto;filter:invert(1)}
+.hero-copy h1 {margin:.22em 0 .2em;font:800 clamp(60px,6.74vw,125px)/1.12 var(--sans);letter-spacing:-.06em}
+.hero-copy p {font-size:clamp(15px,1.32vw,24px);line-height:1.65;font-weight:500;letter-spacing:.023em}
+.hero-art {position:absolute;inset:0 0 0 46%;container-type:size;isolation:isolate;pointer-events:none}
+.hero-handset {
+  --screen-radius:clamp(34px,3.4vw,58px);
+  --bezel:clamp(5px,.5vw,10px);
+  --screen-top:12cqh;
+  --screen-height:calc((100cqh - var(--screen-top) - var(--bezel)) / .7);
+  position:absolute;display:block;left:50%;top:var(--screen-top);transform:translateX(-50%);
+  width:calc(var(--screen-height) * 375 / 812 + 2 * var(--bezel));
+  padding:var(--bezel);pointer-events:auto;background:#0e0e0c;
+  border-radius:calc(var(--screen-radius) + var(--bezel));box-shadow:0 1px 0 #fff69a;
+}
+.hero-glass {display:block;position:relative;width:100%;border-radius:var(--screen-radius);overflow:hidden}
+.hero-glass img {display:block;width:100%;height:auto}
+.hero-glass::after {
+  content:"";position:absolute;top:1.03%;left:50%;transform:translateX(-50%);
+  width:24%;height:2.9%;border-radius:999px;background:#0a0a08;
+}
+.hero-handset::before,.hero-handset::after {
+  content:"";position:absolute;top:15%;width:.85%;height:7.5%;border-radius:2px;background:#0e0e0c;
+}
+.hero-handset::before {left:-.72%}
+.hero-handset::after {right:-.72%;top:22%}
+.hero-coin {
+  --steps:polygon(28% 0,72% 0,72% 6%,83% 6%,83% 13%,91% 13%,91% 23%,97% 23%,97% 35%,100% 35%,100% 66%,96% 66%,96% 78%,90% 78%,90% 87%,82% 87%,82% 94%,72% 94%,72% 100%,28% 100%,28% 94%,18% 94%,18% 87%,10% 87%,10% 78%,4% 78%,4% 66%,0 66%,0 35%,3% 35%,3% 23%,9% 23%,9% 13%,17% 13%,17% 6%,28% 6%);
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;
+  transform:rotate(var(--turn)) skewX(var(--lean,0deg)) scaleY(var(--tilt,.85));
+  background:linear-gradient(110deg,#ffdc76 0%,#f6b447 44%,#ffd168 73%,#ffe18a 100%);
+  clip-path:var(--steps);pointer-events:none;
+}
+.hero-coin::before,.hero-coin::after,.hero-coin i {content:"";position:absolute;clip-path:var(--steps)}
+.hero-coin::before {inset:0 3% 16% 0;background:linear-gradient(135deg,#fffbc1 0%,#fff49c 68%,#ffe786 100%)}
+.hero-coin::after {inset:15% 23% 33% 19%;background:linear-gradient(150deg,#ffbc49,#ffcd5c 58%,#ffe588)}
+.hero-coin i {inset:23% 29% 38% 28%;background:#fff8ad;z-index:1}
+.hero-coin:nth-of-type(1){--x:26%;--y:-11%;--w:15%;--turn:-53deg;--tilt:.50}
+.hero-coin:nth-of-type(2){--x:7%;--y:20%;--w:15%;--turn:-21deg;--lean:-5deg}
+.hero-coin:nth-of-type(3){--x:72%;--y:1%;--w:16%;--turn:-35deg;--tilt:.79}
+.hero-coin:nth-of-type(4){--x:89%;--y:36%;--w:10%;--turn:64deg;--tilt:.58}
+.hero-coin:nth-of-type(5){--x:79%;--y:51%;--w:13%;--turn:20deg;--tilt:.69}
+.hero-coin:nth-of-type(6){--x:1%;--y:70%;--w:12%;--turn:-36deg;--tilt:.52}
+.hero-coin:nth-of-type(7){--x:78%;--y:84%;--w:19%;--turn:-24deg;--tilt:.87}
+@media(max-width:700px) {
+ .hero {height:clamp(520px,145vw,750px);aspect-ratio:auto}
+ .hero-copy {top:clamp(26px,7.5vw,50px);transform:none;width:calc(100% - 2 * var(--edge))}
+ .hero-copy h1 {font-size:clamp(46px,12.3vw,76px);margin:.16em 0 .12em}
+ .hero-copy p {font-size:clamp(13px,3.25vw,18px)}
+ .hero-kicker {font-size:clamp(11px,2.6vw,14px)}
+ .hero-art {inset:clamp(170px,44vw,245px) 0 0}
+ .hero-handset {--screen-top:6cqh;--bezel:clamp(5px,1.2vw,7px)}
+ .hero-coin:nth-of-type(1) {--x:22%;--y:-6%;--w:10%}
+ .hero-coin:nth-of-type(2) {--x:3%;--y:13%;--w:16%}
+ .hero-coin:nth-of-type(3) {--x:76%;--y:-8%;--w:18%}
+ .hero-coin:nth-of-type(4) {--x:91%;--y:33%;--w:11%}
+ .hero-coin:nth-of-type(5) {--x:82%;--y:48%;--w:12%}
+ .hero-coin:nth-of-type(6) {--x:4%;--y:67%;--w:15%}
+ .hero-coin:nth-of-type(7) {--x:81%;--y:84%;--w:16%}
+}
+
+.overview {grid-template-columns:minmax(240px,.68fr) minmax(0,1.32fr);gap:clamp(28px,7vw,118px)}
+.overview .facts {grid-template-columns:1fr;margin-top:30px;padding-top:12px;gap:0;max-width:340px}
+.overview .facts div {display:grid;grid-template-columns:5em 1fr;align-items:baseline;padding-block:5px}
+.overview .facts dt {margin:0}
+.overview h2 {font-size:clamp(32px,3.2vw,60px);text-wrap:balance;line-height:1.24}
+.intro-main .body-text + .body-text {margin-top:9px}
+.flow-phone {position:relative;isolation:isolate;aspect-ratio:375/812;container-type:inline-size;background:#090909}
+.flow-phone img {width:100%;height:100%;object-fit:fill}
+.flow-phone:focus-visible {outline:2px solid #ffdd00;outline-offset:3px}
+.phone-controls {position:absolute;inset:0}
+.phone-controls button {position:absolute;border-radius:7px;color:#17150c}
+.phone-controls button:focus-visible {outline:2px solid #b78700;outline-offset:-3px}
+.phone-controls .scan-demo,.phone-controls .demo-confirm {
+  background:#ffdd00;color:#1d1908;border-radius:999px;font-weight:650;font-size:clamp(10px,4.3cqw,15px)
+}
+.phone-price {
+  display:grid;place-items:center;position:absolute;left:6.6%;width:86.8%;top:59.05%;height:6.3%;
+  background:white;color:#231e15;pointer-events:none;
+}
+.phone-price span {
+  display:flex;align-items:center;justify-content:center;gap:.15em;
+  width:98.7%;height:85%;border-radius:3cqw;background:#fff6ce;border:1px solid #ffdd50;
+  font:500 4.3cqw/1 var(--sans);
+}
+.phone-price b {font:700 5.4cqw/1 var(--sans)}
+.phone-controls .light-on {background:#fff2ac35;box-shadow:0 0 25px #fff4b860}
+.phone-notice {position:absolute;inset:39% 7% auto;padding:8% 5%;text-align:center;background:white;color:#171812;border-radius:14px;
+  box-shadow:0 5px 38px #13130940;font:600 clamp(11px,5cqw,18px)/1.55 var(--sans)}
+.phone-controls .demo-confirm {position:static;padding:4% 13%;margin-top:8%}
+.demo-back {color:#564820;margin-top:5px;font-size:12px;padding:4px 12px;border-radius:8px}
+.demo-back:hover {text-decoration:underline}
+#order-slides {display:grid;isolation:isolate;aspect-ratio:375/812;background:#f7f8f9}
+#order-slides img {grid-area:1 / 1;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .52s ease-in-out}
+#order-slides img.is-current {opacity:1;z-index:1}
+@media(max-width:700px) {
+ .overview {grid-template-columns:1fr;gap:26px}
+ .overview .facts {max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:15px}
+ .overview .facts div {display:block;padding:0}
+ .overview .facts dt {margin-bottom:4px}
+ .route-grid {display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:4px 10px;gap:12px}
+ .route-grid figure {flex:0 0 min(70%,255px);scroll-snap-align:start}
+ .route-grid .device-shell {width:100%;border-radius:var(--screen-radius)}
+ .route-grid .route-arrow {flex:0 0 15px;align-self:flex-start;margin-top:min(72vw,265px)}
+ .route-grid figcaption small {max-width:none}
+}
+
+.qa .eyeline {color:var(--sub);margin-bottom:10px}
+.qa-list {margin-top:18px}
+.qa-list>div {align-items:baseline}
+.qa-proof > div {border-radius:var(--screen-radius)}
+.qa-proof figcaption {align-items:center;padding-inline:3px}
+.qa-proof img {max-width:100%;height:auto}
+@media(max-width:700px) {
+ .qa-summary {grid-row:1}
+ .qa-proof {grid-row:2}
+}
+
+html {scrollbar-gutter:stable}
+.demo-back[hidden] {display:block!important;visibility:hidden}
+.filterbar button[aria-pressed=true] {border-color:#191912;background:#191912;color:#fff}
+.wall-track {will-change:transform}
+@media(max-width:700px) {
+ .order-stage .device-shell {width:clamp(165px,58vw,235px)}
+}
+
+.purchase-insight,.support-insight {padding-block:clamp(60px,6.5vw,110px)}
+.insight-head h2,.support-copy h2 {text-wrap:balance}
+.purchase-insight {background:#dff6eb}
+.purchase-pair {
+  display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;
+  gap:clamp(26px,7vw,120px);margin-top:clamp(24px,3vw,50px);
+}
+.purchase-pair figure {min-width:0;text-align:center}
+.purchase-screen {
+  display:block;width:min(100%,clamp(240px,21vw,325px));height:auto;margin-inline:auto;
+  border-radius:var(--screen-radius);
+}
+.purchase-pair figcaption {margin-top:16px}
+.purchase-pair h3 {font-size:clamp(17px,1.45vw,24px);line-height:1.45}
+.purchase-pair p {margin-top:5px;color:var(--sub);font-size:clamp(13px,1vw,16px);line-height:1.75}
+.support-insight {display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(32px,7vw,124px)}
+.support-stage {display:grid;place-items:center;border-radius:var(--screen-radius);background:#f8dce9;padding:clamp(22px,2.5vw,46px)}
+.support-stage img {width:clamp(172px,15.5vw,270px);height:auto;border-radius:var(--screen-radius);box-shadow:0 6px 18px #46243715}
+.support-copy .body-text {margin-top:18px}
+.support-notes {margin-top:20px;border-top:1px solid var(--line)}
+.support-notes div {display:grid;grid-template-columns:5em 1fr;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.support-notes dt {font-size:14px;font-weight:650}
+.support-notes dd {font-size:14px;line-height:1.7;color:var(--sub)}
+@media(max-width:700px) {
+ .purchase-insight,.support-insight {padding-block:44px}
+ .purchase-pair,.support-insight {grid-template-columns:1fr;gap:26px}
+ .purchase-pair figcaption {margin-top:9px}
+ .support-copy {grid-row:1}
+ .support-stage img {width:min(63%,230px)}
+}
+
+mark {
+  background:linear-gradient(transparent 62%,#ffe36d 62%,#ffe36d 94%,transparent 94%);
+  color:inherit;font-weight:650;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.wall-item img[data-asset="scan"] {outline:1px solid rgb(255 255 255 / 20%);outline-offset:-1px}
+.account-panel {position:absolute;inset:0;display:grid;place-items:center;background:#1414149c;padding:7%;text-align:center}
+.account-panel section {width:100%;background:#fff;border-radius:4cqw;padding:7% 4%;color:#171717}
+.account-panel h4 {font-size:5cqw;margin:0 0 5%}
+.account-panel p {margin:.6em 0;font-size:3.8cqw;line-height:1.5}
+.account-panel a {display:block;text-decoration:underline;font-size:4.6cqw}
+.phone-controls .account-panel button {position:static;background:#ffdc00;margin:5% auto 0;padding:.65em 1.6em;font-size:4cqw;border-radius:999px}
+.account-card .demo-back[hidden] {display:none!important}
+.feedback-phone {width:clamp(245px,21vw,315px);max-width:100%;aspect-ratio:375/812;container-type:inline-size;position:relative;overflow:hidden;border-radius:var(--screen-radius);background:#f7f8fa;isolation:isolate}
+.support-stage .feedback-phone>img {width:100%;height:100%;border-radius:0;box-shadow:none}
+.feedback-phone *, .feedback-phone button {font-family:var(--sans)}
+.feedback-phone :is(input,select,textarea,button):focus-visible {outline:2px solid #967500;outline-offset:-2px}
+.feedback-phone .feedback-tabs {position:absolute;left:0;right:0;top:11%;height:5.1%;display:flex;background:#fff}
+.feedback-tabs button {position:relative;flex:1;font-size:3.75cqw;color:#191919}
+.feedback-tabs button[aria-pressed=true] {font-weight:700}
+.feedback-tabs button[aria-pressed=true]::after {content:"";display:block;margin:-.35em auto 0;width:4em;height:.34em;background:#ffdc00;position:relative;z-index:-1}
+.feedback-tabs button {isolation:isolate}
+.feedback-form {position:absolute;inset:0;pointer-events:none}
+.feedback-form>* {position:absolute;pointer-events:auto;font:400 3.6cqw/1.4 var(--sans);color:#242424;border:0}
+.feedback-types {left:7%;top:23%;width:86%;height:4.8%;margin:0;padding:0;display:flex;gap:3%;background:white}
+.feedback-types label {position:relative;flex:1;cursor:pointer}
+.feedback-types input {position:absolute;margin:0;width:100%;height:100%;opacity:0}
+.feedback-types span {height:100%;display:grid;place-items:center;border-radius:999px;background:#fafbfc}
+.feedback-types input:checked+span {background:#ffdf14;font-weight:650}
+.feedback-types input:focus-visible+span,.feedback-image:focus-within {outline:2px solid #947300}
+.feedback-form textarea {left:7%;top:34%;width:86%;height:12.6%;resize:none;padding:3.5% 4% 6%;border-radius:1.5cqw;background:#f7f8f9}
+.feedback-form .feedback-count {right:11%;top:42.1%;font-size:3.2cqw;color:#858585;pointer-events:none}
+.feedback-form select,.feedback-form input[name=contact] {left:7%;width:86%;height:5.3%;padding:0 3.4%;border-radius:1.5cqw;background:#f7f8f9}
+.feedback-form select {top:52.65%;text-overflow:ellipsis}
+.feedback-image {left:7.3%;top:66.6%;width:20.8%;height:9.8%;overflow:hidden;display:grid;place-items:center;background:#f7f8f9;border-radius:2cqw}
+.feedback-image input {position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:2;cursor:pointer}
+.feedback-image span {font-size:5.8cqw;color:#aaa}
+.feedback-phone .feedback-image img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.feedback-form .feedback-example {left:32%;top:70%;background:transparent;color:#5b543c;text-decoration:underline;text-underline-offset:.2em;font-size:3.35cqw}
+.feedback-form input[name=contact] {top:84.1%}
+.feedback-submit {left:5%;top:92.5%;width:90%;height:5.6%;border-radius:999px;background:#ffdc00;font-weight:600}
+.feedback-submit:disabled {background:#fff1a3;color:#8c8046}
+.feedback-history {position:absolute;inset:16% 0 0;padding:6% 4%;background:#f6f7f9;overflow:auto}
+.feedback-records {font-size:4cqw;color:#666}
+.feedback-records article {background:white;border-radius:2.8cqw;padding:5%;margin-bottom:4%;overflow-wrap:anywhere}
+.feedback-records b {color:#222}
+.feedback-records p {margin:5% 0}
+.feedback-records small {font-size:3.25cqw;color:#666}
+.feedback-new {display:block;margin:8% auto;background:#ffdc00;color:#222;padding:3% 8%;border-radius:99px;font-size:4cqw}
+@media(max-width:700px){.feedback-phone {width:min(100%,295px)}}
+@media(prefers-reduced-motion:no-preference) {
+  .scroll-reveal {transition:opacity .48s ease-out,translate .62s cubic-bezier(.19,1,.22,1);transition-delay:var(--enter-delay,0ms)}
+  .reveal-pending {opacity:0;translate:0 14px}
+  :is(.device-card,.account-card,.purchase-pair figure):nth-child(2),.route-grid figure:nth-of-type(2) {--enter-delay:55ms}
+  :is(.device-card,.account-card):nth-child(3),.route-grid figure:nth-of-type(3) {--enter-delay:95ms}
+  :is(.device-card,.account-card):nth-child(4) {--enter-delay:125ms}
+}
+@media print {.scroll-reveal {opacity:1!important;translate:none!important}}
+
+</style>
+</head><body><a class="skip" href="#overview">跳到项目概览</a>
+<main id="top">
+<section class="hero" aria-labelledby="case-name">
+  <div class="hero-copy">
+    <span class="hero-kicker"><img data-asset="symbol" src="assets/symbol.webp" alt="" width="89" height="107">微信小程序</span>
+    <h1 id="case-name">小橙游艺</h1>
+    <p>线下游艺设备的扫码、购币与启动体验</p>
+  </div>
+  <div class="hero-art">
+    <div class="hero-handset"><span class="hero-glass"><img data-asset="home" src="assets/home.webp" alt="小橙游艺首页，展示扫码购买、我的订单和购币记录" fetchpriority="high" width="1125" height="2436"></span></div>
+    <span class="hero-coin" aria-hidden="true"><i></i></span>
+    <span class="hero-coin" aria-hidden="true"><i></i></span>
+    <span class="hero-coin" aria-hidden="true"><i></i></span>
+    <span class="hero-coin" aria-hidden="true"><i></i></span>
+    <span class="hero-coin" aria-hidden="true"><i></i></span>
+    <span class="hero-coin" aria-hidden="true"><i></i></span>
+    <span class="hero-coin" aria-hidden="true"><i></i></span>
+  </div>
+</section>
+<section class="overview page" id="overview">
+ <div class="overview-id">
+   <div class="intro-brand"><img class="black-mark" data-asset="symbol" src="assets/symbol.webp" alt="" width="89" height="107"><strong>小橙游艺</strong></div>
+   <dl class="facts">
+     <div><dt>产品端</dt><dd>微信小程序</dd></div>
+     <div><dt>设计师</dt><dd>宋冰艳</dd></div>
+     <div><dt>设计迭代</dt><dd>2025.05–2025.12</dd></div>
+   </dl>
+ </div>
+ <div class="intro-main">
+   <p class="eyeline">项目概览</p><h2>扫机台码，选时长或次数</h2>
+   <p class="body-text">小橙游艺是恒生活面向线下玩家的游艺小程序。玩家在泡泡车、抓娃娃机、扭蛋机或夹卡机前扫码，就能查看价格、购买套餐并启动设备。</p>
+   <p class="body-text">我负责小橙游艺的<mark>全新视觉设计</mark>，以及后续<mark>日常需求的设计迭代</mark>。泡泡车套餐按分钟展示，抓娃娃机则把剩余金币换算成可玩次数。游玩结束后，玩家可以在订单里核对扣费、联系商家或申请售后。</p>
+ </div>
+</section>
+<section class="route feature" id="entry">
+ <div class="page edge-head"><div><h2>从首页进入机台</h2></div><p>点击首页里的「<mark>扫码购买</mark>」，体验从识别机台到按币启动的过程。也可以点开「我的订单」或「购币记录」。</p></div>
+ <div class="page route-grid">
+  <figure class="flow-demo" data-initial="home"><div class="device-shell flow-phone" role="group" tabindex="-1" aria-label="首页交互演示"><img data-asset="home" src="assets/home.webp" alt="首页" loading="lazy" width="1125" height="2436"><div class="phone-controls"></div></div><figcaption>首页<small>游玩入口与消费记录</small></figcaption><button class="demo-back" type="button" hidden>← 返回上一步</button></figure>
+  <span class="route-arrow" aria-hidden="true"></span>
+  <figure class="flow-demo" data-initial="scan"><div class="device-shell flow-phone" role="group" tabindex="-1" aria-label="扫一扫交互演示"><img data-asset="scan" src="assets/scan.webp" alt="暗光扫码" loading="lazy" width="1125" height="2436"><div class="phone-controls"></div></div><figcaption>扫一扫<small>暗光环境下可打开照明</small></figcaption><button class="demo-back" type="button" hidden>← 返回上一步</button></figure>
+  <span class="route-arrow" aria-hidden="true"></span>
+  <figure class="flow-demo" data-initial="gacha2"><div class="device-shell flow-phone" role="group" tabindex="-1" aria-label="设备页交互演示"><img data-asset="gacha2" src="assets/gacha2.webp" alt="扭蛋机设备页" loading="lazy" width="1125" height="2436"><div class="phone-controls"></div></div><figcaption>设备页<small>核对单次币价后启动</small></figcaption><button class="demo-back" type="button" hidden>← 返回上一步</button></figure>
+ </div>
+</section>
+<section class="devices page" id="devices">
+ <div class="edge-head"><div><h2>玩法决定计费单位</h2></div><p>我把设备信息和操作入口固定在相近的位置，再<mark>按玩法调整套餐内容</mark>。四张原稿可以直接对照。</p></div>
+ <div class="devices-grid"><article class="device-card"><div class="device-stage"><div class="flat-screen"><img data-asset="bubble2" src="assets/bubble2.webp" alt="泡泡车" loading="lazy" width="1125" height="2436"></div></div><div class="card-caption"><h3>泡泡车</h3><p>分钟数与金额并列，先看能骑多久。</p></div></article>
+<article class="device-card"><div class="device-stage"><div class="flat-screen"><img data-asset="claw" src="assets/claw.webp" alt="抓娃娃机" loading="lazy" width="1125" height="2436"></div></div><div class="card-caption"><h3>抓娃娃机</h3><p>预设次数旁保留自定义次数入口。</p></div></article>
+<article class="device-card"><div class="device-stage"><div class="flat-screen"><img data-asset="card2" src="assets/card2.webp" alt="夹卡机" loading="lazy" width="1125" height="2436"></div></div><div class="card-caption"><h3>夹卡机</h3><p>套餐写清次数，购买与启动各有入口。</p></div></article>
+<article class="device-card"><div class="device-stage"><div class="flat-screen"><img data-asset="gacha2" src="assets/gacha2.webp" alt="扭蛋机" loading="lazy" width="1125" height="2436"></div></div><div class="card-caption"><h3>扭蛋机</h3><p>同一次启动，可比较按元或按币的费率。</p></div></article></div>
+</section>
+<section class="balance" id="balance"><div class="still"><img data-asset="arcade-store" src="assets/arcade-store.webp" alt="门店里并排摆放的奶白色抓娃娃机，机身带有黄色灯箱和取物口" loading="lazy" width="1448" height="1086"></div>
+ <div class="balance-main"><h2>16 个币，<br>本机能玩几次？</h2><p class="body-text">不同设备的扣币规则不同。设备卡把「余币 16 个」和「<mark>本机可玩 8 次</mark>」并排呈现，让玩家在启动前就知道答案。</p>
+ <div class="detail-clip"><img data-asset="balance-detail" src="assets/balance-detail.webp" alt="抓娃娃机设备卡，余币 16 个，本机可玩 8 次" loading="lazy" width="1053" height="369"></div>
+ <a class="inline-link" href="#purchase-start">查看购币面板 <span aria-hidden="true">↓</span></a></div>
+</section>
+<section class="purchase-insight" id="purchase-start" aria-labelledby="purchase-title">
+ <div class="page">
+  <div class="edge-head insight-head">
+   <div><p class="eyeline">购币与启动</p><h2 id="purchase-title">买好金币，机台什么时候启动？</h2></div>
+   <p><mark>购币只改变账户余额</mark>。玩家还要选次数、启动眼前的设备。我把这一步写在购币面板上，让玩家买币前就知道接下来该去哪。</p>
+  </div>
+  <div class="purchase-pair">
+   <figure><img class="purchase-screen" data-asset="coins" src="assets/coins.webp" alt="余币不足面板上方提醒：购买金币后，请在首页操作启动设备" width="1125" height="2436" loading="lazy">
+    <figcaption><h3>补币时，先交代下一步</h3><p>提示紧挨着购币套餐，并保留原来的设备页作为背景。</p></figcaption>
+   </figure>
+   <figure><img class="purchase-screen" data-asset="pulse" src="assets/pulse.webp" alt="设备页的次数选择器与标有每次价格的立即启动按钮" width="1125" height="2436" loading="lazy">
+    <figcaption><h3>准备好，再启动</h3><p>次数、单价和「立即启动」放在一起，玩家可以在最后一次点击前核对费用。</p></figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+<section class="account page" id="account">
+ <div class="edge-head"><div><h2>「我的」里的金币账本</h2></div><p>玩家可以从个人中心查看总余额，再<mark>按商户查金币</mark>、适用站点和收支明细。查余额、找机台、核对消费，都有对应的页面。</p></div>
+ <div class="account-grid"><article class="account-card flow-demo" data-initial="mine"><div class="flat-screen flow-phone" role="group" aria-label="我的交互演示" tabindex="-1"><img data-asset="mine" src="assets/mine.webp" alt="我的" loading="lazy" width="1125" height="2439"><div class="phone-controls"></div></div><div class="card-caption"><h3>我的</h3><button class="demo-back" type="button" hidden>← 返回上一步</button></div></article>
+<article class="account-card flow-demo" data-initial="wallet"><div class="flat-screen flow-phone" role="group" aria-label="我的金币交互演示" tabindex="-1"><img data-asset="wallet" src="assets/wallet.webp" alt="我的金币" loading="lazy" width="1125" height="2436"><div class="phone-controls"></div></div><div class="card-caption"><h3>我的金币</h3><button class="demo-back" type="button" hidden>← 返回上一步</button></div></article>
+<article class="account-card flow-demo" data-initial="sites"><div class="flat-screen flow-phone" role="group" aria-label="可用站点交互演示" tabindex="-1"><img data-asset="sites" src="assets/sites.webp" alt="可用站点" loading="lazy" width="1125" height="2436"><div class="phone-controls"></div></div><div class="card-caption"><h3>可用站点</h3><button class="demo-back" type="button" hidden>← 返回上一步</button></div></article>
+<article class="account-card flow-demo" data-initial="ledger"><div class="flat-screen flow-phone" role="group" aria-label="金币收支明细交互演示" tabindex="-1"><img data-asset="ledger" src="assets/ledger.webp" alt="金币收支明细" loading="lazy" width="1125" height="2436"><div class="phone-controls"></div></div><div class="card-caption"><h3>金币收支明细</h3><button class="demo-back" type="button" hidden>← 返回上一步</button></div></article></div>
+</section>
+<section class="orders" id="orders">
+  <div class="order-inner page">
+    <div class="order-copy">
+      <h2>订单详情</h2>
+      <div class="state-description"><p id="state-text">核对站点和设备编号，遇到问题可联系商家。</p></div>
+    </div>
+    <div class="order-preview">
+      <div class="order-stage">
+        <div id="order-slides" class="device-shell">
+          <img data-order-slide="use" data-asset="use" src="assets/use.webp" alt="使用中订单详情" width="1125" height="2436" decoding="async" class="is-current">
+          <img data-order-slide="done" data-asset="done" src="assets/done.webp" alt="" aria-hidden="true" width="1125" height="2436" decoding="async">
+          <img data-order-slide="refund" data-asset="refund" src="assets/refund.webp" alt="" aria-hidden="true" width="1125" height="2436" decoding="async">
+        </div>
+        <span class="stage-index">01 / 03</span>
+      </div>
+      <div class="state-tabs" role="group" aria-label="切换订单状态">
+        <button type="button" data-state="use" aria-controls="order-slides state-text" aria-pressed="true">
+          <span class="state-thumb"><img data-asset="use" src="assets/use.webp" alt="" width="1125" height="2436" decoding="async"></span>
+          <span>使用中</span>
+        </button>
+        <button type="button" data-state="done" aria-controls="order-slides state-text" aria-pressed="false">
+          <span class="state-thumb"><img data-asset="done" src="assets/done.webp" alt="" width="1125" height="2436" decoding="async"></span>
+          <span>已完成</span>
+        </button>
+        <button type="button" data-state="refund" aria-controls="order-slides state-text" aria-pressed="false">
+          <span class="state-thumb"><img data-asset="refund" src="assets/refund.webp" alt="" width="1125" height="2436" decoding="async"></span>
+          <span>已退款</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="support-insight page" id="fault-feedback" aria-labelledby="fault-title">
+ <figure class="support-stage"><div class="feedback-phone" role="group" aria-label="故障上报交互演示">
+   <img data-asset="fault" src="assets/fault.webp" alt="故障上报原稿，包含反馈类型、问题描述、交易订单、图片和联系方式" width="1125" height="2436" loading="lazy">
+   <div class="feedback-tabs" role="group" aria-label="反馈视图"><button type="button" data-feedback-view="form" aria-pressed="true">我要反馈</button><button type="button" data-feedback-view="history" aria-pressed="false">历史反馈</button></div>
+   <form class="feedback-form">
+    <fieldset class="feedback-types" aria-label="反馈类型"><label><input type="radio" name="kind" value="问题" required><span>问题</span></label><label><input type="radio" name="kind" value="意见"><span>意见</span></label><label><input type="radio" name="kind" value="投诉"><span>投诉</span></label></fieldset>
+    <textarea name="message" aria-label="问题或意见描述" maxlength="200" required placeholder="请输入您的反馈问题～"></textarea><output class="feedback-count" aria-label="已输入字数">0/200</output>
+    <select name="order" required aria-label="选择交易订单"><option value="">请选择您要反馈的订单</option></select>
+    <label class="feedback-image" aria-label="添加或更换现场图片"><input type="file" name="photo" aria-label="上传一张现场图片" accept="image/*"><span aria-hidden="true">＋</span><img alt="已选择的现场图片" hidden></label>
+    <button class="feedback-example" type="button">使用示例图</button>
+    <input name="contact" type="text" required maxlength="64" autocomplete="off" aria-label="演示联系方式" placeholder="请输入演示联系方式">
+    <button type="submit" class="feedback-submit" disabled>提交</button>
+   </form>
+   <section class="feedback-history" aria-label="本次演示的历史反馈" hidden><div class="feedback-records"></div><button class="feedback-new" type="button">继续反馈</button></section>
+  </div></figure>
+ <div class="support-copy"><h2 id="fault-title">故障反馈</h2>
+   <p class="body-text">把现场问题和<mark>这笔订单</mark>一起报给商家。</p>
+   <dl class="support-notes">
+    <div><dt>描述问题</dt><dd>选择类型，写下故障现象并附图。</dd></div>
+    <div><dt>关联订单</dt><dd>选中本次交易，方便商家定位机台。</dd></div>
+    <div><dt>查看记录</dt><dd>提交后，在「历史反馈」查看。</dd></div>
+   </dl>
+ </div>
+</section>
+<section class="wide-wall" id="archive"><div class="page edge-head"><div><h2>界面总览</h2></div></div><div class="wall-window" role="region" aria-label="界面总览，可横向滚动"><div class="wall-track"><div class="wall-group"><figure class="wall-item"><img data-asset="home" src="assets/home.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>首页</figcaption></figure>
+<figure class="wall-item"><img data-asset="pulse" src="assets/pulse.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>脉冲设备 · 按次数</figcaption></figure>
+<figure class="wall-item"><img data-asset="coins" src="assets/coins.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>余币不足</figcaption></figure>
+<figure class="wall-item"><img data-asset="orders" src="assets/orders.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>订单列表</figcaption></figure>
+<figure class="wall-item"><img data-asset="scan" src="assets/scan.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>暗光扫码</figcaption></figure>
+<figure class="wall-item"><img data-asset="bubble2" src="assets/bubble2.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>泡泡车</figcaption></figure>
+<figure class="wall-item"><img data-asset="claw" src="assets/claw.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>抓娃娃机</figcaption></figure>
+<figure class="wall-item"><img data-asset="card2" src="assets/card2.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>夹卡机</figcaption></figure>
+<figure class="wall-item"><img data-asset="gacha2" src="assets/gacha2.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>扭蛋机</figcaption></figure>
+<figure class="wall-item"><img data-asset="mine" src="assets/mine.webp" width="1125" height="2439" alt="" loading="lazy"><figcaption>我的</figcaption></figure>
+<figure class="wall-item"><img data-asset="wallet" src="assets/wallet.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>我的金币</figcaption></figure>
+<figure class="wall-item"><img data-asset="sites" src="assets/sites.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>可用站点</figcaption></figure>
+<figure class="wall-item"><img data-asset="ledger" src="assets/ledger.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>金币收支明细</figcaption></figure>
+<figure class="wall-item"><img data-asset="use" src="assets/use.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>使用中</figcaption></figure>
+<figure class="wall-item"><img data-asset="done" src="assets/done.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>已完成</figcaption></figure>
+<figure class="wall-item"><img data-asset="refund" src="assets/refund.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>已退款</figcaption></figure>
+<figure class="wall-item"><img data-asset="fault" src="assets/fault.webp" width="1125" height="2436" alt="" loading="lazy"><figcaption>故障上报</figcaption></figure></div></div></div></section>
+<section class="qa page" id="delivery" aria-labelledby="qa-title">
+ <figure class="qa-proof">
+   <div><img data-asset="qa" src="assets/qa.webp" alt="首页设计走查原稿，从头图到底部导航共标出五处问题" loading="lazy" width="3168" height="3252"></div>
+   <figcaption>一页问题展示 <time datetime="2025-05-27">2025.05.27</time></figcaption>
+ </figure>
+ <div class="qa-summary"><h2 id="qa-title">首页设计走查</h2>
+ <dl class="qa-list">
+  <div><dt>头图比例</dt><dd><mark>375 × 372</mark> 等比展示，切图用 2×。</dd></div>
+  <div><dt>流程栏</dt><dd>文字用 Medium，替换模糊图标。</dd></div>
+  <div><dt>入口卡片</dt><dd>统一尺寸、间距和标题字重。</dd></div>
+  <div><dt>通知栏</dt><dd>圆角 8 px，文字下移 1 px。</dd></div>
+  <div><dt>底部导航</dt><dd>选中用 ExtraBold，默认用 Medium。</dd></div>
+ </dl>
+ </div>
+</section>
+</main><footer><div class="page"><div class="foot-sign"><img data-asset="symbol" src="assets/symbol.webp" alt="" width="89" height="107"> 小橙游艺</div><span>宋冰艳 · UI/UX 设计</span><a href="../../#projects">返回全部项目</a><a href="#top">返回顶部 ↑</a></div></footer>
+
+
+
+<script>
+'use strict';
+const screens = [
+  {
+    "key": "home",
+    "title": "首页",
+    "caption": "扫码前，玩家可以查看订单和购币记录。",
+    "group": "扫码入口"
+  },
+  {
+    "key": "scan",
+    "title": "暗光扫码",
+    "caption": "扫码页提供照明入口，方便玩家在偏暗的机台旁识别二维码。",
+    "group": "扫码入口"
+  },
+  {
+    "key": "bubble2",
+    "title": "泡泡车",
+    "caption": "用分钟标套餐，时长与金额并排显示。",
+    "group": "设备与计费"
+  },
+  {
+    "key": "claw",
+    "title": "抓娃娃机",
+    "caption": "按次购买，也可输入自定义次数。设备卡显示余币和本机可玩次数。",
+    "group": "设备与计费"
+  },
+  {
+    "key": "card2",
+    "title": "夹卡机",
+    "caption": "次数套餐同时标出金额，区分购买与立即启动两种操作。",
+    "group": "设备与计费"
+  },
+  {
+    "key": "gacha2",
+    "title": "扭蛋机",
+    "caption": "启动前展示按元和按币计价的选项。",
+    "group": "设备与计费"
+  },
+  {
+    "key": "pulse",
+    "title": "脉冲设备 · 按次数",
+    "caption": "加减控件调整游玩次数，启动按钮带出单价。",
+    "group": "设备与计费"
+  },
+  {
+    "key": "coins",
+    "title": "余币不足",
+    "caption": "购币面板保留设备页面作背景，提示补币后回首页启动。",
+    "group": "设备与计费"
+  },
+  {
+    "key": "mine",
+    "title": "我的",
+    "caption": "个人中心集中展示金币、设备分类和售后入口。",
+    "group": "我的与金币"
+  },
+  {
+    "key": "wallet",
+    "title": "我的金币",
+    "caption": "总额下方按商户列出金币余额。",
+    "group": "我的与金币"
+  },
+  {
+    "key": "sites",
+    "title": "可用站点",
+    "caption": "站点弹窗列出这笔金币适用的位置。",
+    "group": "我的与金币"
+  },
+  {
+    "key": "ledger",
+    "title": "金币收支明细",
+    "caption": "消费和充值逐笔列出，金额与余额并列。",
+    "group": "我的与金币"
+  },
+  {
+    "key": "orders",
+    "title": "订单列表",
+    "caption": "全部、使用中、已结束与已退款，构成列表筛选项。",
+    "group": "订单与售后"
+  },
+  {
+    "key": "use",
+    "title": "使用中",
+    "caption": "玩家可以核对支付金额、站点与设备编号。",
+    "group": "订单与售后"
+  },
+  {
+    "key": "done",
+    "title": "已完成",
+    "caption": "已完成订单保留联系商家与申请售后入口。",
+    "group": "订单与售后"
+  },
+  {
+    "key": "refund",
+    "title": "已退款",
+    "caption": "退款金额、退款时间与原路退回说明集中展示。",
+    "group": "订单与售后"
+  },
+  {
+    "key": "fault",
+    "title": "故障上报",
+    "caption": "反馈关联交易订单，支持描述问题并上传图片。",
+    "group": "订单与售后"
+  },
+  {
+    "key": "qa",
+    "title": "首页验收标注",
+    "caption": "2025 年 5 月 27 日的走查记录，包含头图比例、图标清晰度和文字字重。",
+    "group": "设计走查"
+  }
+];
+const source = (key) => 'assets/' + key + '.webp';
+// Coordinates follow the 375 × 812 design canvas and scale with each handset.
+const phoneLinks = {
+  home: [
+    ['扫码购买', 'scan', 1, 42, 34, 7],
+    ['我的订单', 'orders', 2, 49, 48, 11],
+    ['购币记录', 'purchases', 50, 49, 48, 11],
+    ['我的', 'mine', 50, 92, 49, 7]
+  ],
+  mine: [
+    ['扫码', 'scan', 84, 12, 15, 9],
+    ['我的金币', 'wallet', 2, 22, 96, 7],
+    ['购币记录', 'purchases', 2, 42, 96, 7],
+    ['首页', 'home', 1, 92, 49, 7]
+  ],
+  orders: [
+    ['查看使用中订单', 'use', 3, 18, 94, 21],
+    ['查看已完成订单', 'done', 3, 42, 94, 21],
+    ['查看已退款订单', 'refund', 3, 65, 94, 27]
+  ],
+  scan: [
+    ['模拟识别机台', 'gacha2', 22, 44, 56, 8],
+    ['轻触点亮', 'light', 36, 61, 28, 14]
+  ],
+  gacha2: [
+    ['立即启动', 'launch', 6, 66, 88, 8],
+    ['我的', 'mine', 50, 92, 49, 7],
+    ['首页', 'home', 1, 92, 49, 7]
+  ]
+};
+const screenTitles = Object.fromEntries(screens.map(item => [item.key, item.title]));
+screenTitles.purchases = '购币记录';
+const merchants = [
+  {name:'栖柚游艺', balance:48, sites:['栖柚广场店','栖柚星桥店','栖柚南巷店','栖柚河畔店']},
+  {name:'鹿芽游艺', balance:25, sites:['鹿芽街区店','鹿芽森屿店']},
+  {name:'云团游艺', balance:13, sites:[]}
+];
+const transactions = [
+  {device:'娃娃机', amount:'−6', balance:48, id:'2611281708821', time:'2026.11.28 17:08'},
+  {device:'充值', amount:'+30', balance:54, id:'2611281510755', time:'2026.11.28 15:10'},
+  {device:'扭蛋机', amount:'−4', balance:24, id:'2611261238822', time:'2026.11.26 12:38'},
+  {device:'夹卡机', amount:'−3', balance:28, id:'2611251432823', time:'2026.11.25 14:32'},
+  {device:'泡泡机', amount:'−3', balance:31, id:'2611221136824', time:'2026.11.22 11:36'}
+];
+phoneLinks.mine.push(
+  ...['bubble2','claw','gacha2','card2'].map((key,i)=>[screenTitles[key],key,2+i*24,30,24,10]),
+  ['帮助中心','help',2,48,96,7]
+);
+phoneLinks.wallet = merchants.flatMap((m,i)=>[
+  [m.name+'可用站点','sites:'+i,48,36.8+i*13.4,24,5.8],
+  [m.name+'收支明细',i===0?'ledger':'ledger:'+i,72,36.8+i*13.4,25,5.8]
+]);
+phoneLinks.sites = [['知道了，关闭第一张站点卡','back',32,33,36,8],['知道了，关闭第二张站点卡','back',32,70,36,8]];
+phoneLinks.ledger = transactions.map((t,i)=>[t.device+'交易详情','record:'+i,2,17.7+i*13.5,96,12.6]);
+for (const key of ['bubble2','claw','card2']) {
+  phoneLinks[key] = [['首页','home',0,92,48,8],['我的','mine',51,92,49,8]];
+}
+function screenFor(key) {
+  const [kind,index] = key.split(':');
+  if (index !== undefined && kind==='sites') return {asset:'wallet',title:merchants[index].name+'可用站点'};
+  if (index !== undefined && kind==='ledger') return {asset:'wallet',title:merchants[index].name+'收支明细'};
+  if (kind==='record') return {asset:'ledger',title:'交易详情'};
+  if (kind==='help') return {asset:'mine',title:'帮助中心'};
+  return {asset:key,title:screenTitles[key]};
+}
+function accountPanel(key,controls,goBack) {
+  if (!key.includes(':') && key!=='help') return false;
+  const [kind,index]=key.split(':');
+  const panel=document.createElement('div');
+  panel.className='account-panel';
+  const box=document.createElement('section');
+  box.setAttribute('aria-label',screenFor(key).title);
+  const title=document.createElement('h4');
+  title.textContent=screenFor(key).title;
+  box.append(title);
+  let lines=[];
+  if (kind==='sites') {
+    const m=merchants[index];
+    lines=m.sites.length?m.sites:['暂无站点资料'];
+  } else if (kind==='ledger') {
+    lines=['金币余额　'+merchants[index].balance,'暂无可展示的交易记录'];
+  } else if (kind==='record') {
+    const t=transactions[index];
+    lines=[t.device+'　'+t.amount+' 币','交易后余额　'+t.balance+' 币',t.time,'订单号　'+t.id];
+  } else {
+    const link=document.createElement('a');
+    link.href='#fault-feedback';
+    link.textContent='前往故障反馈';
+    box.append(link);
+  }
+  for (const entry of lines) {
+    const row=document.createElement('p');
+    row.textContent=entry;
+    box.append(row);
+  }
+  const close=document.createElement('button');
+  close.type='button';
+  close.textContent=kind==='sites'?'知道了':'返回';
+  close.addEventListener('click',goBack);
+  box.append(close);
+  panel.append(box);
+  controls.append(panel);
+  return true;
+}
+for (const demo of document.querySelectorAll('.flow-demo')) {
+  const phone = demo.querySelector('.flow-phone');
+  const controls = demo.querySelector('.phone-controls');
+  const design = phone.querySelector('img');
+  const back = demo.querySelector('.demo-back');
+  const caption = demo.querySelector('figcaption, .card-caption h3');
+  const captionTitle = caption.firstChild;
+  const captionNote = caption.querySelector('small');
+  const originalTitle = captionTitle.textContent;
+  const initial = demo.dataset.initial;
+  const trail = [];
+  let current = initial;
+  const price = document.createElement('div');
+  price.className = 'phone-price';
+  price.innerHTML = '<span><b>2</b>币/次</span>';
+  controls.before(price);
+  function render(moveFocus) {
+    price.hidden = current !== 'gacha2';
+    const view = screenFor(current);
+    design.src = source(view.asset);
+    design.alt = view.title;
+    captionTitle.textContent = current === initial ? originalTitle : view.title;
+    if (captionNote) captionNote.style.visibility = current === initial ? 'visible' : 'hidden';
+    phone.setAttribute('aria-label', view.title + '交互演示');
+    controls.replaceChildren();
+    back.hidden = trail.length === 0;
+    const panelOpen = accountPanel(current,controls,goBack);
+    const links = panelOpen ? [] : [...(phoneLinks[current] || [])];
+    if (['orders','purchases','wallet','ledger','use','done','refund'].includes(current) && (trail.length || ['wallet','ledger'].includes(current))) {
+      links.unshift(['返回', 'back', 0, 4, 17, 8]);
+    }
+    for (const [label, target, x, y, w, h] of links) {
+      const hit = document.createElement('button');
+      hit.type = 'button';
+      hit.dataset.target = target;
+      hit.setAttribute('aria-label', label);
+      Object.assign(hit.style, {left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+      if (current === 'scan' && target === 'gacha2') {
+        hit.className = 'scan-demo';
+        hit.textContent = label;
+      } else if (target === 'light') {
+        hit.setAttribute('aria-pressed','false');
+      }
+      controls.append(hit);
+    }
+    if (moveFocus) {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        design.animate([{opacity:.8},{opacity:1}],{duration:160,easing:'ease-out'});
+      }
+      phone.focus({preventScroll:true});
+    }
+  }
+  function goBack() {
+    if (trail.length) current = trail.pop();
+    else if (current === 'ledger' || current === 'sites') current = 'wallet';
+    else if (current === 'wallet') current = 'mine';
+    else return;
+    render(true);
+  }
+  back.addEventListener('click', goBack);
+  controls.addEventListener('click', event => {
+    const hit = event.target.closest('[data-target]');
+    if (!hit) return;
+    const target = hit.dataset.target;
+    if (target === 'back') return goBack();
+    if (target === 'light') {
+      const on = hit.classList.toggle('light-on');
+      hit.setAttribute('aria-pressed', String(on));
+      hit.setAttribute('aria-label', on ? '关闭照明' : '轻触点亮');
+    } else if (target === 'launch') {
+      const notice = document.createElement('div');
+      notice.className = 'phone-notice';
+      const message = document.createElement('p');
+      message.textContent = '模拟启动成功 · 2 币 / 次';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'demo-confirm';
+      close.textContent = '完成';
+      close.addEventListener('click', () => render(true));
+      notice.append(message,close);
+      controls.replaceChildren(notice);
+      close.focus({preventScroll:true});
+    } else {
+      trail.push(current);
+      current = target;
+      render(true);
+    }
+  });
+  render(false);
+}
+
+const states = {
+  use: ['核对站点和设备编号，遇到问题可联系商家。', '01 / 03'],
+  done: ['查看实付金额，需要时可申请售后。', '02 / 03'],
+  refund: ['查看退款金额、退款时间和退回方式。', '03 / 03']
+};
+const orderSection = document.getElementById('orders');
+const orderSlides = document.getElementById('order-slides');
+const orderTabs = [...orderSection.querySelectorAll('[data-state]')];
+const orderMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let orderIndex = 0;
+let orderVisible = false;
+let orderTimer;
+function selectOrder(index) {
+  orderIndex = index;
+  const key = orderTabs[index].dataset.state;
+  const [body, count] = states[key];
+  const title = screenTitles[key] + '订单详情';
+  for (const [i, tab] of orderTabs.entries()) tab.setAttribute('aria-pressed',String(i === index));
+  for (const img of orderSlides.querySelectorAll('img')) {
+    const selected = img.dataset.orderSlide === key;
+    img.classList.toggle('is-current',selected);
+    img.alt = selected ? title : '';
+    img.setAttribute('aria-hidden',String(!selected));
+  }
+  orderSection.querySelector('#state-text').textContent = body;
+  orderSection.querySelector('.stage-index').textContent = count;
+}
+function scheduleOrder() {
+  clearTimeout(orderTimer);
+  if (orderMotion.matches || !orderVisible || document.hidden) return;
+  orderTimer = setTimeout(() => {
+    selectOrder((orderIndex + 1) % orderTabs.length);
+    scheduleOrder();
+  },4500);
+}
+for (const [index, tab] of orderTabs.entries()) {
+  tab.addEventListener('click', () => { selectOrder(index); scheduleOrder(); });
+}
+orderMotion.addEventListener('change', scheduleOrder);
+new IntersectionObserver(([entry]) => {
+  orderVisible = entry.isIntersecting;
+  scheduleOrder();
+}, {threshold:0.12}).observe(orderSlides);
+document.addEventListener('visibilitychange',scheduleOrder);
+
+const wall = document.querySelector('.wall-window');
+const firstGroup = wall.querySelector('.wall-group');
+const secondGroup = firstGroup.cloneNode(true);
+secondGroup.setAttribute('aria-hidden','true');
+for (const button of secondGroup.querySelectorAll('button')) button.tabIndex = -1;
+wall.querySelector('.wall-track').append(secondGroup);
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let frame = 0;
+let inView = false;
+let hovering = false;
+let touching = false;
+let previousTime = 0;
+let remainder = 0;
+const wallTrack = wall.querySelector('.wall-track');
+let loopWidth = firstGroup.getBoundingClientRect().width;
+new ResizeObserver(() => {loopWidth = firstGroup.getBoundingClientRect().width;}).observe(firstGroup);
+
+function animateWall(time) {
+  if (previousTime && loopWidth > 0) {
+    const offset = (wall.scrollLeft + remainder + Math.min(time - previousTime, 50) * .030) % loopWidth;
+    const pixels = Math.floor(offset);
+    remainder = offset - pixels;
+    if (wall.scrollLeft !== pixels) wall.scrollLeft = pixels;
+    wallTrack.style.transform = 'translate3d(' + -remainder + 'px,0,0)';
+  }
+  previousTime = time;
+  frame = requestAnimationFrame(animateWall);
+}
+function updateWall() {
+  const paused = !inView || hovering || touching || wall.matches(':focus-within') ||
+    reducedMotion.matches || document.hidden;
+  if (paused) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    previousTime = 0;
+  } else if (!frame) {
+    frame = requestAnimationFrame(animateWall);
+  }
+}
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  updateWall();
+}).observe(wall);
+wall.addEventListener('pointerenter', event => {
+  hovering = event.pointerType === 'mouse' || event.pointerType === 'pen';
+  updateWall();
+});
+wall.addEventListener('pointerleave', () => { hovering = false; updateWall(); });
+wall.addEventListener('touchstart', () => { touching = true; updateWall(); }, {passive:true});
+for (const event of ['touchend','touchcancel']) {
+  wall.addEventListener(event, () => { touching = false; updateWall(); }, {passive:true});
+}
+wall.addEventListener('focusin', updateWall);
+wall.addEventListener('focusout', () => requestAnimationFrame(updateWall));
+document.addEventListener('visibilitychange', updateWall);
+reducedMotion.addEventListener('change', updateWall);
+
+const feedbackPhone = document.querySelector('.feedback-phone');
+const feedbackForm = feedbackPhone.querySelector('form');
+const fields = feedbackForm.elements;
+const historyScreen = feedbackPhone.querySelector('.feedback-history');
+const recordList = feedbackPhone.querySelector('.feedback-records');
+const previewPhoto = feedbackForm.querySelector('.feedback-image img');
+const submitFeedback = feedbackForm.querySelector('.feedback-submit');
+const feedbackRecords = [];
+let selectedPhoto = '';
+for (const item of transactions.filter(item => item.device !== '充值')) {
+  fields.order.add(new Option(item.device + ' · ' + item.id, item.id));
+}
+function displayFeedback(view) {
+  const showHistory = view === 'history';
+  feedbackForm.hidden = showHistory;
+  historyScreen.hidden = !showHistory;
+  for (const tab of feedbackPhone.querySelectorAll('[data-feedback-view]')) {
+    tab.setAttribute('aria-pressed',String(tab.dataset.feedbackView === view));
+  }
+  if (!showHistory) return;
+  recordList.replaceChildren();
+  if (!feedbackRecords.length) recordList.textContent = '本次演示暂无反馈';
+  for (const record of feedbackRecords) {
+    const card = document.createElement('article');
+    const title = document.createElement('b');
+    title.textContent = record.kind + ' · ' + record.device;
+    const description = document.createElement('p');
+    description.textContent = record.message;
+    const order = document.createElement('small');
+    order.textContent = '订单号　' + record.id;
+    card.append(title,description,order);
+    recordList.append(card);
+  }
+}
+function validateFeedback() {
+  feedbackForm.querySelector('output').textContent = fields.message.value.length + '/200';
+  submitFeedback.disabled = !(feedbackForm.checkValidity() && fields.message.value.trim() && fields.contact.value.trim() && selectedPhoto);
+}
+function selectPhoto(url) {
+  if (selectedPhoto.startsWith('blob:')) URL.revokeObjectURL(selectedPhoto);
+  selectedPhoto = url;
+  if (url) previewPhoto.src = url;
+  else previewPhoto.removeAttribute('src');
+  previewPhoto.hidden = !url;
+  validateFeedback();
+}
+feedbackForm.addEventListener('input',validateFeedback);
+fields.photo.addEventListener('change', () => {
+  const file = fields.photo.files[0];
+  if (file && file.type.startsWith('image/')) selectPhoto(URL.createObjectURL(file));
+});
+feedbackForm.querySelector('.feedback-example').addEventListener('click', () => {
+  fields.photo.value = '';
+  selectPhoto(source('arcade-store'));
+});
+feedbackPhone.addEventListener('click',event => {
+  const tab = event.target.closest('[data-feedback-view]');
+  if (tab) displayFeedback(tab.dataset.feedbackView);
+});
+feedbackPhone.querySelector('.feedback-new').addEventListener('click', () => {
+  displayFeedback('form');
+  fields.kind[0].focus({preventScroll:true});
+});
+feedbackForm.addEventListener('submit',event => {
+  event.preventDefault();
+  validateFeedback();
+  if (submitFeedback.disabled) return;
+  const item = transactions.find(item=>item.id === fields.order.value);
+  feedbackRecords.unshift({id:item.id, device:item.device, kind:fields.kind.value, message:fields.message.value.trim()});
+  feedbackForm.reset();
+  selectPhoto('');
+  displayFeedback('history');
+  feedbackPhone.querySelector('[data-feedback-view="history"]').focus({preventScroll:true});
+});
+
+const revealElements = document.querySelectorAll(
+  '.overview-id,.intro-main,.edge-head,.route-grid figure,.device-card,.account-card,.balance-copy,.purchase-pair figure,.order-copy,.order-preview,.support-copy,.support-stage,.qa-proof,.qa-summary'
+);
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('reveal-pending');
+      observer.unobserve(entry.target);
+    }
+  }, {rootMargin:'0px 0px -2% 0px'});
+  for (const el of revealElements) {
+    if (el.getBoundingClientRect().top < window.innerHeight) continue;
+    el.classList.add('scroll-reveal','reveal-pending');
+    observer.observe(el);
+  }
+  function showFocused(event) {
+    const el = event.target.closest('.reveal-pending');
+    if (el) { el.classList.remove('reveal-pending'); observer.unobserve(el); }
+  }
+  document.addEventListener('focusin',showFocused);
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) {
+      observer.disconnect();
+      for (const el of revealElements) el.classList.remove('reveal-pending');
+    }
+  });
+}
+
+</script></body></html>
