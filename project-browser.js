@@ -61,7 +61,7 @@ function mountProjectBrowser(frame) {
       const cover = covers.get(id);
       const src = cover ? base+(typeof cover==='number'?'imgRectangle'+cover:cover)+'.webp' : workbookProjects[id]?.cover?.src || (project[6] ? 'assets/'+project[6]+'.webp' : (typeof caseEvidence !== 'undefined' && caseEvidence.screens[id]?.[0]?.src));
       const link = document.createElement('a');
-      link.href = id === 'charging' ? 'cases/charging/' : '#project/'+id;
+      link.href = standaloneDetails.get(id) || '#project/'+id;
       link.className = 'project-browser-card';
       const art = document.createElement('div');
       art.className = 'project-browser-cover';

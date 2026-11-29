@@ -172,12 +172,12 @@ function bindToolkit(collage){
     heading('已上线项目');
     const cards=grid();
     const newest=['box','arcade','charging','ezvend','ai3','work','studio','life','grabot','merchant'];
-    const casePages={ai3:'cases/ai3/',charging:'cases/charging/',ezvend:'cases/ezvend/',work:'cases/work/'};
+    const casePages={ai3:'cases/ai3/',ezvend:'cases/ezvend/',work:'cases/work/'};
     for(const id of new Set([...newest,...workOrder])){
       const record=workbookProjects[id];
       if(record?.status!=='已上线'||!projects.some(project=>project[0]===id))continue;
       const card=document.createElement('div');card.className='toolkit-project';cards.append(card);
-      entry(card,record.name,casePages[id]||'#project/'+id,record.platform,record.cover?.src);
+      entry(card,record.name,standaloneDetails.get(id)||casePages[id]||'#project/'+id,record.platform,record.cover?.src);
       const demo=window.portfolioDemoFiles?.[id];
       if(demo?.url||demo?.entry){
         const link=external(document.createElement('a'));
@@ -405,7 +405,7 @@ function render(){
   if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':'#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
   const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
-  if (project && id === 'charging') { location.replace('cases/charging/'); return; }
+  if (project && standaloneDetails.has(id)) { location.replace(standaloneDetails.get(id)); return; }
   if(project && projectLongforms[id]){renderProjectLongform(project);return;}
   if(page==='article'){renderArticle(id);return;}
   const content = project ? caseView(project) : key === 'work' ? '' : (artboards[key] || artboards.home).html;
