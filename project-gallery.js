@@ -1,4 +1,4 @@
-// The full directory stays mounted. Scrolling wraps the stack without cloning its links.
+// Scrolling wraps the featured covers without cloning links.
 function createProjectGallery(dialog, opener) {
   dialog.className = 'play-sheet';
   dialog.setAttribute('aria-labelledby', 'gallery-title');
@@ -46,7 +46,7 @@ function createProjectGallery(dialog, opener) {
       const y = (.5 - t) * trackY - aside * tileHeight * .25 + wave * tileHeight * .27;
       const lift = selected === i && !drag ? spread : 0;
       tile.style.zIndex = String(lift > .04 ? n + 2 : n - Math.floor(pos));
-      tile.style.transform = `translate(-50%, -50%) translate(${x.toFixed(2)}px,${y.toFixed(2)}px) skewY(${(14 - lift*9 + wave*2).toFixed(2)}deg) scale(${(1+lift*.12).toFixed(3)})`;
+      tile.style.transform = `translate(-50%, -50%) translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${(1+lift*.12).toFixed(3)})`;
     });
     if (Math.abs(target-offset) > .001 || Math.abs(ripple) > .003 || Math.abs(spread - (selected == null || drag ? 0 : 1)) > .003) schedule();
     else last = 0;
@@ -57,32 +57,27 @@ function createProjectGallery(dialog, opener) {
   function measure() {
     if (!dialog.open) return;
     const w = stage.clientWidth, h = stage.clientHeight;
-    tileWidth = Math.min(244, Math.max(78,w * .15),h * .43);
-    tileHeight = tileWidth * 1.19;
+    tileWidth = Math.min(300, Math.max(104, w * .23), h * .65);
     stage.style.setProperty('--tile-width', tileWidth+'px');
+    tileHeight = tiles[0].offsetHeight;
     trackX = Math.max(0,w - tileWidth * 1.45);
     trackY = Math.max(0,h - tileHeight * 1.55);
     schedule();
   }
   function populate() {
-    for (const project of getPortfolioCatalog()) {
-      const [id, title, platform] = project;
+    for (const [id] of homeFeaturedProjects) {
+      const {name: title, cover} = workbookProjects[id];
       const tile = document.createElement('a');
       tile.className = 'wave-tile';
       tile.href = standaloneDetails.get(id) || '#project/'+id;
       tile.setAttribute('aria-label', title);
       const visual = document.createElement('span');
       visual.className = 'wave-cover';
-      const src = getPortfolioCover(project);
-      if (src) {
-        const img = new Image(); img.alt = ''; img.decoding = 'async'; img.src = src;
-        visual.append(img);
-      } else {
-        visual.classList.add('wave-type-cover');
-        const format = document.createElement('small'); format.textContent = platform;
-        const name = document.createElement('strong'); name.textContent = title;
-        visual.append(format,name);
-      }
+      const img = new Image();
+      img.alt = '';
+      img.decoding = 'async';
+      img.src = cover.src;
+      visual.append(img);
       tile.append(visual);
       const i = tiles.length;
       tile.addEventListener('pointerenter',e => {

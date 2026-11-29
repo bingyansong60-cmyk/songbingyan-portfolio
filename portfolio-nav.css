@@ -125,14 +125,9 @@ dialog.play-sheet {
 .wave-stage{position:relative;min-height:0;overflow:hidden;isolation:isolate;touch-action:none;user-select:none}
 .wave-cards{position:absolute;inset:0}
 .wave-tile{position:absolute;left:50%;top:50%;width:var(--tile-width,160px);display:block;color:white;text-decoration:none;will-change:transform;-webkit-user-drag:none}
-.wave-cover{position:relative;display:block;width:100%;aspect-ratio:1/1.19;overflow:hidden;background:#29292e;box-shadow:-2px 3px 8px #0005}
+.wave-cover{position:relative;display:block;width:100%;aspect-ratio:var(--featured-cover-ratio);overflow:hidden;background:#29292e;box-shadow:-2px 3px 8px #0005}
 .wave-cover img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .wave-tile:is(:hover,:focus-visible) .wave-cover{outline:1px solid #fff8}
-.wave-type-cover{display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;padding:11%;background:linear-gradient(145deg,#bfcdff,#8d8bcb);color:#191b2a}
-.wave-type-cover small{font-size:clamp(9px,.85vw,14px)}
-.wave-type-cover strong{font-weight:600;line-height:1.25;font-size:clamp(14px,1.6vw,24px);overflow-wrap:anywhere}
-.wave-tile:nth-child(3n) .wave-type-cover{background:linear-gradient(145deg,#d2e1d2,#8cb5ac)}
-.wave-tile:nth-child(3n+1) .wave-type-cover{background:linear-gradient(145deg,#f4dfc0,#cfab99)}
 .wave-footer{min-height:40px;box-sizing:content-box;padding-bottom:max(12px,env(safe-area-inset-bottom));color:#a1a1a9;font-size:13px}
 .wave-selected{margin:0;max-width:54%;color:#ebebef;font-size:clamp(13px,1.25vw,18px)}
 .wave-guide{margin-left:auto}

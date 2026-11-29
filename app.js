@@ -41,6 +41,12 @@ const archiveProjects = [
 ];
 projects.push(...archiveProjects);
 projects.push(['channel','恒先锋｜渠道推广运营端','APP','','渠道推广 · 运营工具','面向行业从业者的智能推广与渠道运营工具。']);
+// The homepage and its gallery present the same projects in the same order.
+const homeFeaturedProjects = [
+  ['ai3', '292:2441'], ['ezvend', '297:2604'], ['life', '297:2631'],
+  ['grabot', '297:2650'], ['merchant', '298:6570'], ['studio', '298:6589'],
+  ['work'], ['pos']
+];
 const cardDescriptions = Object.fromEntries(projects.map(p=>[p[0],p[5]]));
 for(const project of projects){
   const record=workbookProjects[project[0]];
@@ -485,8 +491,8 @@ function render(){
   }
   if (key === "contact") setupContactMethods();
   if(key==='home'){
-    ['292:2441','297:2604','297:2631','297:2650','298:6570','298:6589'].forEach((n,i)=>{
-      const id=['ai3','ezvend','life','grabot','merchant','studio'][i];
+    homeFeaturedProjects.forEach(([id,n])=>{
+      if (!n) return;
       const card=node(n);
       const project=projects.find(p=>p[0]===id);
       const textGroup=card.lastElementChild.firstElementChild;
@@ -514,7 +520,8 @@ function render(){
   }
   if(key==='home'){
     const grid=node('297:2685');
-    ['work','pos'].forEach(id=>{
+    homeFeaturedProjects.forEach(([id,n])=>{
+      if (n) return;
       const card=grid.firstElementChild.cloneNode(true);
       card.removeAttribute('data-node-id');
       card.querySelectorAll('[data-node-id]').forEach(el=>el.removeAttribute('data-node-id'));
