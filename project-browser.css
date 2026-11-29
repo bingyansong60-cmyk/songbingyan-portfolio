@@ -56,3 +56,9 @@
 .project-topics[hidden] {display:none}
 .project-topics {scrollbar-width:none}
 .project-topics::-webkit-scrollbar {display:none}
+
+/* Leave enough runway for late categories to reach the start of the strip. */
+.filter-with-tail::after{content:"";flex:0 0 max(0px,calc(var(--filter-tail) - var(--filter-gap)));pointer-events:none}
+.project-platforms{--filter-gap:12px}
+.project-topics{--filter-gap:10px}
+@media(max-width:600px){.project-topics button{min-height:44px}.project-platforms button{padding-inline:22px}}

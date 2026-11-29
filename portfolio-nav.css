@@ -137,8 +137,13 @@ dialog.play-sheet {
   .play-corner{--fold:58px;bottom:env(safe-area-inset-bottom,0px)}
   .play-hint{right:17px;bottom:calc(100% - 9px);font-size:12px}
   .wave-heading,.wave-footer{gap:8px;padding-inline:14px}
-  .wave-heading button{padding:7px 11px}
+  .wave-heading button{min-height:44px;padding:7px 11px}
   .wave-footer{display:grid;gap:3px;font-size:11px}.wave-guide{margin-left:0}.wave-selected{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.play-sheet[open],.play-corner,.play-fold::after{animation:none;transition:none}}
 @media print{.play-corner,.play-sheet{display:none}}
+
+@media (max-width:360px) {
+  portfolio-footer .folio-social {display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:8px}
+  portfolio-footer .folio-email {grid-column:1/-1;justify-self:center}
+}

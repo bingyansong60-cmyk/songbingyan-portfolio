@@ -37,7 +37,13 @@ function getPortfolioCover(project) {
     (typeof caseEvidence !== 'undefined' ? caseEvidence.screens[id]?.[0]?.src : '');
 }
 
-function mountProjectBrowser(frame) {
+const portfolioCategoryRoutes = {campaigns: 'UI运营活动', print: '平面物料'};
+
+function mountProjectBrowser(frame, categoryRoute) {
+  if (Object.hasOwn(portfolioCategoryRoutes, categoryRoute)) {
+    projectPlatform = portfolioCategoryRoutes[categoryRoute];
+    projectTopic = '所有类别';
+  }
   const base = 'assets/project-list/';
   frame.innerHTML = `<section class="project-browser">
     <header class="project-browser-intro"><h1>宋冰艳 UI/UX设计</h1><p>5 年设计经验，独立负责 50 余个上线项目的设计，专注 AI 产品与多端体验设计。</p></header>
@@ -55,10 +61,18 @@ function mountProjectBrowser(frame) {
   function alignFilter(button, behavior) {
     if (!button) return;
     const row = button.parentElement;
-    if (row.scrollWidth <= row.clientWidth) return;
+    const buttons = row.children;
+    const first = buttons[0].getBoundingClientRect();
+    const last = buttons[buttons.length - 1].getBoundingClientRect();
+    const available = row.clientWidth;
     const inset = parseFloat(getComputedStyle(row).paddingLeft) || 0;
-    const left = button.getBoundingClientRect().left - row.getBoundingClientRect().left - inset;
-    row.scrollBy({left, behavior});
+    const width = last.right - first.left;
+    const offset = Math.max(0, button.getBoundingClientRect().left - first.left);
+    const overflow = width + 2 * inset - available;
+    const tail = Math.max(0, offset - overflow);
+    row.classList.toggle('filter-with-tail', overflow > 0 && tail > 0);
+    row.style.setProperty('--filter-tail', tail + 'px');
+    row.scrollTo({left: overflow > 0 ? offset : 0, behavior});
   }
   function changePlatform(label) {
     projectPlatform = label;

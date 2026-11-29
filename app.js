@@ -68,7 +68,11 @@ let topic = '所有类别';
 const workOrder = ["ai3", "work", "life", "ezvend", "merchant", "studio", "loan", "cabinet", "charging", "arcade", "box", "box-saas", "pinball", "grabot", "wine", "pos", "vertical", "charge-h5", "arcade-h5", "drama", "book", "auto", "installment", "local", "health", "work-platform", "work-enterprise", "haieasy", "ai", "ai-web", "retail", "overseas-admin", "operations", "channel"];
 projects.push(
   ['overseas-admin','海外经销商管理系统','后台管理','','海外渠道 · 运营管理','涵盖经销商准入、资料、订单及经营数据。'],
-  ['operations','恒生活｜运营活动设计','UI运营活动','','本地生活 · 运营活动','覆盖签到与优惠券等运营活动。']
+  ['operations','活动设计','UI运营活动','','本地生活 · 运营活动','恒生活优惠券、新人活动与运营视觉。','portfolio-media/campaign-cover'],
+  ['equipment-decals','设备贴纸设计','平面物料','','零售 · 充电设备','充电设备与零售售货柜的贴纸和操作标识。','portfolio-media/equipment-decals'],
+  ['company-profile','GRABOT｜公司简介设计','平面物料','','海外 · 智能零售','面向海外客户的英文公司介绍。','portfolio-media/company-profile'],
+  ['brochures','画册设计','平面物料','','新能源出行 · 海外零售','劲来电画册与 GRABOT A5 画册。','portfolio-media/brochures'],
+  ['posters','海报设计','平面物料','','零售 · 潮玩 · 出行','奇点 BOX 潮玩九宫格、充电与零售海报。','portfolio-media/posters']
 );
 const categories = {
   APP: ['APP','macOS / Windows','macOS / Win'],
@@ -91,32 +95,37 @@ function notify(text){
   clearTimeout(notify.timer);
   notify.timer=setTimeout(()=>{notice.textContent='';},2400);
 }
-async function copyContact(label, value){
+async function copyContact(label, value) {
   try {
     await navigator.clipboard.writeText(value);
-    notify(label + '已复制');
   } catch {
-    notify('请手动复制' + label + '：' + value);
+    const previousFocus = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;top:0;left:-9999px;font-size:16px';
+    document.body.append(field);
+    let copied = false;
+    try {
+      field.select();
+      field.setSelectionRange(0, value.length);
+      copied = document.execCommand('copy');
+    } catch {
+      // A browser can disable both clipboard paths.
+    } finally {
+      field.remove();
+      previousFocus?.focus({preventScroll:true});
+    }
+    if (!copied) {
+      window.prompt('请选择并复制' + label, value);
+      return;
+    }
   }
+  notify(label + '已复制');
 }
 
 function mountContactPage(){
   node('141:385').textContent = '个人简历与联系方式';
-  node('141:388').textContent = '查看简历，或通过微信、邮箱联系我。';
-  for (const [id, label, value, isEmail] of [
-    ['190:15104', '微信号', portfolioContact.wechat, false],
-    ['190:15113', '邮箱', portfolioContact.email, true]
-  ]) {
-    const title = node(id);
-    title.classList.add('contact-method');
-    title.textContent = label;
-    const detail = document.createElement(isEmail ? 'a' : 'span');
-    detail.className = 'contact-value';
-    detail.textContent = value;
-    if (isEmail) detail.href = 'mailto:' + value;
-    title.append(detail);
-  }
-
   const pdf = portfolioInterviewData.actions.resume.url;
   const pageCount = 3;
   const card = node('141:392');
@@ -164,15 +173,30 @@ function setupContactMethods() {
   node('141:388').textContent = '查看个人简历，或通过微信、邮箱、电话联系我。';
   methods.className = 'contact-methods-grid';
   methods.replaceChildren();
-  for (const [label, value, href] of [['微信号','S1570124',''],['邮箱','Sliu6de@163.com','mailto:Sliu6de@163.com'],['电话','15701242481','tel:15701242481']]) {
-    const card=document.createElement('div');
-    card.className='contact-method-card';
-    const name=document.createElement('small'); name.textContent=label;
-    const main=document.createElement(href?'a':'span'); main.textContent=value;
-    if(href) main.href=href;
-    const copy=document.createElement('button'); copy.type='button'; copy.textContent='复制'; copy.setAttribute('aria-label','复制'+label+' '+value);
-    copy.addEventListener('click',async()=>{try {await navigator.clipboard.writeText(value);notify(label+'已复制');} catch {notify('请手动复制'+label+' '+value);}});
-    card.append(name,main,copy);methods.append(card);
+  const contacts = [
+    ['微信号', 'S1570124', ''],
+    ['邮箱', 'Sliu6de@163.com', 'mailto:Sliu6de@163.com'],
+    ['电话', '15701242481', 'tel:15701242481']
+  ];
+  for (const [label, value, href] of contacts) {
+    const card = document.createElement('div');
+    card.className = 'contact-method-card';
+    const name = document.createElement('small');
+    name.textContent = label;
+    card.append(name);
+    if (href) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = value;
+      card.append(link);
+    }
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = href ? '复制' : '复制微信号';
+    copy.setAttribute('aria-label', '复制' + label);
+    copy.addEventListener('click', () => copyContact(label, value));
+    card.append(copy);
+    methods.append(card);
   }
 }
 
@@ -195,7 +219,7 @@ function bindNavigation(page){
   ]) {
     const button = node(id);
     if (!button) continue;
-    button.setAttribute('aria-label', '复制' + label + ' ' + value);
+    button.setAttribute('aria-label', '复制' + label);
     action(button, () => copyContact(label, value));
   }
   if(page==='about'||page==='home'||page==='projects'){
@@ -535,7 +559,7 @@ function render(){
       go(card,'project/'+id);card.setAttribute('aria-label',project[1]);grid.append(card);
     });
   }
-  if(key==='work')mountProjectBrowser(app.querySelector('.artboard'));
+  if(key==='work')mountProjectBrowser(app.querySelector('.artboard'), id);
   if (!app.querySelector("portfolio-footer")) app.insertAdjacentHTML("beforeend", portfolioFooterHtml);
   bindArticles();
   if(project){bindCase();window.mountDetailShell({root:app.querySelector('.project-case'),projectId:id,title:project[1],backHref:projectListReturn});}

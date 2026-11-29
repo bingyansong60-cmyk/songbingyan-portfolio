@@ -26,9 +26,9 @@
     return link;
   }
 
-  const {caseTitle, caseId, previewSection} = document.currentScript.dataset;
+  const {caseTitle, caseId, previewSection, backHref} = document.currentScript.dataset;
   if (caseTitle) {
-    const header = createDetailHeader(caseTitle, '../../#projects', 'span');
+    const header = createDetailHeader(caseTitle, backHref || '../../#projects', 'span');
     header.classList.add('standalone-detail-header');
     const demo = window.portfolioDemoFiles?.[caseId];
     if (demo?.url) header.append(demoLink(demo.url, caseTitle, true));
