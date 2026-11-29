@@ -29,7 +29,59 @@ function getPortfolioCatalog() {
   return [...order].map(id => rows.get(id)).filter(Boolean);
 }
 
+const exhibitCovers = {
+  "red-coupon": [
+    "cases/red-coupon/assets/red-1.webp",
+    1600,
+    "cases/red-coupon/assets/red-1-3x.webp",
+    5766
+  ],
+  "app-coupon": [
+    "cases/app-coupon/assets/cyan-1.webp",
+    1600,
+    "cases/app-coupon/assets/cyan-1-3x.webp",
+    5766
+  ],
+  "newcomer-coupon": [
+    "cases/newcomer-coupon/assets/blue-1.webp",
+    1600,
+    "cases/newcomer-coupon/assets/blue-1-3x.webp",
+    5766
+  ],
+  "operations": [
+    "assets/portfolio-media/campaign-cover.webp",
+    1200,
+    "assets/portfolio-media/campaign-cover-3x.webp",
+    3600
+  ],
+  "equipment-decals": [
+    "assets/portfolio-media/equipment-decals.webp",
+    1200,
+    "assets/portfolio-media/equipment-decals-3x.webp",
+    3600
+  ],
+  "company-profile": [
+    "assets/portfolio-media/company-profile.webp",
+    1000,
+    "assets/portfolio-media/company-profile-3x.webp",
+    3000
+  ],
+  "brochures": [
+    "assets/portfolio-media/brochures.webp",
+    1000,
+    "assets/portfolio-media/brochures-3x.webp",
+    3000
+  ],
+  "posters": [
+    "assets/portfolio-media/posters.webp",
+    1000,
+    "assets/portfolio-media/posters-3x.webp",
+    3000
+  ]
+};
+
 function getPortfolioCover(project) {
+  if (exhibitCovers[project[0]]) return exhibitCovers[project[0]][0];
   const id = project[0];
   const featured = catalogCovers.get(id);
   if (featured) return 'assets/project-list/' + (typeof featured === 'number' ? 'imgRectangle' + featured : featured) + '.webp';
@@ -37,18 +89,26 @@ function getPortfolioCover(project) {
     (typeof caseEvidence !== 'undefined' ? caseEvidence.screens[id]?.[0]?.src : '');
 }
 
-const portfolioCategoryRoutes = {campaigns: 'UI运营活动', print: '平面物料'};
+const portfolioCategoryRoutes = {
+  featured:'精选项目', all:'全部项目', app:'APP', mini:'小程序', h5:'H5',
+  hardware:'终端硬件', admin:'后台管理', web:'官网', campaigns:'UI运营活动', print:'平面物料'
+};
 
 function mountProjectBrowser(frame, categoryRoute) {
-  if (Object.hasOwn(portfolioCategoryRoutes, categoryRoute)) {
-    projectPlatform = portfolioCategoryRoutes[categoryRoute];
+  if (!categoryRoute || Object.hasOwn(portfolioCategoryRoutes, categoryRoute)) {
+    projectPlatform = portfolioCategoryRoutes[categoryRoute] || '精选项目';
     projectTopic = '所有类别';
   }
   const base = 'assets/project-list/';
   frame.innerHTML = `<section class="project-browser">
     <header class="project-browser-intro"><h1>宋冰艳 UI/UX设计</h1><p>5 年设计经验，独立负责 50 余个上线项目的设计，专注 AI 产品与多端体验设计。</p></header>
-    <div class="project-browser-filters"><div class="project-platforms" role="group" aria-label="项目类型"></div><div class="project-topics" role="group" aria-label="业务类别"></div></div>
+    <div class="project-browser-filters"><div class="platform-carousel">
+      <div id="project-type-track" class="project-platforms" role="group" aria-label="项目类型" tabindex="-1"></div>
+      <button class="platform-arrow prev" type="button" aria-label="向左浏览项目分类" aria-controls="project-type-track" hidden><span aria-hidden="true"></span></button>
+      <button class="platform-arrow next" type="button" aria-label="向右浏览项目分类" aria-controls="project-type-track" hidden><span aria-hidden="true"></span></button>
+    </div><div class="project-topics" role="group" aria-label="业务类别"></div></div>
     <div class="project-browser-grid"></div><p class="project-browser-empty" role="status" hidden>当前筛选下暂无项目</p>
+    <p class="campaign-archive" hidden><a href="cases/operations/">查看活动设计原稿合集 ↗</a></p>
     <div class="project-browser-contact"><p>需要一位认真负责的设计师吗？<br>很高兴能为您提供帮助，期待与您聊聊！</p><a href="#contact">联系我</a></div>
     ${portfolioFooterHtml}</section>`;
   const grid = frame.querySelector('.project-browser-grid');
@@ -58,24 +118,40 @@ function mountProjectBrowser(frame, categoryRoute) {
   ]));
   const topicGroup = frame.querySelector('.project-topics');
   let platformProjects = [];
-  function alignFilter(button, behavior) {
+  const track = frame.querySelector('.project-platforms');
+  const previous = frame.querySelector('.platform-arrow.prev');
+  const next = frame.querySelector('.platform-arrow.next');
+  const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+
+  function updateArrows() {
+    const max = track.scrollWidth - track.clientWidth;
+    previous.hidden = track.scrollLeft < 1;
+    next.hidden = track.scrollLeft >= max - 1;
+    if ([previous, next].includes(document.activeElement) && document.activeElement.hidden) {
+      track.focus({preventScroll:true});
+    }
+  }
+  function pageBy(direction) {
+    const overlap = Math.min(track.firstElementChild.offsetWidth, track.clientWidth / 4);
+    track.scrollBy({left:direction * (track.clientWidth - overlap), behavior:motion()});
+  }
+  previous.addEventListener('click', () => pageBy(-1));
+  next.addEventListener('click', () => pageBy(1));
+  track.addEventListener('scroll', updateArrows, {passive:true});
+  function reveal(button, behavior) {
     if (!button) return;
     const row = button.parentElement;
-    const buttons = row.children;
-    const first = buttons[0].getBoundingClientRect();
-    const last = buttons[buttons.length - 1].getBoundingClientRect();
-    const available = row.clientWidth;
-    const inset = parseFloat(getComputedStyle(row).paddingLeft) || 0;
-    const width = last.right - first.left;
-    const offset = Math.max(0, button.getBoundingClientRect().left - first.left);
-    const overflow = width + 2 * inset - available;
-    const tail = Math.max(0, offset - overflow);
-    row.classList.toggle('filter-with-tail', overflow > 0 && tail > 0);
-    row.style.setProperty('--filter-tail', tail + 'px');
-    row.scrollTo({left: overflow > 0 ? offset : 0, behavior});
+    if (row.scrollWidth <= row.clientWidth) return;
+    const rail = row.getBoundingClientRect();
+    const item = button.getBoundingClientRect();
+    const left = rail.left + (row === track && !previous.hidden ? previous.offsetWidth : 0);
+    const right = rail.right - (row === track && !next.hidden ? next.offsetWidth : 0);
+    if (item.left >= left - 1 && item.right <= right + 1) return;
+    row.scrollBy({left:(item.left + item.right - left - right) / 2, behavior});
   }
   function changePlatform(label) {
     projectPlatform = label;
+    frame.querySelector('.campaign-archive').hidden = label !== 'UI运营活动';
     const formats = categories[label] || [label];
     platformProjects = allProjects.filter(([id,,format]) =>
       label === '全部项目' || (label === '精选项目' ? catalogCovers.has(id) : formats.includes(format))
@@ -87,7 +163,7 @@ function mountProjectBrowser(frame, categoryRoute) {
     topicGroup.hidden = labels.length === 0;
     if (labels.length) addFilters('.project-topics',['所有类别',...labels],false);
     renderCards();
-    alignFilter(topicGroup.querySelector('[aria-pressed="true"]'), 'instant');
+    reveal(topicGroup.querySelector('[aria-pressed="true"]'), 'instant');
   }
   function renderCards() {
     grid.replaceChildren();
@@ -103,6 +179,11 @@ function mountProjectBrowser(frame, categoryRoute) {
       if (src) {
         const image = new Image();
         image.loading = grid.childElementCount < 3 ? 'eager' : 'lazy';
+        const cover = exhibitCovers[id];
+        if (cover) {
+          image.sizes = '(max-width:600px) 94vw, (max-width:900px) 46vw, 384px';
+          image.srcset = cover[0] + ' ' + cover[1] + 'w, ' + cover[2] + ' ' + cover[3] + 'w';
+        }
         image.decoding = 'async'; image.alt = ''; image.src = src;
         art.append(image);
       } else {
@@ -132,18 +213,38 @@ function mountProjectBrowser(frame, categoryRoute) {
         b.style.backgroundImage='url('+base+background+'.webp)';
       }
       b.addEventListener('click',() => {
-        if (isPlatform) changePlatform(label);
+        const filters = frame.querySelector('.project-browser-filters');
+        const readingResults = grid.getBoundingClientRect().top < filters.getBoundingClientRect().bottom - 1;
+        if (isPlatform && label !== projectPlatform) {
+          projectTopic = '所有类别';
+          const route = Object.keys(portfolioCategoryRoutes).find(key => portfolioCategoryRoutes[key] === label);
+          const hash = route === 'featured' ? '#projects' : '#projects/' + route;
+          history.pushState(null, '', hash);
+          projectListReturn = hash;
+          changePlatform(label);
+        } else if (isPlatform) {
+          reveal(b, motion());
+          return;
+        }
         else {
           projectTopic = label;
           renderCards();
         }
-        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-        alignFilter(b, behavior);
+        updateArrows();
+        reveal(b, motion());
+        if (readingResults) {
+          window.scrollBy({top:grid.getBoundingClientRect().top - filters.getBoundingClientRect().bottom, behavior:'instant'});
+        }
       });
       group.append(b);
     });
   }
   addFilters('.project-platforms',projectPlatformLabels,true);
   changePlatform(projectPlatform);
-  alignFilter(frame.querySelector('.project-platforms [aria-pressed="true"]'), 'instant');
+  updateArrows();
+  reveal(track.querySelector('[aria-pressed="true"]'), 'instant');
+  const observer = new ResizeObserver(updateArrows);
+  observer.observe(track);
+  observer.observe(track.lastElementChild);
+  return () => observer.disconnect();
 }

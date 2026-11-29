@@ -65,10 +65,12 @@ let initialized = false;
 let printResume = false;
 let platform = '全部项目';
 let topic = '所有类别';
-const workOrder = ["ai3", "work", "life", "ezvend", "merchant", "studio", "loan", "cabinet", "charging", "arcade", "box", "box-saas", "pinball", "grabot", "wine", "pos", "vertical", "charge-h5", "arcade-h5", "drama", "book", "auto", "installment", "local", "health", "work-platform", "work-enterprise", "haieasy", "ai", "ai-web", "retail", "overseas-admin", "operations", "channel"];
+const workOrder = ["ai3", "work", "life", "ezvend", "merchant", "studio", "loan", "cabinet", "charging", "arcade", "box", "box-saas", "pinball", "grabot", "wine", "pos", "vertical", "charge-h5", "arcade-h5", "drama", "book", "auto", "installment", "local", "health", "work-platform", "work-enterprise", "haieasy", "ai", "ai-web", "retail", "overseas-admin", "red-coupon", "app-coupon", "newcomer-coupon", "channel"];
 projects.push(
   ['overseas-admin','海外经销商管理系统','后台管理','','海外渠道 · 运营管理','涵盖经销商准入、资料、订单及经营数据。'],
-  ['operations','活动设计','UI运营活动','','本地生活 · 运营活动','恒生活优惠券、新人活动与运营视觉。','portfolio-media/campaign-cover'],
+  ["red-coupon", "18 元券包｜红包领取活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒生活以红色红包突出 18 元券包，连接货柜弹窗、领取明细和手机号注册。"],
+  ["app-coupon", "18 元货柜券｜APP 联动活动", "UI运营活动", "", "本地生活 · 货柜活动", "从货柜入口领券，再进入恒生活 APP 扫码购物。蓝绿色天空与草地贯穿弹窗、领取和下载环节。"],
+  ["newcomer-coupon", "30 元新人券｜货柜拉新活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒小花 APP 的新人货柜券活动。小程序展示 30 元券包，下载页说明使用入口，H5 承接用户注册。"],
   ['equipment-decals','设备贴纸设计','平面物料','','零售 · 充电设备','充电设备与零售售货柜的贴纸和操作标识。','portfolio-media/equipment-decals'],
   ['company-profile','GRABOT｜公司简介设计','平面物料','','海外 · 智能零售','面向海外客户的英文公司介绍。','portfolio-media/company-profile'],
   ['brochures','画册设计','平面物料','','新能源出行 · 海外零售','劲来电画册与 GRABOT A5 画册。','portfolio-media/brochures'],
@@ -495,14 +497,17 @@ function renderProjectLongform([id,title]){
   window.scrollTo(0,0);
 }
 
+let cleanProjectFilters;
 function render(){
+  cleanProjectFilters?.();
+  cleanProjectFilters = null;
   window.cleanupDetailShell?.();
   const [page,id]=(location.hash.slice(1)||'home').split('/');
   if (page === 'resume') { location.replace(portfolioInterviewData.actions.resume.url); return; }
-  if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':'#projects';
+  if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':location.hash || '#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
   const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
-  if (project && standaloneDetails.has(id)) { location.replace(standaloneDetails.get(id)); return; }
+  if (page === 'project' && standaloneDetails.has(id)) { location.replace(standaloneDetails.get(id)); return; }
   if(project && projectLongforms[id]){renderProjectLongform(project);return;}
   if(page==='article'){renderArticle(id);return;}
   const content = project ? caseView(project) : key === 'work' ? '' : (artboards[key] || artboards.home).html;
@@ -559,7 +564,7 @@ function render(){
       go(card,'project/'+id);card.setAttribute('aria-label',project[1]);grid.append(card);
     });
   }
-  if(key==='work')mountProjectBrowser(app.querySelector('.artboard'), id);
+  if(key==='work')cleanProjectFilters = mountProjectBrowser(app.querySelector('.artboard'), id);
   if (!app.querySelector("portfolio-footer")) app.insertAdjacentHTML("beforeend", portfolioFooterHtml);
   bindArticles();
   if(project){bindCase();window.mountDetailShell({root:app.querySelector('.project-case'),projectId:id,title:project[1],backHref:projectListReturn});}
