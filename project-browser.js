@@ -39,6 +39,14 @@ function mountProjectBrowser(frame) {
   ]));
   const topicGroup = frame.querySelector('.project-topics');
   let platformProjects = [];
+  function alignFilter(button, behavior) {
+    if (!button) return;
+    const row = button.parentElement;
+    if (row.scrollWidth <= row.clientWidth) return;
+    const inset = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    const left = button.getBoundingClientRect().left - row.getBoundingClientRect().left - inset;
+    row.scrollBy({left, behavior});
+  }
   function changePlatform(label) {
     projectPlatform = label;
     const formats = categories[label] || [label];
@@ -52,6 +60,7 @@ function mountProjectBrowser(frame) {
     topicGroup.hidden = labels.length === 0;
     if (labels.length) addFilters('.project-topics',['所有类别',...labels],false);
     renderCards();
+    alignFilter(topicGroup.querySelector('[aria-pressed="true"]'), 'instant');
   }
   function renderCards() {
     grid.replaceChildren();
@@ -102,10 +111,13 @@ function mountProjectBrowser(frame) {
           projectTopic = label;
           renderCards();
         }
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        alignFilter(b, behavior);
       });
       group.append(b);
     });
   }
   addFilters('.project-platforms',projectPlatformLabels,true);
   changePlatform(projectPlatform);
+  alignFilter(frame.querySelector('.project-platforms [aria-pressed="true"]'), 'instant');
 }

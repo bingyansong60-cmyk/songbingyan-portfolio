@@ -2,7 +2,17 @@
 .project-browser-intro {text-align:center}
 .project-browser-intro h1 {margin:0;font-size:clamp(36px,4.5vw,64px);line-height:1.1;font-weight:650;letter-spacing:-.045em}
 .project-browser-intro p {margin:14px 0 0;font-size:clamp(15px,1.5vw,20px);line-height:1.5;color:#424248}
-.project-browser-filters {margin:42px auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.project-browser-filters {
+  position: sticky;
+  top: var(--site-nav-height);
+  z-index: 8;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 20px;
+  margin: 30px auto;
+  padding-block: 12px;
+  background: #fff;
+}
 .project-platforms,.project-topics {display:flex;align-items:center;gap:12px;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 5px}
 .project-topics {gap:10px;justify-content:safe center}
 .project-browser-filters button {position:relative;isolation:isolate;white-space:nowrap;flex:0 0 auto;font-size:14px;font-weight:500;font-family:inherit;border-radius:6px;cursor:pointer}
@@ -41,7 +51,7 @@
 .project-browser-contact {margin-bottom:80px}
 @media(max-width:620px){.project-browser .project-browser-contact{margin-bottom:38px}}
 @media(max-width:900px){.project-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-browser-caption{flex-wrap:wrap;gap:2px 8px}}
-@media(max-width:570px){.artboard[data-page="work"] .project-browser{width:calc(100% - 32px);padding-top:38px}.project-browser-grid{grid-template-columns:1fr}.project-browser-filters{margin:26px 0;gap:10px}.project-browser-contact{margin:46px 0;align-items:flex-start;flex-direction:column}.project-browser-intro p{max-width:30em;margin-inline:auto}}
+@media(max-width:570px){.artboard[data-page="work"] .project-browser{width:calc(100% - 32px);padding-top:38px}.project-browser-grid{grid-template-columns:1fr}.project-browser-filters{margin:16px 0;padding-block:10px;gap:10px}.project-browser-contact{margin:46px 0;align-items:flex-start;flex-direction:column}.project-browser-intro p{max-width:30em;margin-inline:auto}}
 
 .project-topics[hidden] {display:none}
 .project-topics {scrollbar-width:none}
