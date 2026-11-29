@@ -36,7 +36,7 @@
     connectedCallback() {
       if (this.childElementCount) return;
       this.setAttribute('role','contentinfo');
-      const email='3107177196@qq.com';
+      const email='Sliu6de@163.com';
       const icon=name=>new URL('assets/detail-'+name+'.svg',root).href;
       this.innerHTML=`<div class="folio-footer-row"><span class="folio-rule"></span><div class="folio-social"><button type="button" class="folio-email" aria-label="复制邮箱 ${email}"><img src="${icon('mail')}" alt="">${email}</button><a href="https://www.xiaohongshu.com/user/profile/6170d20f000000000201dafa" target="_blank" rel="noopener" aria-label="小红书"><img src="${icon('xiaohongshu')}" alt=""></a><a href="https://space.bilibili.com/1215267068" target="_blank" rel="noopener" aria-label="哔哩哔哩"><img src="${icon('bilibili')}" alt=""></a><a href="https://github.com/bingyansong60-cmyk" target="_blank" rel="noopener" aria-label="GitHub"><img src="${icon('github')}" alt=""></a></div><span class="folio-rule"></span></div><span class="folio-farewell">感谢你的访问，保持好奇，认真设计。</span><small>© 宋冰艳 2026</small>`;
       const emailButton=this.querySelector('button');
