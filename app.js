@@ -7,12 +7,12 @@ const projects = [
   ['ezvend','EZvend｜海外智能售货运营端','APP','2026.01–02','海外智能零售 · B 端运营 · 国际化','面向海外运营商、商户与运维人员，覆盖设备、商品、库存、订单和补货运营。','home-imgContainer'],
   ['merchant','恒掌柜｜智能货柜商家端','APP','2024.09 至今','智能货柜 · 商家运营','面向智能零售商家及运营人员，支持商品管理、订单处理和经营数据查看。','home-imgRectangle3'],
   ['studio','恒智影 AI｜智能影像创作平台','APP','2026.07–08','0–1 独立负责 · AI 产品设计','以 AI 辅助影像创作，降低内容创作门槛。','home-imgRectangle4'],
-  ['loan','恒生活借款｜消费金融用户端','APP','2025.01–02','消费金融 · 生活服务','在金融服务之外整合智能零售、生活消费与汽车服务等入口。'],
+  ['loan','恒生活｜消费金融用户端','APP','2025.01–02','消费金融 · 生活服务','在金融服务之外整合智能零售、生活消费与汽车服务等入口。'],
   ['cabinet','恒生活｜智能货柜服务小程序','小程序','2026.04–05','智能零售 · IoT','连接线下智能货柜，覆盖商品选购、自动结算与订单管理。'],
   ['charging','劲来电｜智能充电服务小程序','小程序','2025.04','智能硬件 · IoT · 新能源出行','覆盖设备查找、扫码启动、充电状态查看和费用结算。','work-imgRectangle9'],
-  ['arcade','恒生活｜智能游艺与潮玩服务小程序','小程序','','线下游艺 · 潮玩服务','连接抓娃娃机、卡机等游艺设备，承接购买与使用服务。','work-imgRectangle19'],
+  ['arcade','智能游艺与潮玩服务小程序','小程序','','线下游艺 · 潮玩服务','连接抓娃娃机、卡机等游艺设备，承接购买与使用服务。','work-imgRectangle19'],
   ['box','恒生活盲盒／奇点·BOX 扫码小程序','小程序','','智能零售 · 潮玩消费 · 软硬件联动','围绕潮玩自助零售设备设计扫码交易与售后流程。','work-imgRectangle15'],
-  ['box-saas','恒生活 · 奇点BOX（SaaS）','小程序','','潮玩零售 · 品牌服务','配合线下潮玩零售场景，承接品牌展示及消费服务。'],
+  ['box-saas','奇点BOX（SaaS）','小程序','','潮玩零售 · 品牌服务','配合线下潮玩零售场景，承接品牌展示及消费服务。'],
   ['pinball','恒生活 · 弹珠机','小程序','','线下游艺 · 会员服务','连接实体设备与会员账户，覆盖买珠、储珠和积分兑换。','work-imgRectangle11'],
   ['grabot','GRABOT｜海外智能零售品牌官网','官网','','海外品牌 · 智能零售 · B 端营销','呈现智能售货设备与解决方案，帮助访客了解产品和发起咨询。','home-imgContainer2'],
   ['ai-web','恒智易 AI｜网页创作工作台','Web','','AIGC 创作工具 · Web 工作台','面向网页端的 AI 内容创作工作台。'],
@@ -22,8 +22,8 @@ const projects = [
   ['vertical','盲盒竖屏','硬件大屏','','潮玩零售 · 多尺寸适配','覆盖商品展示、购物车、扫码支付和出货状态。'],
   ['charge-h5','劲来电｜商家运营 H5','H5','','充电运营 · B 端管理','支持场地设备、计费策略、购卡与经营数据管理。','work-imgRectangle8'],
   ['arcade-h5','小橙游艺｜商家运营 H5','H5','','游艺运营 · 设备管理','面向游艺商家与运营人员管理场地、设备、订单与经营数据。'],
-  ['drama','恒生活借款｜短剧内容服务 H5','H5','','短视频娱乐 · App 内嵌 H5','覆盖短剧发现、分类推荐、搜索、收藏与继续观看。','work-imgRectangle22'],
-  ['book','小说','H5','','数字阅读 · 内容服务','覆盖书城、搜索、作品详情、书架与阅读进度延续。','work-imgRectangle21'],
+  ['drama','恒生活APP｜短剧内容服务 H5','H5','','短视频娱乐 · App 内嵌 H5','覆盖短剧发现、分类推荐、搜索、收藏与继续观看。','work-imgRectangle22'],
+  ['book','恒生活APP｜小说内容服务 H5','H5','','数字阅读 · 内容服务','覆盖书城、搜索、作品详情、书架与阅读进度延续。','work-imgRectangle21'],
   ['auto','车商城 H5','H5','','汽车服务 · 车型展示与询价','支持车型浏览、品牌筛选、参数查看和询价。','work-imgRectangle13'],
   ['installment','分期商城 H5','H5','','电商交易 · 分期购物','呈现商品价格与分期条件，衔接确认订单和支付。','work-imgRectangle12'],
   ['local','本地生活 H5','H5','','本地生活 · 券包交易 · 到店核销','连接购券、支付、查看凭证、商家核销与退款。','work-imgRectangle14'],
@@ -78,7 +78,7 @@ function action(el,fn){
   el.addEventListener('click',fn);
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});
 }
-function go(el,key){action(el,()=>{if(key==='resume'){window.open('assets/song-bingyan-resume.pdf?v=6730e02933d1','_blank','noopener');}else location.hash=key;});}
+function go(el,key){action(el,()=>{if(key==='resume'){window.open(portfolioInterviewData.actions.resume.url,'_blank','noopener');}else location.hash=key;});}
 function notify(text){
   const notice=document.querySelector('#notice');
   notice.textContent=text;
@@ -111,13 +111,14 @@ function mountContactPage(){
     title.append(detail);
   }
 
-  const pdf = 'assets/song-bingyan-resume.pdf?v=6730e02933d1';
+  const pdf = portfolioInterviewData.actions.resume.url;
+  const pageCount = 3;
   const card = node('141:392');
   node('190:15125').textContent = '预览简历';
   const link = document.createElement('a');
   link.className = 'contact-resume-link';
   link.href = pdf;
-  link.setAttribute('aria-label', '预览个人简历，共两页');
+  link.setAttribute('aria-label', `预览个人简历，共 ${pageCount} 页`);
   link.setAttribute('aria-haspopup', 'dialog');
   card.append(link);
   const dialog = document.createElement('dialog');
@@ -134,10 +135,10 @@ function mountContactPage(){
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || typeof dialog.showModal !== 'function') return;
     event.preventDefault();
     if (!pages.childElementCount) {
-      for (const page of [1, 2]) {
+      for (let page = 1; page <= pageCount; page++) {
         const image = new Image(1600, 2263);
-        image.alt = `宋冰艳个人简历，第 ${page} 页，共 2 页`;
-        image.src = `assets/resume-${page}.webp`;
+        image.alt = `宋冰艳个人简历，第 ${page} 页，共 ${pageCount} 页`;
+        image.src = `assets/resume-${page}.webp?v=2036afbd921d`;
         pages.append(image);
       }
     }
@@ -147,6 +148,26 @@ function mountContactPage(){
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
+}
+
+function setupContactMethods() {
+  const methods = node('190:15123');
+  const icon = node('141:393');
+  icon.className = 'resume-pdf-icon';
+  icon.innerHTML = '<svg viewBox="0 0 78 99" aria-hidden="true"><path d="M14 4h34l17 17v65c0 4-3 7-7 7H14c-4 0-7-3-7-7V11c0-4 3-7 7-7Z" fill="#fff8f7" stroke="#f2c9c4" stroke-width="2"/><path d="M48 4v13a5 5 0 0 0 5 5h12" fill="#ffd8d2"/><path d="M20 34h25m-25 8h16" fill="none" stroke="#e4b9b5" stroke-width="3" stroke-linecap="round"/><rect x="2" y="53" width="53" height="26" rx="6" fill="#c94539"/><text x="28" y="71" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="15" font-weight="bold" letter-spacing="1">PDF</text></svg>';
+  node('141:388').textContent = '查看个人简历，或通过微信、邮箱、电话联系我。';
+  methods.className = 'contact-methods-grid';
+  methods.replaceChildren();
+  for (const [label, value, href] of [['微信号','S1570124',''],['邮箱','Sliu6de@163.com','mailto:Sliu6de@163.com'],['电话','15701242481','tel:15701242481']]) {
+    const card=document.createElement('div');
+    card.className='contact-method-card';
+    const name=document.createElement('small'); name.textContent=label;
+    const main=document.createElement(href?'a':'span'); main.textContent=value;
+    if(href) main.href=href;
+    const copy=document.createElement('button'); copy.type='button'; copy.textContent='复制'; copy.setAttribute('aria-label','复制'+label+' '+value);
+    copy.addEventListener('click',async()=>{try {await navigator.clipboard.writeText(value);notify(label+'已复制');} catch {notify('请手动复制'+label+' '+value);}});
+    card.append(name,main,copy);methods.append(card);
+  }
 }
 
 function bindNavigation(page){
@@ -181,21 +202,7 @@ function prepareLayout(key){
   const frame=app.querySelector('.artboard');
   frame.dataset.page=key;
   const header=frame.querySelector('[data-name="Header"]');
-  const nav=document.createElement('nav');
-  nav.className='site-nav';
-  nav.setAttribute('aria-label','主导航');
-  const links=[['首页','home'],['项目','projects'],['关于我','about'],['简历','resume']];
-  if(key==='contact')links.push(['联系我','contact']);
-  links.forEach(([label,route])=>{
-    const link=document.createElement('a');
-    link.href=route==='resume'?'assets/song-bingyan-resume.pdf?v=6730e02933d1':'#'+route;
-    if(route==='resume'){link.target='_blank';link.rel='noopener';}
-    link.textContent=label;
-    if(route===(key==='work'||key==='detail'?'projects':key))link.setAttribute('aria-current','page');
-    nav.append(link);
-  });
   header?.remove();
-  if(key!=='detail')app.prepend(nav);
   if(key==='home'){
     mountHomeIntro(frame,node('297:2783'));
   }
@@ -203,9 +210,9 @@ function prepareLayout(key){
     const collage=node('330:47878');
     collage.className='personal-toolkit';
     collage.innerHTML=`
-      <button type="button" class="tool-folder tool-sites" data-folder="sites" aria-haspopup="dialog"><span class="tool-preview sites-preview" aria-hidden="true"><img loading="lazy" src="${workbookProjects.work.cover.src}" alt=""><img loading="lazy" src="${workbookProjects.ezvend.cover.src}" alt=""></span><span class="folder-front"></span><strong>我的网站</strong></button>
-      <button type="button" class="tool-folder tool-plugins" data-folder="plugins" aria-haspopup="dialog"><span class="tool-preview plugin-preview" aria-hidden="true"><span>PS → Figma</span><span>Figma → PS</span></span><span class="folder-front"></span><strong>我的插件</strong></button>
-      <button type="button" class="tool-folder tool-articles" data-folder="articles" aria-haspopup="dialog"><span class="tool-preview article-preview" aria-hidden="true"><img loading="lazy" src="${workbookProjects.ai3.cover.src}" alt=""></span><span class="folder-front"></span><strong>学习文章</strong></button>
+      <button type="button" class="tool-folder tool-sites" data-folder="sites"><span class="tool-preview sites-preview" aria-hidden="true"><img loading="lazy" src="${workbookProjects.work.cover.src}" alt=""><img loading="lazy" src="${workbookProjects.ezvend.cover.src}" alt=""></span><span class="folder-front"></span><strong>我的作品</strong></button>
+      <button type="button" class="tool-folder tool-plugins" data-folder="plugins"><span class="tool-preview plugin-preview" aria-hidden="true"><span>PS → Figma</span><span>Figma → PS</span></span><span class="folder-front"></span><strong>我的插件</strong></button>
+      <button type="button" class="tool-folder tool-articles" data-folder="articles"><span class="tool-preview article-preview" aria-hidden="true"><img loading="lazy" src="${workbookProjects.ai3.cover.src}" alt=""></span><span class="folder-front"></span><strong>学习文章</strong></button>
       <span class="tool-sticker sticker-ai" aria-hidden="true">✦ AI 工作流</span>
       <span class="tool-sticker sticker-ui" aria-hidden="true">六六<br>UI 设计师</span>
       <span class="tool-sticker sticker-system" aria-hidden="true">设计规范</span>
@@ -214,13 +221,13 @@ function prepareLayout(key){
     bindToolkit(collage);
   }
 }
+const workflowCovers = [null, null, null, null, "assets/portfolio-media/workflow-5.webp", "assets/portfolio-media/workflow-6.webp"];
 function bindToolkit(collage){
-  const dialog=document.createElement('dialog');
-  dialog.className='toolkit-dialog';
-  dialog.setAttribute('aria-labelledby','toolkit-folder-title');
-  dialog.innerHTML=`<header><h2 id="toolkit-folder-title"></h2><form method="dialog"><button aria-label="关闭文件夹">×</button></form></header><div class="toolkit-body"></div>`;
-  app.append(dialog);
-  const body=dialog.querySelector('.toolkit-body');
+  const body=document.createElement('section');
+  body.className='toolkit-inline';
+  body.id='toolkit-selection';
+  body.hidden=true;
+  collage.after(body);
   const external=link=>{link.target='_blank';link.rel='noopener noreferrer';return link};
   const heading=text=>{const h=document.createElement('h3');h.textContent=text;body.append(h)};
   const grid=()=>{const g=document.createElement('div');g.className='toolkit-grid';body.append(g);return g};
@@ -234,13 +241,13 @@ function bindToolkit(collage){
     parent.append(item);return item;
   };
   function websites(){
-    heading('设计网站');
-    const resources=grid();
+    const sitesLabel='设计网站';
+    const resources=document.createElement('div');resources.className='toolkit-grid';
     entry(resources,'宋冰艳 · UI 设计作品集','#home','当前作品集');
     entry(resources,'拾用 · Figma 插件导航','https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/','插件库');
     entry(resources,'Figma 字体快速查询','https://bingyansong60-cmyk.github.io/font-library/','字体库');
     entry(resources,'UI 设计资料库','https://bingyansong60-cmyk.github.io/ui-design-resource-library/','设计资源');
-    heading('已上线项目');
+    heading('作品封面');
     const cards=grid();
     const newest=['box','arcade','charging','ezvend','ai3','work','studio','life','grabot','merchant'];
     const casePages={ai3:'cases/ai3/',ezvend:'cases/ezvend/',work:'cases/work/'};
@@ -257,14 +264,15 @@ function bindToolkit(collage){
         link.href=demo.url||'demos/'+demo.entry;card.append(link);
       }
     }
+    heading(sitesLabel);body.append(resources);
   }
   function articles(){
     const list=document.createElement('div');list.className='toolkit-reading';body.append(list);
     workflowArticles.forEach((article,i)=>{
-      const item=entry(list,article.title,workflowArticleLinks[i],i<4?'小红书 ↗':'哔哩哔哩 ↗');
-      const id=['ai3','work','studio','arcade','ezvend','charging'][i];
-      const cover=new Image();cover.loading='lazy';cover.src=workbookProjects[id].cover.src;
-      cover.alt='';item.prepend(cover);
+      const cover=workflowCovers[i] || '';
+      const item=entry(list,article.title,workflowArticleLinks[i],i<4?'小红书 ↗':'哔哩哔哩 ↗',cover);
+      if (!cover) item.classList.add('text-note');
+
     });
   }
   function plugins(){
@@ -273,15 +281,20 @@ function bindToolkit(collage){
     entry(cards,'Figma 转 PS',null,'把 Figma 设计稿导出为 PSD');
   }
   const contents={sites:websites,articles,plugins};
-  collage.querySelectorAll('[data-folder]').forEach(button=>button.addEventListener('click',()=>{
-    dialog.querySelector('h2').textContent=button.querySelector('strong').textContent;
-    body.replaceChildren();contents[button.dataset.folder]();dialog.showModal();body.scrollTop=0;
-  }));
-  dialog.addEventListener('click',event=>{
-    if(event.target!==dialog)return;
-    const box=dialog.getBoundingClientRect();
-    if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
-  });
+  const buttons=[...collage.querySelectorAll('[data-folder]')];
+  for (const button of buttons) {
+    button.setAttribute('aria-controls',body.id);
+    button.setAttribute('aria-expanded','false');
+    button.addEventListener('click',()=>{
+      const open=button.getAttribute('aria-expanded')!=='true';
+      for (const other of buttons) other.setAttribute('aria-expanded',String(open && other===button));
+      body.replaceChildren(); body.hidden=!open;
+      if (!open) return;
+      body.setAttribute('aria-label',button.querySelector('strong').textContent);
+      contents[button.dataset.folder]();
+      body.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});
+    });
+  }
 }
 const caseNotes={
   ai:['梳理对话首页、侧边栏和智能体入口，支持写作、视频和图片生成。','将侧边栏从点击图标展开改为向右滑动打开，并适配 iPad。'],
@@ -423,19 +436,8 @@ function renderProjectLongform([id,title]){
   app.innerHTML = `<article class="portfolio-case" tabindex="0" aria-label="${title}">
     <div class="portfolio-case-paper">
       ${content}
-      <div class="portfolio-signoff"><img src="assets/case-artwork/end-note.webp" width="4200" height="900" alt="谢谢您看到这里！宋冰艳" loading="lazy" decoding="async"></div>
       <nav class="portfolio-neighbors" aria-label="浏览其他项目">${neighbor(-1,'上一个项目')}${neighbor(1,'下一个项目')}</nav>
-    <footer class="portfolio-case-end">
-    <div class="portfolio-contacts">
-      <button type="button" class="portfolio-copy" data-contact="wechat" aria-label="复制微信号 ${portfolioContact.wechat}">微信 ${portfolioContact.wechat}</button>
-      <button type="button" class="portfolio-copy" data-contact="email" aria-label="复制邮箱 ${portfolioContact.email}"><img src="assets/detail-mail.svg" alt="">${portfolioContact.email}</button>
-      <a href="https://www.xiaohongshu.com/user/profile/6170d20f000000000201dafa?m_source=pinpai" aria-label="小红书" target="_blank" rel="noopener"><img src="assets/detail-xiaohongshu.svg" alt=""></a>
-      <a href="https://space.bilibili.com/1215267068/lists/8437406?type=season" aria-label="哔哩哔哩" target="_blank" rel="noopener"><img src="assets/detail-bilibili.svg" alt=""></a>
-      <a href="https://github.com/bingyansong60-cmyk" aria-label="GitHub" target="_blank" rel="noopener"><img src="assets/detail-github.svg" alt=""></a>
-    </div>
-    <p>感谢你的访问，保持好奇，认真设计。</p>
-    <small>© 宋冰艳 2026</small>
-    </footer>
+    ${portfolioFooterHtml}
     </div>
   </article>
   <button type="button" class="portfolio-back-top" hidden>↑　返回顶部</button>`;
@@ -460,14 +462,13 @@ function renderProjectLongform([id,title]){
     root.focus({preventScroll:true});
     root.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});
   });
-  root.querySelector('[data-contact="wechat"]').addEventListener('click', () => copyContact('微信号', portfolioContact.wechat));
-  root.querySelector('[data-contact="email"]').addEventListener('click', () => copyContact('邮箱', portfolioContact.email));
   window.scrollTo(0,0);
 }
 
 function render(){
   window.cleanupDetailShell?.();
   const [page,id]=(location.hash.slice(1)||'home').split('/');
+  if (page === 'resume') { location.replace(portfolioInterviewData.actions.resume.url); return; }
   if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':'#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
   const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
@@ -478,6 +479,11 @@ function render(){
   app.innerHTML='<div class="artboard">'+content+'</div>';
   prepareLayout(key);
   bindNavigation(page);
+  if (key === "about") {
+    const greeting=node("330:47576")?.querySelector("p");
+    if(greeting){greeting.classList.add("about-hello");greeting.innerHTML='<span>你好👋 我是宋冰艳</span>';}
+  }
+  if (key === "contact") setupContactMethods();
   if(key==='home'){
     ['292:2441','297:2604','297:2631','297:2650','298:6570','298:6589'].forEach((n,i)=>{
       const id=['ai3','ezvend','life','grabot','merchant','studio'][i];
@@ -523,6 +529,7 @@ function render(){
     });
   }
   if(key==='work')mountProjectBrowser(app.querySelector('.artboard'));
+  if (!app.querySelector("portfolio-footer")) app.insertAdjacentHTML("beforeend", portfolioFooterHtml);
   bindArticles();
   if(project){bindCase();window.mountDetailShell({root:app.querySelector('.project-case'),projectId:id,title:project[1],backHref:projectListReturn});}
   if(key==='resume'&&printResume){
@@ -585,7 +592,7 @@ function bindArticles(){workflowArticles.forEach((article,index)=>{
 function renderArticle(id){
  const article=workflowArticles.find(a=>a.id===id);
  if(!article){location.hash='home';return;}
- app.innerHTML='<article class="workflow-article"><a class="article-back" href="#home">返回首页</a><header><p class="section-kicker">六六 UI 设计师 · AI 设计工作流</p><h1>'+article.title+'</h1><p class="article-intro">'+article.intro+'</p></header><p class="article-context">依据首页分享主题整理的站内流程说明。</p>'+article.parts.map(([title,body])=>'<section><h2>'+title+'</h2><p>'+body+'</p></section>').join('')+'<footer><a href="#article/'+workflowArticles[(workflowArticles.indexOf(article)+1)%workflowArticles.length].id+'">阅读下一篇工作流</a><a href="#home">返回首页</a></footer></article>';
+ app.innerHTML='<article class="workflow-article"><a class="article-back" href="#home">返回首页</a><header><p class="section-kicker">六六 UI 设计师 · AI 设计工作流</p><h1>'+article.title+'</h1><p class="article-intro">'+article.intro+'</p></header><p class="article-context">依据首页分享主题整理的站内流程说明。</p>'+article.parts.map(([title,body])=>'<section><h2>'+title+'</h2><p>'+body+'</p></section>').join('')+'<footer><a href="#article/'+workflowArticles[(workflowArticles.indexOf(article)+1)%workflowArticles.length].id+'">阅读下一篇工作流</a><a href="#home">返回首页</a></footer></article>'+portfolioFooterHtml;
  window.scrollTo({top:0,behavior:'instant'});installMotion();
 }
 function installMotion(){

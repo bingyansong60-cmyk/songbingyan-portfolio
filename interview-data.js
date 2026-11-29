@@ -21,7 +21,7 @@ const portfolioInterviewData = {
     },
     "resume": {
       "label": "查看简历",
-      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/assets/song-bingyan-resume.pdf?v=6730e02933d1",
+      "url": "assets/song-bingyan-resume.pdf?v=2036afbd921d",
       "source": "作品集首页 · 简历"
     },
     "about": {

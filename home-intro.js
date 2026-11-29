@@ -84,13 +84,14 @@ function matchInterview(question, previous) {
 }
 
 function mountHomeIntro(frame, featured) {
+  const portraitUrl = 'assets/figma/about-imgD1950C1Fd521C533Ccf4A454487F5Af61.webp';
   const hero = document.createElement('section');
   hero.className = 'home-intro';
   hero.setAttribute('aria-label', '认识宋冰艳');
   hero.innerHTML = `
     <div class="intro-inner">
       <header class="intro-heading">
-        <span class="intro-portrait"><img src="assets/intro-portrait.webp" width="40" height="40" alt=""></span>
+        <span class="intro-portrait"><img src="${portraitUrl}" width="40" height="40" alt=""></span>
         <h1 tabindex="-1">我是<span class="intro-selection">宋冰艳</span>，一名 UI 设计师。<br>我做 AI 产品与多端体验设计，<em>从构思到上线。</em></h1>
       </header>
       <div class="intro-chat">
@@ -101,7 +102,7 @@ function mountHomeIntro(frame, featured) {
               <div class="intro-shortcut-row" data-interview-topics aria-label="推荐提问"></div>
               <div class="intro-shortcut-row">
                 <a href="#contact">联系我 <span>↗</span></a>
-                <a href="assets/song-bingyan-resume.pdf?v=6730e02933d1" target="_blank" rel="noopener">看简历 <span>↗</span></a>
+                <a href="${portfolioInterviewData.actions.resume.url}" target="_blank" rel="noopener">看简历 <span>↗</span></a>
                 <a href="#about">关于我 <span>↗</span></a>
               </div>
             </div>
@@ -109,12 +110,11 @@ function mountHomeIntro(frame, featured) {
         </div>
         <form class="intro-question">
           <span class="intro-prompt" aria-hidden="true">›_</span>
-          <input type="text" aria-label="向宋冰艳提问" aria-describedby="intro-question-privacy" placeholder="问问冰艳的作品或设计经历……" maxlength="220" autocomplete="off">
+          <input type="text" aria-label="向宋冰艳提问" placeholder="问问冰艳的作品或设计经历……" maxlength="220" autocomplete="off">
           <button type="submit" aria-label="发送问题" disabled>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </form>
-        <p id="intro-question-privacy" class="intro-privacy">你输入的问题仅在当前页面显示</p>
         <p class="intro-credit">5 年设计经验 · 50 余个项目上线</p>
         <p class="intro-chat-note" hidden>回复来自我的作品集资料。<a href="#contact">联系我 ↗</a></p>
         <span class="intro-sr" role="status" aria-atomic="true"></span>
@@ -165,6 +165,7 @@ function mountHomeIntro(frame, featured) {
         const demo = demoLink(action === 'video' ? 'studio' : 'ezvend');
         if (demo) return demo;
       }
+      if (action === 'resume') return {label: item.label, href: item.url};
       const url = new URL(item.url);
       const internal = url.hostname === new URL(portfolioInterviewData.actions.projects.url).hostname;
       return {label: item.label, href: internal ? (url.pathname === '/' && url.hash ? url.hash : url.pathname + url.search + url.hash) : item.url};
@@ -200,7 +201,7 @@ function mountHomeIntro(frame, featured) {
     const row = el('div', 'intro-message intro-' + side);
     if (side === 'received') {
       const portrait = el('img', 'intro-avatar');
-      portrait.src = 'assets/intro-portrait.webp';
+      portrait.src = portraitUrl;
       portrait.alt = '';
       portrait.width = portrait.height = 32;
       row.append(portrait);
@@ -221,7 +222,7 @@ function mountHomeIntro(frame, featured) {
     link.href = href;
     const id = href.startsWith('#project/') && href.slice(9);
     const project = id && projects.find(([key]) => key === id);
-    const covers = {ai3: 2, studio: 3, work: 4, ezvend: 5, life: 7};
+    const covers = {studio: 3, work: 4, ezvend: 5, life: 7};
     const cover = covers[id] ? 'assets/project-list/imgRectangle' + covers[id] + '.webp' : workbookProjects[id]?.cover?.src;
     if (project && cover) {
       link.className = 'intro-case-card';

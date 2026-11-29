@@ -31,11 +31,6 @@ const galleryItems=[
   ['coupon','金额优惠券'],['again','再来一次'],['miss','谢谢参与'],['empty','暂无抽奖次数']
 ];
 const titles=new Map([...galleryItems,['coupon-five','5 元优惠券']]);
-const header=$('.detail-scroll-header');
-const updateHeader=()=>{header.hidden=window.scrollY<56};
-updateHeader();addEventListener('scroll',updateHeader,{passive:true});addEventListener('pageshow',updateHeader);
-if (/\/cases\/wine\/(?:index\.html)?$/.test(location.pathname)) $('.detail-shell-back').href='../../#projects';
-
 const dialog=$('#viewer'),stage=$('#viewer-stage');
 const readers=[];
 let viewKeys=[],viewIndex=0,previousFocus;

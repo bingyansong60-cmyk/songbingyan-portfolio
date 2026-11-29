@@ -1,9 +1,9 @@
 const featuredCovers = [
-  ['ai3',2], ['studio',3], ['work',4], ['ezvend',5], ['haieasy',2],
+  ['ai3',null], ['studio',3], ['work',4], ['ezvend',5], ['haieasy',2],
   ['merchant',6], ['life',7], ['charge-h5',8], ['charging',9], ['box',10],
   ['pinball',11], ['installment',12], ['auto',13], ['local',14], ['box-saas',15],
   ['loan',16], ['book',21], ['drama',22], ['arcade',19], ['grabot',23],
-  ['cabinet',24], ['pos',25], ['vertical',26], ['wine','img'], ['arcade-h5',null],
+  ['cabinet',24], ['pos',25], ['vertical',26], ['wine',null], ['arcade-h5',null],
   ['work-enterprise',29], ['work-platform',30]
 ];
 const projectPlatformLabels = ['精选项目','全部项目','APP','小程序','H5','终端硬件','后台管理','官网','UI运营活动','平面物料'];
@@ -22,7 +22,6 @@ let projectPlatform = '精选项目';
 let projectTopic = '所有类别';
 
 function mountProjectBrowser(frame) {
-  const cardDates = {ai3:'2026年4月上线',studio:'2026年8月',work:'2026年10月',ezvend:'2026年4月上线',haieasy:'2026年6月',merchant:'2026年9月',life:'2025年1月'};
   const base = 'assets/project-list/';
   frame.innerHTML = `<section class="project-browser">
     <header class="project-browser-intro"><h1>宋冰艳 UI/UX设计</h1><p>5 年设计经验，独立负责 50 余个上线项目的设计，专注 AI 产品与多端体验设计。</p></header>
@@ -86,7 +85,7 @@ function mountProjectBrowser(frame) {
       const info = document.createElement('div');
       info.className = 'project-browser-caption';
       const label = document.createElement('strong'); label.textContent = title;
-      const when = document.createElement('span'); when.textContent = cardDates[id] || date.replace(/[·\s]+$/,'');
+      const when = document.createElement('span'); when.textContent = date;
       info.append(label,when); link.append(art,info); grid.append(link);
     }
     frame.querySelector('.project-browser-empty').hidden = grid.childElementCount > 0;

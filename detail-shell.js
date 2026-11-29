@@ -13,17 +13,29 @@
     return header;
   }
 
-  const scrollTitle = document.currentScript?.dataset.scrollTitle;
-  if (scrollTitle) {
-    const header = createDetailHeader(scrollTitle, '../../#projects', 'span');
-    header.classList.add('detail-scroll-header');
-    const updateVisibility = () => {
-      header.hidden = window.scrollY < 56;
-    };
-    updateVisibility();
+  function demoLink(href, name, external) {
+    const link = document.createElement('a');
+    link.className = 'detail-shell-trial';
+    link.href = href;
+    link.textContent = external ? '试用演示版 ↗' : '试用演示版 ↓';
+    link.setAttribute('aria-label', name + (external ? ' 演示版（在新标签页打开）' : ' 页面内交互演示'));
+    if (external) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    return link;
+  }
+
+  const {caseTitle, caseId, previewSection} = document.currentScript.dataset;
+  if (caseTitle) {
+    const header = createDetailHeader(caseTitle, '../../#projects', 'span');
+    header.classList.add('standalone-detail-header');
+    const demo = window.portfolioDemoFiles?.[caseId];
+    if (demo?.url) header.append(demoLink(demo.url, caseTitle, true));
+    else if (previewSection && document.getElementById(previewSection)) {
+      header.append(demoLink('#' + previewSection, caseTitle, false));
+    }
     document.body.prepend(header);
-    window.addEventListener('scroll', updateVisibility, { passive: true });
-    window.addEventListener('pageshow', updateVisibility);
   }
 
   window.mountDetailShell = function ({root, projectId, title, backHref = '#projects'}) {
@@ -36,14 +48,7 @@
     let dialog;
     let unmountViewer;
     if (demo?.url) {
-      const trial = document.createElement('a');
-      trial.className = 'detail-shell-trial';
-      trial.textContent = '试用演示版 ↗';
-      trial.href = demo.url;
-      trial.target = '_blank';
-      trial.rel = 'noopener noreferrer';
-      trial.setAttribute('aria-label', demo.name + ' 演示版（在新标签页打开）');
-      header.append(trial);
+      header.append(demoLink(demo.url, demo.name, true));
     } else if (demo?.screen) {
       const trial = document.createElement('button');
       trial.type = 'button';
@@ -66,6 +71,15 @@
         unmountViewer = null;
         trial.focus({preventScroll:true});
       });
+    }
+    if (!header.querySelector('.detail-shell-trial')) {
+      const gallery=root.querySelector('.interface-section, .portfolio-case-panel:nth-last-of-type(1), .portfolio-case-panel, #overview');
+      if (gallery) {
+        const button=document.createElement('button');
+        button.type='button'; button.className='detail-shell-trial'; button.textContent='查看设计稿 ↓';
+        button.addEventListener('click',()=>gallery.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}));
+        header.append(button);
+      }
     }
     window.cleanupDetailShell = () => {
       unmountViewer?.();
