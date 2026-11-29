@@ -3,7 +3,7 @@ const featuredCovers = [
   ['merchant',6], ['life',7], ['charge-h5',8], ['charging',9], ['box',10],
   ['pinball',11], ['installment',12], ['auto',13], ['local',14], ['box-saas',15],
   ['loan',16], ['book',21], ['drama',22], ['arcade',19], ['grabot',23],
-  ['cabinet',24], ['pos',25], ['vertical',26], ['wine',null], ['arcade-h5',null],
+  ['cabinet',24], ['pos',null], ['vertical',null], ['wine',null], ['arcade-h5',null],
   ['work-enterprise',29], ['work-platform',30]
 ];
 const projectPlatformLabels = ['精选项目','全部项目','APP','小程序','H5','终端硬件','后台管理','官网','UI运营活动','平面物料'];
@@ -21,6 +21,22 @@ const projectTopicRules = [
 let projectPlatform = '精选项目';
 let projectTopic = '所有类别';
 
+const catalogCovers = new Map(featuredCovers);
+
+function getPortfolioCatalog() {
+  const rows = new Map(projects.map(project => [project[0], project]));
+  const order = new Set([...catalogCovers.keys(), ...workOrder, ...archiveProjects.map(p => p[0]), ...rows.keys()]);
+  return [...order].map(id => rows.get(id)).filter(Boolean);
+}
+
+function getPortfolioCover(project) {
+  const id = project[0];
+  const featured = catalogCovers.get(id);
+  if (featured) return 'assets/project-list/' + (typeof featured === 'number' ? 'imgRectangle' + featured : featured) + '.webp';
+  return workbookProjects[id]?.cover?.src || (project[6] ? 'assets/' + project[6] + '.webp' : '') ||
+    (typeof caseEvidence !== 'undefined' ? caseEvidence.screens[id]?.[0]?.src : '');
+}
+
 function mountProjectBrowser(frame) {
   const base = 'assets/project-list/';
   frame.innerHTML = `<section class="project-browser">
@@ -30,9 +46,7 @@ function mountProjectBrowser(frame) {
     <div class="project-browser-contact"><p>需要一位认真负责的设计师吗？<br>很高兴能为您提供帮助，期待与您聊聊！</p><a href="#contact">联系我</a></div>
     ${portfolioFooterHtml}</section>`;
   const grid = frame.querySelector('.project-browser-grid');
-  const covers = new Map(featuredCovers);
-  const ordered = [...new Set([...covers.keys(),...workOrder,...archiveProjects.map(p=>p[0])])];
-  const allProjects = ordered.map(id => projects.find(p => p[0] === id)).filter(Boolean);
+  const allProjects = getPortfolioCatalog();
   const domains = new Map(allProjects.map(([id,title,,,type]) => [
     id, projectTopicRules.filter(([,match]) => match.test(type || title)).map(([label]) => label)
   ]));
@@ -50,7 +64,7 @@ function mountProjectBrowser(frame) {
     projectPlatform = label;
     const formats = categories[label] || [label];
     platformProjects = allProjects.filter(([id,,format]) =>
-      label === '全部项目' || (label === '精选项目' ? covers.has(id) : formats.includes(format))
+      label === '全部项目' || (label === '精选项目' ? catalogCovers.has(id) : formats.includes(format))
     );
     const available = new Set(platformProjects.flatMap(([id]) => domains.get(id)));
     if (!available.has(projectTopic)) projectTopic = '所有类别';
@@ -66,8 +80,7 @@ function mountProjectBrowser(frame) {
     for (const project of platformProjects) {
       const [id,title,,date] = project;
       if (projectTopic !== '所有类别' && !domains.get(id).includes(projectTopic)) continue;
-      const cover = covers.get(id);
-      const src = cover ? base+(typeof cover==='number'?'imgRectangle'+cover:cover)+'.webp' : workbookProjects[id]?.cover?.src || (project[6] ? 'assets/'+project[6]+'.webp' : (typeof caseEvidence !== 'undefined' && caseEvidence.screens[id]?.[0]?.src));
+      const src = getPortfolioCover(project);
       const link = document.createElement('a');
       link.href = standaloneDetails.get(id) || '#project/'+id;
       link.className = 'project-browser-card';

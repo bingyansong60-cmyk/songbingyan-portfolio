@@ -1,134 +1,173 @@
-// Twelve project covers move around the central caption. Only animate while the gallery is open.
+// The full directory stays mounted. Scrolling wraps the stack without cloning its links.
 function createProjectGallery(dialog, opener) {
-  const projectIds = ['ai3', 'box', 'work', 'wine', 'studio', 'ezvend', 'charging', 'life', 'pos', 'grabot', 'cabinet', 'arcade'];
   dialog.className = 'play-sheet';
-  dialog.setAttribute('aria-label', '项目画廊');
-  dialog.innerHTML = `<div class="orbit-stage">
-    <div class="orbit-caption"><h2>项目画廊 <span></span></h2><p></p></div>
-    <div class="orbit-cards"></div>
-    <form method="dialog"><button class="orbit-close" aria-label="关闭项目画廊" autofocus>关闭 <span aria-hidden="true">×</span></button></form>
-    <div class="orbit-tools"><span>滚动或滑动探索</span><button class="orbit-pause" type="button" aria-label="暂停旋转">暂停旋转</button></div>
+  dialog.setAttribute('aria-labelledby', 'gallery-title');
+  dialog.innerHTML = `<div class="wave-gallery">
+    <header class="wave-heading"><h2 id="gallery-title">项目画廊 <span></span></h2>
+      <div><button type="button" class="wave-view" aria-pressed="false">平铺浏览</button>
+      <form method="dialog"><button class="wave-close" aria-label="关闭项目画廊" autofocus>关闭 ×</button></form></div></header>
+    <div class="wave-stage"><div class="wave-cards"></div></div>
+    <div class="wave-footer"><p class="wave-selected"></p><span class="wave-guide">滚动或拖动浏览 · 点击封面查看项目</span></div>
   </div>`;
-  const stage = dialog.querySelector('.orbit-stage');
-  const cards = dialog.querySelector('.orbit-cards');
-  const title = dialog.querySelector('h2');
-  const subtitle = dialog.querySelector('.orbit-caption p');
-  const pauseButton = dialog.querySelector('.orbit-pause');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const links = [];
-  let angle = -Math.PI / 2, impulse = 0, frame = 0, previousTime = 0;
-  let width = 0, height = 0, tile = 0, paused = reduceMotion.matches;
-  let hoverLink = null, focusLink = null, firstTouch = null;
+  const stage = dialog.querySelector('.wave-stage');
+  const cards = dialog.querySelector('.wave-cards');
+  const count = dialog.querySelector('h2 span');
+  const caption = dialog.querySelector('.wave-selected');
+  const toggle = dialog.querySelector('.wave-view');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const tiles = [];
+  let offset = 0, target = 0, ripple = 0, spread = 0, frame = 0, last = 0;
+  let tileWidth = 0, tileHeight = 0, trackX = 0, trackY = 0;
+  let hovered = null, focused = null, drag = null, grid = false, dragged = false;
 
-  function caption() {
-    const selected = focusLink || hoverLink;
-    title.firstChild.textContent = selected ? selected.dataset.title : '项目画廊 ';
-    title.lastElementChild.textContent = selected ? '' : String(links.length);
-    subtitle.textContent = selected ? selected.dataset.platform : '';
+  function wrap(value, length) { return ((value % length) + length) % length; }
+  function showTitle() {
+    const selected = focused ?? hovered;
+    caption.textContent = selected == null ? '' : tiles[selected].getAttribute('aria-label');
   }
-  function render() {
-    const radiusX = Math.max(0, (width - tile) * .43);
-    const radiusY = Math.max(0, (height - tile - 104) * .46);
-    links.forEach((link, index) => {
-      const phase = angle + index * Math.PI * 2 / links.length;
-      const offset = 1 + impulse * .045 * Math.sin(index * 1.8 + phase);
-      const x = Math.cos(phase) * radiusX * offset;
-      const y = Math.sin(phase) * radiusY * offset;
-      link.style.transform = `translate(-50%, -50%) translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${(8*Math.sin(phase+index)).toFixed(2)}deg)`;
-    });
-  }
-  function resize() {
-    if (!dialog.open) return;
-    width = stage.clientWidth;
-    height = stage.clientHeight;
-    tile = links[0]?.offsetWidth || 0;
-    render();
-  }
-  function step(time) {
+  function paint(time) {
     frame = 0;
-    if (!dialog.open || document.hidden || paused) return;
-    const dt = previousTime ? Math.min((time - previousTime) / 1000, .05) : 0;
-    previousTime = time;
-    if ((!hoverLink && !focusLink) || Math.abs(impulse) > .015) {
-      angle += dt * (.067 + impulse);
-      impulse *= Math.exp(-dt * 3.4);
-      render();
-    }
-    frame = requestAnimationFrame(step);
+    if (!dialog.open || grid) return;
+    const dt = last ? Math.min(time - last, 40) : 16;
+    last = time;
+    const ease = reduce.matches ? 1 : 1 - Math.exp(-dt / 90);
+    const shift = (target - offset) * ease;
+    offset += shift;
+    ripple += ((reduce.matches ? 0 : Math.max(-1, Math.min(1, shift * 5))) - ripple) * ease;
+    const selected = focused ?? hovered;
+    spread += ((selected == null || drag ? 0 : 1) - spread) * ease;
+    const n = tiles.length;
+    const active = selected == null ? null : wrap(selected - offset, n);
+    tiles.forEach((tile, i) => {
+      const pos = wrap(i - offset, n);
+      const t = n > 1 ? pos / n : .5;
+      const diff = active == null ? 0 : pos - active;
+      const aside = active == null ? 0 : Math.sign(diff) * Math.exp(-Math.abs(diff) / 3.1) * spread;
+      const wave = Math.sin(t * Math.PI * 3.8 - offset * .32) * ripple;
+      const x = (t - .5) * trackX + aside * tileWidth * .48;
+      const y = (.5 - t) * trackY - aside * tileHeight * .25 + wave * tileHeight * .27;
+      const lift = selected === i && !drag ? spread : 0;
+      tile.style.zIndex = String(lift > .04 ? n + 2 : n - Math.floor(pos));
+      tile.style.transform = `translate(-50%, -50%) translate(${x.toFixed(2)}px,${y.toFixed(2)}px) skewY(${(14 - lift*9 + wave*2).toFixed(2)}deg) scale(${(1+lift*.12).toFixed(3)})`;
+    });
+    if (Math.abs(target-offset) > .001 || Math.abs(ripple) > .003 || Math.abs(spread - (selected == null || drag ? 0 : 1)) > .003) schedule();
+    else last = 0;
   }
-  function syncAnimation() {
-    cancelAnimationFrame(frame);
-    previousTime = 0;
-    pauseButton.textContent = paused ? '开始旋转' : '暂停旋转';
-    pauseButton.setAttribute('aria-label', pauseButton.textContent);
-    if (dialog.open && !document.hidden && !paused) frame = requestAnimationFrame(step);
+  function schedule() {
+    if (!frame && dialog.open && !grid) frame = requestAnimationFrame(paint);
   }
-  function move(delta) {
-    if (paused) {
-      angle += Math.max(-.16, Math.min(.16, delta * .0018));
-      render();
-    } else impulse = Math.max(-2.8, Math.min(2.8, impulse + delta * .007));
+  function measure() {
+    if (!dialog.open || grid) return;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    tileWidth = Math.min(244, Math.max(78,w * .15),h * .43);
+    tileHeight = tileWidth * 1.19;
+    stage.style.setProperty('--tile-width', tileWidth+'px');
+    trackX = Math.max(0,w - tileWidth * 1.45);
+    trackY = Math.max(0,h - tileHeight * 1.55);
+    schedule();
   }
   function populate() {
-    for (const id of projectIds) {
-      const project = workbookProjects[id];
-      if (!project?.cover?.src) continue;
-      const link = document.createElement('a');
-      link.className = 'orbit-card';
-      link.href = standaloneDetails.get(id) || '#project/' + id;
-      link.dataset.title = project.name;
-      link.dataset.platform = project.platform;
-      link.setAttribute('aria-label', '查看' + project.name);
-      const cover = new Image();
-      cover.alt = ''; cover.src = project.cover.src; cover.decoding = 'async';
-      link.append(cover);
-      link.addEventListener('pointerenter', e => {
-        if (e.pointerType === 'touch') return;
-        hoverLink = link; caption();
+    for (const project of getPortfolioCatalog()) {
+      const [id, title, platform] = project;
+      const tile = document.createElement('a');
+      tile.className = 'wave-tile';
+      tile.href = standaloneDetails.get(id) || '#project/'+id;
+      tile.setAttribute('aria-label', title);
+      const visual = document.createElement('span');
+      visual.className = 'wave-cover';
+      const src = getPortfolioCover(project);
+      if (src) {
+        const img = new Image(); img.alt = ''; img.decoding = 'async'; img.src = src;
+        visual.append(img);
+      } else {
+        visual.classList.add('wave-type-cover');
+        const format = document.createElement('small'); format.textContent = platform;
+        const name = document.createElement('strong'); name.textContent = title;
+        visual.append(format,name);
+      }
+      const label = document.createElement('span');
+      label.className = 'wave-tile-title'; label.textContent = title;
+      tile.append(visual,label);
+      const i = tiles.length;
+      tile.addEventListener('pointerenter',e => {
+        if(e.pointerType==='touch' || drag || grid) return;
+        hovered = i; showTitle(); schedule();
       });
-      link.addEventListener('pointerleave', () => { hoverLink = null; caption(); });
-      link.addEventListener('focus', () => { focusLink = link; caption(); });
-      link.addEventListener('blur', () => { focusLink = null; caption(); });
-      cards.append(link); links.push(link);
+      tile.addEventListener('pointerleave',() => {
+        if(hovered===i) hovered = null;
+        showTitle(); schedule();
+      });
+      tile.addEventListener('focus',() => {
+        if (!tile.matches(':focus-visible')) return;
+        focused = i; showTitle(); schedule();
+      });
+      tile.addEventListener('blur',() => { focused=null; showTitle(); schedule(); });
+      tile.addEventListener('dragstart',e => e.preventDefault());
+      tiles.push(tile); cards.append(tile);
     }
+    count.textContent = String(tiles.length);
+  }
+  function advance(amount) {
+    target += amount;
+    hovered = focused = null; showTitle(); schedule();
   }
   stage.addEventListener('wheel', e => {
+    if(grid) return;
     e.preventDefault();
-    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1;
-    move((Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * unit);
-  }, { passive: false });
-  stage.addEventListener('touchstart', e => {
-    firstTouch = [e.touches[0].clientX, e.touches[0].clientY];
-  }, { passive: true });
-  stage.addEventListener('touchmove', e => {
-    if (!firstTouch || e.touches.length !== 1) return;
-    const next = [e.touches[0].clientX, e.touches[0].clientY];
-    const dx = firstTouch[0] - next[0], dy = firstTouch[1] - next[1];
-    if (!dx && !dy) return;
-    e.preventDefault(); move((Math.abs(dy) > Math.abs(dx) ? dy : dx) * 2);
-    firstTouch = next;
-  }, { passive: false });
+    const unit = e.deltaMode===1 ? 16 : e.deltaMode===2 ? stage.clientHeight : 1;
+    const delta = Math.abs(e.deltaY)>=Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    advance(delta * unit / 88);
+  }, {passive:false});
+  stage.addEventListener('pointerdown',e => {
+    if(grid || !e.isPrimary || e.button!==0) return;
+    dragged=false;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:target};
+  });
+  stage.addEventListener('pointermove',e => {
+    if(!drag || drag.id!==e.pointerId) return;
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!dragged && Math.hypot(dx,dy)<6) return;
+    if(!dragged){stage.setPointerCapture(e.pointerId);stage.classList.add('is-dragging');}
+    dragged=true; hovered=focused=null;
+    target=drag.start+(dy-dx)/Math.max(20,trackX/tiles.length);
+    showTitle();schedule();
+  });
+  function release() {
+    if(!drag) return;
+    if(stage.hasPointerCapture(drag.id)) stage.releasePointerCapture(drag.id);
+    drag=null;stage.classList.remove('is-dragging');schedule();
+  }
+  window.addEventListener('pointerup',release);
+  window.addEventListener('pointercancel',release);
+  stage.addEventListener('click',e => {
+    if(dragged){e.preventDefault();dragged=false;}
+  },true);
   dialog.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      move(e.key === 'ArrowRight' ? 96 : -96);
+    if(!grid && (e.key==='ArrowRight'||e.key==='ArrowLeft')){
+      e.preventDefault();advance(e.key==='ArrowRight'?1:-1);
     }
   });
-  pauseButton.addEventListener('click', () => { paused = !paused; impulse = 0; syncAnimation(); });
-  reduceMotion.addEventListener('change', () => { paused = reduceMotion.matches; impulse = 0; syncAnimation(); });
-  const observer = new ResizeObserver(resize);
-  dialog.addEventListener('close', () => {
-    observer.disconnect(); hoverLink = focusLink = firstTouch = null; impulse = 0;
-    document.documentElement.classList.remove('orbit-open');
-    syncAnimation();
-    if (!opener.hidden) opener.focus({preventScroll:true});
+  function setGrid(value) {
+    grid=value; hovered=focused=null;showTitle();
+    dialog.classList.toggle('wave-grid',grid);
+    toggle.setAttribute('aria-pressed',String(grid));
+    toggle.textContent=grid?'返回画廊':'平铺浏览';
+    cards.scrollTop=0;
+    if(!grid) measure();
+  }
+  toggle.addEventListener('click',()=>setGrid(!grid));
+  const observer=new ResizeObserver(measure);
+  dialog.addEventListener('close',()=>{
+    observer.disconnect();cancelAnimationFrame(frame);frame=last=0;
+    release();dragged=false;
+    document.documentElement.classList.remove('gallery-open');
+    if(!opener.hidden) opener.focus({preventScroll:true});
   });
-  document.addEventListener('visibilitychange', syncAnimation);
-  return function openGallery() {
-    if (dialog.open || opener.hidden) return;
-    if (!links.length) populate();
-    caption(); dialog.showModal();
-    document.documentElement.classList.add('orbit-open');
-    observer.observe(stage); resize(); syncAnimation();
+  return () => {
+    if(dialog.open || opener.hidden) return;
+    if(!tiles.length) populate();
+    target=offset=ripple=spread=0;
+    dialog.showModal();document.documentElement.classList.add('gallery-open');
+    setGrid(false);observer.observe(stage);
   };
 }

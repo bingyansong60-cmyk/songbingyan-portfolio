@@ -326,9 +326,9 @@ const workbookProjects = {
     "status": "已上线",
     "team": "本人负责 UI 设计；协作产品经理、研发工程师、测试及运营人员",
     "cover": {
-      "src": "assets/latest-projects/pos-cover-9ce5ffc53a.webp",
-      "width": 1920,
-      "height": 1080
+      "src": "assets/portfolio-media/pos-hero-card.webp",
+      "width": 1100,
+      "height": 423
     }
   },
   "vertical": {
@@ -342,9 +342,9 @@ const workbookProjects = {
     "status": "已上线",
     "team": "本人负责 UI 设计；协作产品经理、研发工程师、测试及运营人员",
     "cover": {
-      "src": "assets/latest-projects/blindbox-render-cover.webp",
-      "width": 971,
-      "height": 850
+      "src": "assets/portfolio-media/blindbox-store-cover.webp",
+      "width": 1402,
+      "height": 1122
     }
   },
   "charge-h5": {

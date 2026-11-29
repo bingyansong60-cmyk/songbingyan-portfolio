@@ -103,42 +103,53 @@ portfolio-footer .folio-social a[aria-label="小红书"] img {width:34px;height:
 .custom-pointer .play-corner,.custom-pointer .play-corner *{cursor:grab!important}
 .custom-pointer .play-corner:active,.custom-pointer .play-corner:active *{cursor:grabbing!important}
 .custom-pointer:has(.play-corner:hover) .design-cursor{opacity:0!important}
-html.orbit-open,html.orbit-open body{overflow:hidden;overscroll-behavior:none}
+html.gallery-open,html.gallery-open body{overflow:hidden;overscroll-behavior:none}
 dialog.play-sheet {
-  position:fixed; inset:0; margin:0; box-sizing:border-box; max-width:none; max-height:none;
-  width:100%; height:100%; height:100dvh; border:0; padding:0; color:#f7f7f6; background:#0b0b0d;
+  position:fixed;inset:0;margin:0;box-sizing:border-box;max-width:none;max-height:none;
+  width:100%;height:100%;height:100dvh;border:0;padding:0;color:#fafafa;background:#0b0b0d;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
 }
-.play-sheet[open]{animation:orbit-reveal .46s cubic-bezier(.22,1,.36,1)}
+.play-sheet[open]{animation:gallery-reveal .4s cubic-bezier(.22,1,.36,1)}
 .play-sheet::backdrop{background:#0b0b0d}
-.orbit-stage{position:relative;width:100%;height:100%;overflow:hidden;touch-action:none;isolation:isolate}
-.orbit-caption{position:absolute;top:50%;left:50%;width:40%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-.orbit-caption h2{margin:0;color:#fff;font-size:clamp(22px,3.1vw,54px);font-weight:500;line-height:1.25;letter-spacing:-.035em;text-wrap:balance}
-.orbit-caption h2 span{color:#909095;font-variant-numeric:tabular-nums}
-.orbit-caption p{margin:8px 0 0;color:#b7b7bf;font-size:13px;letter-spacing:.04em}
-.orbit-caption p:empty{display:none}
-.orbit-card {
-  position:absolute; left:50%;top:50%; width:clamp(82px,min(10vw,14vh),168px); aspect-ratio:1;
-  display:block; border-radius:15%; box-sizing:border-box; outline-offset:5px; will-change:transform;
-}
-.orbit-card img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover;transition:scale .2s ease,box-shadow .2s}
-.orbit-card:is(:hover,:focus-visible){z-index:2}
-.orbit-card:is(:hover,:focus-visible) img{scale:1.08;box-shadow:0 0 0 2px #f5f5f5}
-.orbit-stage form{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));margin:0}
-.orbit-close,.orbit-pause{border:1px solid #48484d;border-radius:30px;color:white;background:#151518;font:inherit;font-size:13px;font-weight:500;line-height:1.2;cursor:pointer}
-.orbit-close{display:flex;align-items:center;gap:9px;padding:10px 15px;min-height:42px}
-.orbit-close span{font-size:20px;line-height:1}
-.orbit-tools{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;color:#aaaab0;font-size:12px;white-space:nowrap}
-.orbit-pause{padding:8px 12px;min-height:36px}
-.orbit-tools button:focus-visible,.orbit-close:focus-visible,.orbit-card:focus-visible{outline:2px solid #fff}
-@keyframes orbit-reveal{from{clip-path:circle(0 at 100% 100%)}to{clip-path:circle(145vmax at 100% 100%)}}
+.wave-gallery{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.wave-heading,.wave-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,3vw,44px)}
+.wave-heading{padding-top:max(16px,env(safe-area-inset-top))}
+.wave-heading h2{margin:0;color:#fff;line-height:1.2;font-family:inherit;font-size:clamp(19px,2vw,30px);font-weight:500;letter-spacing:-.03em}
+.wave-heading h2 span{color:#9a999e;font-variant-numeric:tabular-nums}
+.wave-heading>div{display:flex;align-items:center;gap:8px}
+.wave-heading form{margin:0}
+.wave-heading button{border:1px solid #424248;background:#151517;border-radius:32px;color:#fafafa;padding:8px 14px;min-height:38px;font:inherit;font-size:13px;cursor:pointer}
+.wave-heading button:hover,.wave-heading button[aria-pressed="true"]{background:#2c2b2f}
+.wave-heading button:focus-visible,.wave-tile:focus-visible{outline:2px solid white;outline-offset:3px}
+.wave-stage{position:relative;min-height:0;overflow:hidden;isolation:isolate;touch-action:none;user-select:none}
+.wave-cards{position:absolute;inset:0}
+.wave-tile{position:absolute;left:50%;top:50%;width:var(--tile-width,160px);display:block;color:white;text-decoration:none;will-change:transform;-webkit-user-drag:none}
+.wave-cover{position:relative;display:block;width:100%;aspect-ratio:1/1.19;overflow:hidden;background:#29292e;box-shadow:-2px 3px 8px #0005}
+.wave-cover img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.wave-tile:is(:hover,:focus-visible) .wave-cover{outline:1px solid #fff8}
+.wave-type-cover{display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;padding:11%;background:linear-gradient(145deg,#bfcdff,#8d8bcb);color:#191b2a}
+.wave-type-cover small{font-size:clamp(9px,.85vw,14px)}
+.wave-type-cover strong{font-weight:600;line-height:1.25;font-size:clamp(14px,1.6vw,24px);overflow-wrap:anywhere}
+.wave-tile:nth-child(3n) .wave-type-cover{background:linear-gradient(145deg,#d2e1d2,#8cb5ac)}
+.wave-tile:nth-child(3n+1) .wave-type-cover{background:linear-gradient(145deg,#f4dfc0,#cfab99)}
+.wave-tile-title{display:none}
+.wave-footer{min-height:40px;box-sizing:content-box;padding-bottom:max(12px,env(safe-area-inset-bottom));color:#a1a1a9;font-size:13px}
+.wave-selected{margin:0;max-width:54%;color:#ebebef;font-size:clamp(13px,1.25vw,18px)}
+.wave-guide{margin-left:auto}
+.wave-grid .wave-stage{touch-action:pan-y;user-select:auto}
+.wave-grid .wave-cards{padding:12px clamp(16px,3vw,44px) 36px;display:grid;align-content:start;grid-template-columns:repeat(auto-fill,minmax(min(170px,42%),1fr));gap:24px 16px;overflow:auto;overscroll-behavior:contain}
+.wave-grid .wave-tile{position:static;width:auto;transform:none!important;z-index:auto!important;will-change:auto}
+.wave-grid .wave-cover{aspect-ratio:4/3}
+.wave-grid .wave-tile-title{display:block;margin:8px 0 0;color:#e7e7eb;font-size:13px;line-height:1.4}
+.wave-grid .wave-footer{display:none}
+@keyframes gallery-reveal{from{clip-path:circle(0 at 100% 100%)}to{clip-path:circle(145vmax at 100% 100%)}}
 @media(max-width:640px){
   portfolio-footer .folio-rule{display:none}portfolio-footer .folio-social{gap:5px}
   .play-corner{--fold:58px;bottom:env(safe-area-inset-bottom,0px)}
   .play-hint{right:17px;bottom:calc(100% - 9px);font-size:12px}
-  .orbit-card{width:clamp(44px,13vw,76px)}
-  .orbit-caption{width:46%}.orbit-caption h2{font-size:clamp(20px,5.6vw,32px)}
+  .wave-heading,.wave-footer{gap:8px;padding-inline:14px}
+  .wave-heading button{padding:7px 11px}
+  .wave-footer{display:grid;gap:3px;font-size:11px}.wave-guide{margin-left:0}.wave-selected{max-width:100%}
 }
-@media(max-height:470px){.orbit-card{width:clamp(34px,10dvh,50px)}.orbit-caption h2{font-size:23px}}
-@media(prefers-reduced-motion:reduce){.play-sheet[open],.play-corner,.play-fold::after,.orbit-card img{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.play-sheet[open],.play-corner,.play-fold::after{animation:none;transition:none}}
 @media print{.play-corner,.play-sheet{display:none}}
