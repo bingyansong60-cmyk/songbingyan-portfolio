@@ -4,8 +4,7 @@ function createProjectGallery(dialog, opener) {
   dialog.setAttribute('aria-labelledby', 'gallery-title');
   dialog.innerHTML = `<div class="wave-gallery">
     <header class="wave-heading"><h2 id="gallery-title">项目画廊 <span></span></h2>
-      <div><button type="button" class="wave-view" aria-pressed="false">平铺浏览</button>
-      <form method="dialog"><button class="wave-close" aria-label="关闭项目画廊" autofocus>关闭 ×</button></form></div></header>
+      <form method="dialog"><button class="wave-close" aria-label="关闭项目画廊" autofocus>关闭 ×</button></form></header>
     <div class="wave-stage"><div class="wave-cards"></div></div>
     <div class="wave-footer"><p class="wave-selected"></p><span class="wave-guide">滚动或拖动浏览 · 点击封面查看项目</span></div>
   </div>`;
@@ -13,12 +12,11 @@ function createProjectGallery(dialog, opener) {
   const cards = dialog.querySelector('.wave-cards');
   const count = dialog.querySelector('h2 span');
   const caption = dialog.querySelector('.wave-selected');
-  const toggle = dialog.querySelector('.wave-view');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const tiles = [];
   let offset = 0, target = 0, ripple = 0, spread = 0, frame = 0, last = 0;
   let tileWidth = 0, tileHeight = 0, trackX = 0, trackY = 0;
-  let hovered = null, focused = null, drag = null, grid = false, dragged = false;
+  let hovered = null, focused = null, drag = null, dragged = false;
 
   function wrap(value, length) { return ((value % length) + length) % length; }
   function showTitle() {
@@ -27,7 +25,7 @@ function createProjectGallery(dialog, opener) {
   }
   function paint(time) {
     frame = 0;
-    if (!dialog.open || grid) return;
+    if (!dialog.open) return;
     const dt = last ? Math.min(time - last, 40) : 16;
     last = time;
     const ease = reduce.matches ? 1 : 1 - Math.exp(-dt / 90);
@@ -54,10 +52,10 @@ function createProjectGallery(dialog, opener) {
     else last = 0;
   }
   function schedule() {
-    if (!frame && dialog.open && !grid) frame = requestAnimationFrame(paint);
+    if (!frame && dialog.open) frame = requestAnimationFrame(paint);
   }
   function measure() {
-    if (!dialog.open || grid) return;
+    if (!dialog.open) return;
     const w = stage.clientWidth, h = stage.clientHeight;
     tileWidth = Math.min(244, Math.max(78,w * .15),h * .43);
     tileHeight = tileWidth * 1.19;
@@ -85,12 +83,10 @@ function createProjectGallery(dialog, opener) {
         const name = document.createElement('strong'); name.textContent = title;
         visual.append(format,name);
       }
-      const label = document.createElement('span');
-      label.className = 'wave-tile-title'; label.textContent = title;
-      tile.append(visual,label);
+      tile.append(visual);
       const i = tiles.length;
       tile.addEventListener('pointerenter',e => {
-        if(e.pointerType==='touch' || drag || grid) return;
+        if(e.pointerType==='touch' || drag) return;
         hovered = i; showTitle(); schedule();
       });
       tile.addEventListener('pointerleave',() => {
@@ -112,14 +108,13 @@ function createProjectGallery(dialog, opener) {
     hovered = focused = null; showTitle(); schedule();
   }
   stage.addEventListener('wheel', e => {
-    if(grid) return;
     e.preventDefault();
     const unit = e.deltaMode===1 ? 16 : e.deltaMode===2 ? stage.clientHeight : 1;
     const delta = Math.abs(e.deltaY)>=Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     advance(delta * unit / 88);
   }, {passive:false});
   stage.addEventListener('pointerdown',e => {
-    if(grid || !e.isPrimary || e.button!==0) return;
+    if(!e.isPrimary || e.button!==0) return;
     dragged=false;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:target};
   });
@@ -143,19 +138,10 @@ function createProjectGallery(dialog, opener) {
     if(dragged){e.preventDefault();dragged=false;}
   },true);
   dialog.addEventListener('keydown', e => {
-    if(!grid && (e.key==='ArrowRight'||e.key==='ArrowLeft')){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       e.preventDefault();advance(e.key==='ArrowRight'?1:-1);
     }
   });
-  function setGrid(value) {
-    grid=value; hovered=focused=null;showTitle();
-    dialog.classList.toggle('wave-grid',grid);
-    toggle.setAttribute('aria-pressed',String(grid));
-    toggle.textContent=grid?'返回画廊':'平铺浏览';
-    cards.scrollTop=0;
-    if(!grid) measure();
-  }
-  toggle.addEventListener('click',()=>setGrid(!grid));
   const observer=new ResizeObserver(measure);
   dialog.addEventListener('close',()=>{
     observer.disconnect();cancelAnimationFrame(frame);frame=last=0;
@@ -168,6 +154,9 @@ function createProjectGallery(dialog, opener) {
     if(!tiles.length) populate();
     target=offset=ripple=spread=0;
     dialog.showModal();document.documentElement.classList.add('gallery-open');
-    setGrid(false);observer.observe(stage);
+    hovered = focused = null;
+    showTitle();
+    measure();
+    observer.observe(stage);
   };
 }

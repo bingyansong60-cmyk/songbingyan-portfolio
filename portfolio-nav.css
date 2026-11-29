@@ -118,10 +118,9 @@ dialog.play-sheet {
 .wave-heading{padding-top:max(16px,env(safe-area-inset-top))}
 .wave-heading h2{margin:0;color:#fff;line-height:1.2;font-family:inherit;font-size:clamp(19px,2vw,30px);font-weight:500;letter-spacing:-.03em}
 .wave-heading h2 span{color:#9a999e;font-variant-numeric:tabular-nums}
-.wave-heading>div{display:flex;align-items:center;gap:8px}
 .wave-heading form{margin:0}
 .wave-heading button{border:1px solid #424248;background:#151517;border-radius:32px;color:#fafafa;padding:8px 14px;min-height:38px;font:inherit;font-size:13px;cursor:pointer}
-.wave-heading button:hover,.wave-heading button[aria-pressed="true"]{background:#2c2b2f}
+.wave-heading button:hover{background:#2c2b2f}
 .wave-heading button:focus-visible,.wave-tile:focus-visible{outline:2px solid white;outline-offset:3px}
 .wave-stage{position:relative;min-height:0;overflow:hidden;isolation:isolate;touch-action:none;user-select:none}
 .wave-cards{position:absolute;inset:0}
@@ -134,16 +133,9 @@ dialog.play-sheet {
 .wave-type-cover strong{font-weight:600;line-height:1.25;font-size:clamp(14px,1.6vw,24px);overflow-wrap:anywhere}
 .wave-tile:nth-child(3n) .wave-type-cover{background:linear-gradient(145deg,#d2e1d2,#8cb5ac)}
 .wave-tile:nth-child(3n+1) .wave-type-cover{background:linear-gradient(145deg,#f4dfc0,#cfab99)}
-.wave-tile-title{display:none}
 .wave-footer{min-height:40px;box-sizing:content-box;padding-bottom:max(12px,env(safe-area-inset-bottom));color:#a1a1a9;font-size:13px}
 .wave-selected{margin:0;max-width:54%;color:#ebebef;font-size:clamp(13px,1.25vw,18px)}
 .wave-guide{margin-left:auto}
-.wave-grid .wave-stage{touch-action:pan-y;user-select:auto}
-.wave-grid .wave-cards{padding:12px clamp(16px,3vw,44px) 36px;display:grid;align-content:start;grid-template-columns:repeat(auto-fill,minmax(min(170px,42%),1fr));gap:24px 16px;overflow:auto;overscroll-behavior:contain}
-.wave-grid .wave-tile{position:static;width:auto;transform:none!important;z-index:auto!important;will-change:auto}
-.wave-grid .wave-cover{aspect-ratio:4/3}
-.wave-grid .wave-tile-title{display:block;margin:8px 0 0;color:#e7e7eb;font-size:13px;line-height:1.4}
-.wave-grid .wave-footer{display:none}
 @keyframes gallery-reveal{from{clip-path:circle(0 at 100% 100%)}to{clip-path:circle(145vmax at 100% 100%)}}
 @media(max-width:640px){
   portfolio-footer .folio-rule{display:none}portfolio-footer .folio-social{gap:5px}
