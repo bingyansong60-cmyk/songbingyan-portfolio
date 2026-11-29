@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faff">
+  <title>智能售货柜 POS 终端设计｜宋冰艳 UI/UX 作品集</title>
+  <meta name="description" content="宋冰艳的海外智能售货柜 POS 终端设计案例。从刷卡开门到关门结算，查看真实界面、设备动效与异常处理。">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4.5 12h14.8M13 5.7l6.3 6.3-6.3 6.3"/></symbol>
+  <symbol id="upRight" viewBox="0 0 24 24"><path d="M6 18 18 6M6.7 6H18v11.3"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+</defs></svg>
+<a class="skip" href="#overview">跳到项目概览</a>
+<main id="top">
+<section class="case-cover" aria-labelledby="hero-title">
+  <div class="cover-art wide">
+    <picture>
+      <source media="(max-width: 650px)" srcset="assets/grabot-cover-mobile-hd.webp" width="2048" height="1514">
+      <img src="assets/grabot-panorama-hd.webp" width="5200" height="2000" alt="黑色 GRABOT 支付终端立在岩台上，屏幕展示可购买的商品，机身后方是蓝色品牌字标" fetchpriority="high">
+    </picture>
+    <div class="cover-register" aria-hidden="true">
+      <span class="register-tl"><i></i>GRABOT</span>
+      <span class="register-tr">UI / UX DESIGN</span>
+      <span class="register-bl">SELF-SERVICE POS</span>
+      <span class="register-br">SONG BINGYAN <b>·</b> 2025</span>
+    </div>
+  </div>
+  <div class="cover-intro page">
+    <div><h1 id="hero-title">智能售货柜 <span>POS</span> 终端设计</h1>
+    <p>面向海外顾客的英文支付终端，连接刷卡、取货与结算。</p></div>
+    <div class="cover-actions"><a class="action primary" href="#journey">查看购物流程<svg><use href="#down"/></svg></a><a class="text-action" href="#gallery">浏览界面<svg><use href="#upRight"/></svg></a></div>
+  </div>
+</section>
+<div class="facts page"><dl>
+  <div><dt>项目类型</dt><dd>海外智能零售</dd></div>
+  <div><dt>项目时间</dt><dd>2025 年 5 月</dd></div>
+  <div><dt>项目状态</dt><dd>已上线</dd></div>
+  <div><dt>设计职责</dt><dd>视觉改版、后续功能迭代设计</dd></div>
+</dl></div>
+
+<section id="overview" class="chapter page overview" aria-labelledby="overview-title">
+  <div class="overview-body">
+    <h2 id="overview-title">从刷卡开门，到关门结算</h2>
+    <p><a class="brand-source" href="https://www.grabot.com/" target="_blank" rel="noopener noreferrer">Grabot 智能货柜</a>支持刷卡开门。顾客从货架上挑选商品，货柜通过<strong>视觉识别</strong>记录所取商品，关门后进入结算。</p>
+    <p>柜门旁的英文 POS 屏幕贯穿这段购物过程。顾客需要知道什么时候拉门、关门后要等多久，以及银行卡上的金额是<strong>押金还是货款</strong>。</p>
+    <dl class="design-work">
+      <div><dt>视觉改版</dt><dd>我重新梳理了<strong>英文指令、金额和主按钮</strong>的视觉层级，用柜门动效提示拉门，用倒计时说明操作时限。</dd></div>
+      <div><dt>功能迭代</dt><dd>后续围绕<strong>欠款补缴、押金退款和设备异常</strong>设计反馈界面，交代订单状态及顾客可以采取的下一步操作。</dd></div>
+    </dl>
+  </div>
+  <figure class="scene"><div class="scene-crop"><div class="mounted scene-img" data-plane="scene"><img src="assets/cabinet-scene.webp" alt="安装在售货柜门旁的 POS 触控终端" loading="lazy"><img class="mounted-screen" data-screen="start" src="assets/start.webp" alt="" loading="lazy"></div></div><figcaption>柜门旁的 POS 终端 · 场景样机</figcaption></figure>
+</section>
+
+<section id="reading-order" class="chapter page reading-section" aria-labelledby="reading-title">
+  <div class="section-intro">
+    <h2 id="reading-title">付款前，先让顾客看清金额</h2>
+    <p>货柜识别完商品，顾客需要先看清这次购物一共花了多少钱。我把<strong>核对金额</strong>放在刷卡之前，让屏幕的阅读顺序跟着操作走。</p>
+  </div>
+  <div class="reading-stage">
+    <div class="reading-map">
+      <div class="reading-screen-wrap">
+        <img class="reading-screen" src="assets/pay.webp" alt="订单付款原稿。顶部为 Order Total 和示例金额 $10，中部为刷卡提示，底部为 Tap to Pay 按钮。" width="720" height="1280" loading="lazy">
+        <span class="reading-pin reading-amount" aria-hidden="true">1</span>
+        <span class="reading-pin reading-instruction" aria-hidden="true">2</span>
+        <span class="reading-pin reading-action" aria-hidden="true">3</span>
+      </div>
+      <dl class="reading-notes">
+        <div class="reading-amount"><dt>先看金额</dt><dd>「Order Total」 标明款项性质。示例金额 $10 是整屏最大的文字。</dd></div>
+        <div class="reading-instruction"><dt>再读提示</dt><dd>金额下方用一句话说明需要再次刷卡，回答「接下来做什么」。</dd></div>
+        <div class="reading-action"><dt>最后付款</dt><dd>主按钮固定在底部，「Tap to Pay」 与上方指令对应。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="chapter journey-section">
+<div class="page">
+
+  <div class="section-intro"><h2>一笔订单，两次刷卡</h2><p>以 Interac 借记卡为例，第一次刷卡<strong>付押金开门</strong>，关门后<strong>按识别金额再次刷卡</strong>。</p></div>
+  <div class="flow-panel" id="flow-panel" role="region" aria-label="购物流程轮播">
+    <div class="flow-copy">
+      <div class="journey-nav" role="group" aria-label="购物场景">
+        <button type="button" data-path="first" aria-pressed="true">首次购物</button>
+        <button type="button" data-path="returning" aria-pressed="false">再次到柜</button>
+      </div>
+      <div class="flow-note"><h3 id="flow-title" aria-live="off"></h3><p id="flow-detail"></p></div>
+    </div>
+    <div class="flow-presentation"><div class="flow-stage"><div class="device-board"><img id="flow-image" src="assets/guide.webp" alt=""></div></div>
+    <div class="steps" id="steps" role="group" aria-label="选择要查看的流程界面"></div></div>
+  </div>
+</div>
+</section>
+
+<section id="payment-states" class="chapter page settlement-section" aria-labelledby="settlement-title">
+  <div class="section-intro">
+    <h2 id="settlement-title">订单已付，押金退了吗？</h2>
+    <p>使用 Interac 购物时，同一张卡会涉及两笔钱。<strong>货款用于购买商品，押金用于开门</strong>，两者的处理进度需要分别说明。</p>
+  </div>
+  <table class="settlement-table" aria-label="Interac 购物过程中货款与开门押金的状态">
+    <thead><tr><th scope="col">交易节点</th><th scope="col">商品货款</th><th scope="col">开门押金</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">刷卡开门</th><td>尚未生成订单</td><td>支付押金</td></tr>
+      <tr><th scope="row">关门并完成识别</th><td>显示订单金额，等待付款</td><td>等待订单支付</td></tr>
+      <tr><th scope="row">再次刷卡并付款成功</th><td>订单已支付</td><td>进入退款流程</td></tr>
+    </tbody>
+  </table>
+  <p class="settlement-insight">如果自动退押失败，屏幕仍显示 <strong lang="en">PAID</strong> 确认订单已付。下方用 <strong lang="en">Tap to Refund</strong> 引导刷卡退款，避免顾客把退款操作理解为再次扣款。</p>
+</section>
+
+<section id="exceptions" class="chapter page exceptions">
+
+  <div class="section-intro"><h2>出了状况，给出下一步</h2><p>先告诉顾客柜门、订单或押金发生了什么，再给出<strong>下一步操作</strong>。</p></div>
+  <div class="exception-grid">
+    <figure class="exception-card">
+      <div class="exception-shot">
+        <img data-screen="unlock" src="assets/unlock.webp" alt="柜门解锁失败的 POS 英文界面" loading="lazy" width="720" height="1280">
+      </div>
+      <figcaption><h3>柜门解锁失败</h3><p><strong>预授权会自动解除</strong>，倒计时结束后返回首页。</p></figcaption>
+    </figure>
+    <figure class="exception-card">
+      <div class="exception-shot">
+        <img data-screen="timeout" src="assets/timeout.webp" alt="商品识别超时的 POS 英文界面" loading="lazy" width="720" height="1280">
+      </div>
+      <figcaption><h3>商品识别超时</h3><p>顾客可<strong>扫码留下邮箱</strong>，接收订单详情与付款信息。</p></figcaption>
+    </figure>
+    <figure class="exception-card">
+      <div class="exception-shot">
+        <img data-screen="notpaid" src="assets/notpaid.webp" alt="订单支付失败的 POS 英文界面" loading="lazy" width="720" height="1280">
+      </div>
+      <figcaption><h3>订单支付失败</h3><p>可扫码留下邮箱，也可在<strong>下次刷卡时补付</strong>。</p></figcaption>
+    </figure>
+    <figure class="exception-card">
+      <div class="exception-shot">
+        <img data-screen="refunalt" src="assets/refunalt.webp" alt="押金自动退款失败的 POS 英文界面" loading="lazy" width="720" height="1280">
+      </div>
+      <figcaption><h3>押金自动退款失败</h3><p>订单已经付清，顾客可<strong>再次刷卡退回押金</strong>。</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="gallery" class="chapter gallery-section"><div class="page">
+
+  <div class="section-intro"><h2>界面原稿</h2></div>
+  <div id="filters" class="filters" role="group" aria-label="筛选界面"></div>
+  <div id="gallery-grid" class="gallery-marquee" role="region" aria-label="界面原稿，横向浏览" tabindex="0"></div>
+</div></section>
+
+<section class="reflection page"><h2>关门之后，设计还要继续</h2><div><p>关门只代表取货结束，商品可能仍在识别，押金也可能还在退款。做这套终端时，我把<strong>柜门、订单和押金分别梳理</strong>，再决定每一屏最先告诉顾客什么。</p><p>如果继续验证，我会重点观察两个时刻：顾客关门后是否知道要等，以及看到「已付款」时，能否说清<strong>押金的去向</strong>。</p></div></section>
+</main>
+<footer class="page"><b>宋冰艳</b><a href="../../#projects">返回全部项目</a><a href="#top">回到顶部<svg class="up"><use href="#arrow"/></svg></a></footer>
+</body>
+</html>
