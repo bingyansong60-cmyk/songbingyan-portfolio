@@ -85,6 +85,70 @@ function notify(text){
   clearTimeout(notify.timer);
   notify.timer=setTimeout(()=>{notice.textContent='';},2400);
 }
+async function copyContact(label, value){
+  try {
+    await navigator.clipboard.writeText(value);
+    notify(label + '已复制');
+  } catch {
+    notify('请手动复制' + label + '：' + value);
+  }
+}
+
+function mountContactPage(){
+  node('141:385').textContent = '个人简历与联系方式';
+  node('141:388').textContent = '查看简历，或通过微信、邮箱联系我。';
+  for (const [id, label, value, isEmail] of [
+    ['190:15104', '微信号', portfolioContact.wechat, false],
+    ['190:15113', '邮箱', portfolioContact.email, true]
+  ]) {
+    const title = node(id);
+    title.classList.add('contact-method');
+    title.textContent = label;
+    const detail = document.createElement(isEmail ? 'a' : 'span');
+    detail.className = 'contact-value';
+    detail.textContent = value;
+    if (isEmail) detail.href = 'mailto:' + value;
+    title.append(detail);
+  }
+
+  const pdf = 'assets/song-bingyan-resume.pdf?v=6730e02933d1';
+  const card = node('141:392');
+  node('190:15125').textContent = '预览简历';
+  const link = document.createElement('a');
+  link.className = 'contact-resume-link';
+  link.href = pdf;
+  link.setAttribute('aria-label', '预览个人简历，共两页');
+  link.setAttribute('aria-haspopup', 'dialog');
+  card.append(link);
+  const dialog = document.createElement('dialog');
+  dialog.className = 'resume-preview';
+  dialog.setAttribute('aria-labelledby', 'resume-preview-title');
+  dialog.innerHTML = `<header>
+    <h2 id="resume-preview-title">个人简历</h2>
+    <a href="${pdf}" download="宋冰艳-个人简历.pdf">下载 PDF</a>
+    <form method="dialog"><button type="submit" aria-label="关闭简历预览" autofocus>关闭</button></form>
+  </header><div class="resume-preview-pages" tabindex="0" aria-label="简历正文"></div>`;
+  app.append(dialog);
+  const pages = dialog.querySelector('.resume-preview-pages');
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || typeof dialog.showModal !== 'function') return;
+    event.preventDefault();
+    if (!pages.childElementCount) {
+      for (const page of [1, 2]) {
+        const image = new Image(1600, 2263);
+        image.alt = `宋冰艳个人简历，第 ${page} 页，共 2 页`;
+        image.src = `assets/resume-${page}.webp`;
+        pages.append(image);
+      }
+    }
+    dialog.showModal();
+    pages.scrollTop = 0;
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 function bindNavigation(page){
   app.querySelectorAll('[data-name="Header"] > div > :is(a,p)').forEach(el=>{
     const key=paths[el.textContent.trim()];
@@ -95,11 +159,18 @@ function bindNavigation(page){
   });
   const ids={'292:1854':'contact','612:13649':'resume','292:1861':'projects','614:16774':'contact','614:16782':'contact','614:16789':'contact','644:13607':'projects'};
   Object.entries(ids).forEach(([id,key])=>go(node(id),key));
-  go(node('190:15124'),'resume');
-  const copy = value => navigator.clipboard.writeText(value).then(()=>notify('已复制'),()=>notify('复制失败，请在简历中查看'));
-  action(node('692:14830'),()=>copy('Sliu6de@163.com'));
-  action(node('330:47676'),()=>copy('15701242481'));
-  ['692:14828','330:47684'].forEach(id=>action(node(id),()=>notify('微信号待补充')));
+  if (page === 'contact') mountContactPage();
+  for (const [id, label, value] of [
+    ['692:14830', '邮箱', portfolioContact.email],
+    ['692:14828', '微信号', portfolioContact.wechat],
+    ['330:47684', '微信号', portfolioContact.wechat],
+    ['330:47676', '电话', '15701242481']
+  ]) {
+    const button = node(id);
+    if (!button) continue;
+    button.setAttribute('aria-label', '复制' + label + ' ' + value);
+    action(button, () => copyContact(label, value));
+  }
   if(page==='about'||page==='home'||page==='projects'){
     app.querySelectorAll('p').forEach(el=>{
       if(el.textContent.trim()==='联系我'&&!el.closest('[data-action]'))go(el.parentElement,'contact');
@@ -356,7 +427,8 @@ function renderProjectLongform([id,title]){
       <nav class="portfolio-neighbors" aria-label="浏览其他项目">${neighbor(-1,'上一个项目')}${neighbor(1,'下一个项目')}</nav>
     <footer class="portfolio-case-end">
     <div class="portfolio-contacts">
-      <button type="button" class="portfolio-copy" aria-label="复制邮箱 3107177196@qq.com"><img src="assets/detail-mail.svg" alt="">3107177196@qq.com</button>
+      <button type="button" class="portfolio-copy" data-contact="wechat" aria-label="复制微信号 ${portfolioContact.wechat}">微信 ${portfolioContact.wechat}</button>
+      <button type="button" class="portfolio-copy" data-contact="email" aria-label="复制邮箱 ${portfolioContact.email}"><img src="assets/detail-mail.svg" alt="">${portfolioContact.email}</button>
       <a href="https://www.xiaohongshu.com/user/profile/6170d20f000000000201dafa?m_source=pinpai" aria-label="小红书" target="_blank" rel="noopener"><img src="assets/detail-xiaohongshu.svg" alt=""></a>
       <a href="https://space.bilibili.com/1215267068/lists/8437406?type=season" aria-label="哔哩哔哩" target="_blank" rel="noopener"><img src="assets/detail-bilibili.svg" alt=""></a>
       <a href="https://github.com/bingyansong60-cmyk" aria-label="GitHub" target="_blank" rel="noopener"><img src="assets/detail-github.svg" alt=""></a>
@@ -388,14 +460,8 @@ function renderProjectLongform([id,title]){
     root.focus({preventScroll:true});
     root.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});
   });
-  app.querySelector('.portfolio-copy').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('3107177196@qq.com');
-      notify('邮箱已复制');
-    } catch {
-      notify('请手动复制邮箱 3107177196@qq.com');
-    }
-  });
+  root.querySelector('[data-contact="wechat"]').addEventListener('click', () => copyContact('微信号', portfolioContact.wechat));
+  root.querySelector('[data-contact="email"]').addEventListener('click', () => copyContact('邮箱', portfolioContact.email));
   window.scrollTo(0,0);
 }
 

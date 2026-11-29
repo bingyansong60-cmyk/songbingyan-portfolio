@@ -1,3 +1,4 @@
+const portfolioContact = { wechat: 'S1570124', email: 'Sliu6de@163.com' };
 const portfolioInterviewData = {
   "title": "宋冰艳 · 作品集面试问答",
   "schema_version": 1,
@@ -591,7 +592,7 @@ const portfolioInterviewData = {
         "个人资料"
       ],
       "question": "怎么联系你约面试？",
-      "answer": "可以通过作品集里的「联系我」联系我。告诉我岗位方向，以及你想细聊的项目，比如 AI 对话、海外商户工具或硬件小程序，我可以围绕相关案例准备。",
+      "answer": `可以加我的微信 ${portfolioContact.wechat}，或发邮件到 ${portfolioContact.email}。约面试时，可以告诉我岗位方向和想细聊的项目。`,
       "aliases": [
         "联系我",
         "约个面试",
