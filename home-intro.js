@@ -36,7 +36,7 @@ const interviewIntents = [
   ['Q017', /(?:需求|目标).*(?:不清晰|不清楚|不明确|模糊)/],
   ['Q003', /(?:接到|拿到|接手)需求.*(?:先|通常|一般|怎么|如何)|^你怎么做设计$/],
   ['Q003', /(?:完成|接到|拿到|接手|处理|对接|做).*(?:一项|一个|新的?)需求|(?:你的|平时的)?设计流程|从需求到交付/],
-  ['Q006', /可点击.*演示|在线体验|交互演示|演示版|有演示|看演示|demo/],
+  ['Q006', /演示|在线体验|可交互的原型|试用版|demo/],
   ['Q018', /简历|履历|^cv$|resume/], ['Q043', /薪资|薪水|到岗|薪酬/],
   ['Q019', /邮箱|邮件地址|微信号|^微信$|加.{0,3}微信|联系方式|怎么联系|约面试|约个面试/],
   ['Q044', /(?:多端|跨端).*(?:项目|经验|案例)|(?:项目|经验).*(?:多端|跨端)/],
@@ -143,29 +143,18 @@ function mountHomeIntro(frame, featured) {
     if (!projects.some(([id]) => id === project)) return {label: '浏览全部作品', href: '#projects/all'};
     return {label: '查看项目', href: '#project/' + project};
   }
-  function demoLink(project) {
-    const demo = window.portfolioDemoFiles?.[project];
-    if (!demo) return null;
-    const href = demo.url || (demo.entry && 'demos/' + demo.entry);
-    return href ? {label: '体验' + demo.name, href} : null;
-  }
   function entryAnswer(entry, explicitProject) {
     const firstProject = interviewProjects[entry.projects[0]];
     const showPortfolio = entry.id === 'Q002' || entry.id === 'Q044';
     const project = explicitProject || (showPortfolio ? null : firstProject);
     if (entry.id === 'Q006' && explicitProject) {
-      const demo = demoLink(explicitProject);
       const name = projects.find(([id]) => id === explicitProject)?.[1]?.split('｜')[0] || '这个项目';
-      return {text: demo ? '可以，点下面的入口就能体验' + name + '的交互演示。' : '可以先看' + name + '的设计案例，详情页会列出可用的体验入口。',
-        links: [demo || projectLink(explicitProject)], next: entry.follow_ups, project};
+      return {text: '可以从' + name + '的项目详情查看界面和设计说明。',
+        links: [projectLink(explicitProject)], next: entry.follow_ups, project};
     }
     const links = entry.actions.map(action => {
       const item = portfolioInterviewData.actions[action];
       if (action === 'projects') return project ? projectLink(project) : {label: showPortfolio ? '浏览全部作品' : item.label, href: '#projects'};
-      if (action === 'video' || action === 'ez') {
-        const demo = demoLink(action === 'video' ? 'studio' : 'ezvend');
-        if (demo) return demo;
-      }
       if (action === 'resume') return {label: item.label, href: item.url};
       const url = new URL(item.url);
       const internal = url.hostname === new URL(portfolioInterviewData.actions.projects.url).hostname;

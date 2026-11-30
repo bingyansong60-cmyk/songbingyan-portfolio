@@ -24,11 +24,11 @@
   ].map(([id, label, src]) => ({ id, label, src }));
   const screenById = (id) => screens.find(screen => screen.id === id) || screens[0];
   const flows = [
-    { id: 'ppt-outline', tab: 'outline', label: '确认大纲', kicker: '内容先于样式', title: '先看清结构，再进入制作。', description: '把主题、章节和内页组织为可检查的大纲，让用户在生成之前确认内容方向，减少结果完成后才发现结构不合适的情况。', caption: '先确认大纲，确定内容方向与章节结构。' },
-    { id: 'ppt-edit', tab: 'edit', label: '编辑内容', kicker: '在关键节点保留控制权', title: '让内容调整有明确的操作空间。', description: '将大纲编辑放在独立弹窗中，左侧承接章节结构，右侧编辑页面内容。让结构调整与文本修改在同一处完成。', caption: '通过编辑大纲弹窗，调整章节、标题与具体内容。' },
-    { id: 'ppt-style', tab: 'style', label: '选择风格', kicker: '把抽象偏好变成具体选择', title: '用可预览的风格，确认表达方向。', description: '以风格预览和简短描述帮助用户判断视觉表达。确认风格后再进入生成，让内容结构与呈现方式分阶段明确。', caption: '浏览风格预览，确认视觉方向，再进入生成。' },
-    { id: 'ppt-generating', tab: 'generating', label: '生成与预览', kicker: '把等待变成可理解的过程', title: '持续交代进度，同时看见结果。', description: '用已完成步骤、当前页码与生成进度说明任务状态。右侧逐页呈现内容，左侧保留对话，让等待阶段也能理解产出正在如何形成。', caption: '对话区显示任务阶段与进度，右侧同步呈现生成页面。' },
-    { id: 'ppt-complete', tab: 'complete', label: '完成与交付', kicker: '让生成任务走到可交付', title: '把完成状态与文件操作放在一起。', description: '完成后保留生成记录，展示文件卡片与下载入口，并继续呈现页面预览。用户能检查结果，也能快速找到需要交付的文件。', caption: '生成完成后检查页面结果，通过文件卡片找到交付入口。' }
+    { id: 'ppt-outline', tab: 'outline', label: '确认大纲', kicker: '内容先于样式', title: '先看清结构，再进入制作。', description: '把主题、章节和内页组织为可检查的大纲，让用户在生成之前确认内容方向，减少结果完成后才发现结构不合适的情况。' },
+    { id: 'ppt-edit', tab: 'edit', label: '编辑内容', kicker: '在关键节点保留控制权', title: '让内容调整有明确的操作空间。', description: '将大纲编辑放在独立弹窗中，左侧承接章节结构，右侧编辑页面内容。让结构调整与文本修改在同一处完成。' },
+    { id: 'ppt-style', tab: 'style', label: '选择风格', kicker: '把抽象偏好变成具体选择', title: '用可预览的风格，确认表达方向。', description: '以风格预览和简短描述帮助用户判断视觉表达。确认风格后再进入生成，让内容结构与呈现方式分阶段明确。' },
+    { id: 'ppt-generating', tab: 'generating', label: '生成与预览', kicker: '把等待变成可理解的过程', title: '持续交代进度，同时看见结果。', description: '用已完成步骤、当前页码与生成进度说明任务状态。右侧逐页呈现内容，左侧保留对话，让等待阶段也能理解产出正在如何形成。' },
+    { id: 'ppt-complete', tab: 'complete', label: '完成与交付', kicker: '让生成任务走到可交付', title: '把完成状态与文件操作放在一起。', description: '完成后保留生成记录，展示文件卡片与下载入口，并继续呈现页面预览。用户能检查结果，也能快速找到需要交付的文件。' }
   ];
   const scenarios = [
     { id: 'data-preview', tab: 'data', kicker: 'DATA ANALYSIS', title: '把分析产出，\n变成可检查的内容。', description: '围绕文件与数据组织预览，使内容结构与后续操作更清楚。让用户在拿走结果前，先确认它是否符合当前任务。' },
@@ -44,7 +44,6 @@
   let currentScenario = 0;
   let currentState = 0;
   let currentViewer = 0;
-  let currentDemo = 0;
   const modalOpeners = new WeakMap();
 
   function changeImage(image, screen) {
@@ -160,54 +159,6 @@
     }
   });
 
-  const demoDialog = $('#demo-dialog');
-  flows.forEach((flow, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = flow.label;
-    button.setAttribute('aria-label', `切换到${flow.label}`);
-    button.addEventListener('click', () => setDemo(index));
-    $('#demo-step-indicators').append(button);
-  });
-  function setDemo(index) {
-    const focusedBefore = document.activeElement;
-    currentDemo = Math.min(Math.max(index, 0), flows.length - 1);
-    const flow = flows[currentDemo];
-    const complete = currentDemo === flows.length - 1;
-    $('#demo-title').textContent = `一键 PPT · ${flow.label}`;
-    changeImage($('#demo-image'), screenById(flow.id));
-    $('#demo-caption').textContent = flow.caption;
-    $('#demo-prev').disabled = currentDemo === 0;
-    $('#demo-next').hidden = complete;
-    $('#demo-restart').hidden = !complete;
-    $('#demo-figma').hidden = !complete;
-    $$('#demo-step-indicators button').forEach((button, position) => {
-      if (position === currentDemo) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
-    });
-    if (demoDialog.open && demoDialog.contains(focusedBefore) && !focusedBefore.getClientRects().length) {
-      $$('#demo-step-indicators button')[currentDemo]?.focus({ preventScroll: true });
-    }
-  }
-  $$('[data-open-demo]').forEach(button => button.addEventListener('click', () => {
-    setDemo(0);
-    openDialog(demoDialog);
-  }));
-  $('#demo-prev').addEventListener('click', () => setDemo(currentDemo - 1));
-  $('#demo-next').addEventListener('click', () => {
-    setDemo(currentDemo + 1);
-    if (currentDemo === flows.length - 1) $('#demo-figma').focus({ preventScroll: true });
-  });
-  $('#demo-restart').addEventListener('click', () => {
-    setDemo(0);
-    $('#demo-next').focus({ preventScroll: true });
-  });
-  demoDialog.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      setDemo(currentDemo + (event.key === 'ArrowLeft' ? -1 : 1));
-    }
-  });
   $$('[data-close-dialog]').forEach(button => button.addEventListener('click', () => closeDialog(document.getElementById(button.dataset.closeDialog))));
   $$('dialog').forEach(dialog => {
     dialog.addEventListener('close', () => {

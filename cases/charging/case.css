@@ -269,30 +269,6 @@ footer a,.gallery-tabs a {display:inline-flex;align-items:center;gap:7px}
 .hi-art {padding:clamp(18px,2.1vw,32px) 12px;border-radius:20px}
 .hi-art .mockup {width:min(85%,236px);max-width:none}
 .highlight h3 {display:block;margin:16px 0 0;font-size:14px;line-height:1.65;font-weight:500;text-align:center;letter-spacing:.025em}
-.demo-phone {container-type:inline-size}
-.demo-pane {position:absolute;inset:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
-.demo-pane:focus {outline:none}
-.demo-pane::-webkit-scrollbar {display:none}
-.demo-pane[data-pane="confirm"] {display:flex;flex-direction:column}
-.art-sheet,.demo-phone .charge-body {position:relative}
-.screen-hit,.pay-choice {position:absolute;display:block;background:transparent;border:0;border-radius:5px}
-.screen-hit:hover {background:#ff77131a}
-.screen-hit:focus-visible,.pay-choice:focus-visible,.prepay-options button:focus-visible {outline:2px solid #a83b00;outline-offset:-2px}
-.map-pin:hover {border-radius:100%;background:#ff8e2c30}
-.prepay-options {position:absolute;top:50%;left:3.3%;right:3.2%;height:6.6%;display:grid;grid-template-columns:repeat(4,1fr);gap:2%;padding:.8% 1.5%;background:white}
-.prepay-options button {color:#282421;font-size:4.2cqw;font-weight:600;background:#f5f5f5;border:1px solid transparent;border-radius:1.4cqw;line-height:1}
-.prepay-options button span {font-size:3.3cqw}
-.prepay-options button[aria-pressed=true] {color:#b74400;border-color:#f7771e;background:#fff2e6}
-.pay-choice {left:3%;width:94%;height:6.6%}
-.pay-choice i {position:absolute;width:5.8cqw;height:5.8cqw;border:1px solid #ddd;border-radius:100%;right:2.8%;top:50%;translate:0 -50%;background:white;box-shadow:0 0 0 .9cqw white}
-.pay-choice[aria-pressed=true] i {background:#ff7200;border-color:#ff7200}
-.pay-choice[aria-pressed=true] i:after {content:"";position:absolute;left:24%;top:25%;width:46%;height:24%;border:solid white;border-width:0 0 1.2px 1.2px;transform:rotate(-45deg)}
-.mini-detail {display:flex;flex-direction:column;align-items:center;gap:4cqw;position:relative;padding:21% 7% 8%;min-height:100%;color:#211c19;background:linear-gradient(#fff3e8,#fff 62%);text-align:center}
-.mini-detail>button:first-child {position:absolute;left:4%;top:5%;font:400 12cqw/1 var(--ui);width:12%;color:#211c19}
-.mini-detail h4 {margin:13% 0 7%;font:600 8cqw/1.45 var(--ui)}
-.mini-detail strong {font-size:6.8cqw;color:#27211b}
-.chapter .mini-detail p {font:400 5.5cqw/1.8 var(--ui);margin:0;color:#5d5752}
-.mini-action {margin-top:auto;width:100%;padding:5%;background:#ff7010;color:white;border-radius:99px;font:550 5.6cqw/1.3 var(--ui)}
 @media (max-width:700px) {
   .highlights {grid-template-columns:1fr;gap:32px}
   .hi-art {padding:24px 12px}
@@ -306,22 +282,6 @@ footer a,.gallery-tabs a {display:inline-flex;align-items:center;gap:7px}
   .chapter p {line-height:1.85}
   .chapter>h2 {margin-bottom:22px}
 }
-.order-list {background:#f7f7f7}
-.order-heading {width:100%;aspect-ratio:285/67;overflow:hidden;background:white}
-.order-filter {display:flex;align-items:center}
-.order-filter button {font:500 3.8cqw/1.5 var(--ui);color:#606060}
-.order-filter.status {height:11.47cqw;background:#fff}
-.order-filter.status button {position:relative;flex:1;height:100%;padding:0;font-size:4cqw;color:#444}
-.order-filter.status button[aria-pressed=true] {color:#e96400}
-.order-filter.status button[aria-pressed=true]:after {content:"";position:absolute;bottom:0;left:50%;width:7.5cqw;transform:translateX(-50%);height:.8cqw;border-radius:4px;background:#ff7100}
-.order-filter.vehicle {height:12.8cqw;gap:2.67cqw;padding:0 3.2cqw;background:#f7f7f7}
-.order-filter.vehicle button {display:inline-grid;place-items:center;height:6.93cqw;min-width:14.4cqw;padding:0 4cqw;border:0;border-radius:99px;background:#fff;color:#161616;font:400 3.2cqw/1 var(--ui);white-space:nowrap}
-.order-filter.vehicle button[aria-pressed=true] {color:#ff6b00;font-weight:550}
-.order-sample {width:100%;display:block;position:relative;aspect-ratio:285/137;overflow:hidden}
-.order-sample>span {position:absolute;inset:var(--row-offset) 0 auto}
-.order-sample:focus-visible {outline-offset:-4px}
-.chapter p.no-orders {margin:28% 0;text-align:center;color:#676767;font:400 5.5cqw/1.7 var(--ui)}
-
 @keyframes state-reveal {from {opacity:.38;transform:translateY(4px)}to {opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference) {
   .state-shots>[data-state-img]:not([hidden]),.feedback>[data-state-img]:not([hidden]) {animation:state-reveal .28s ease-out}

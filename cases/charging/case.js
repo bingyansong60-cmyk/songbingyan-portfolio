@@ -16,51 +16,6 @@
     options[next].focus({preventScroll:true});
     options[next].click();
   });
-  for (const phone of document.querySelectorAll('[data-demo]')) {
-    const panes = [...phone.querySelectorAll('[data-pane]')];
-    const triggers = new Map();
-    phone.addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      if (button.dataset.filter) {
-        const filter = button.dataset.filter;
-        for (const option of phone.querySelectorAll('[data-filter="' + filter + '"]')) {
-          option.setAttribute('aria-pressed', String(option === button));
-        }
-        const selected = name => phone.querySelector('[data-filter="' + name + '"][aria-pressed="true"]').dataset.value;
-        const status = selected('status');
-        const vehicle = selected('vehicle');
-        const records = [...phone.querySelectorAll('[data-record]')];
-        for (const row of records) {
-          row.hidden = (status !== 'all' && row.dataset.status !== status) ||
-                       (vehicle !== 'all' && row.dataset.vehicle !== vehicle);
-        }
-        phone.querySelector('.no-orders').hidden = records.some(row => !row.hidden);
-        return;
-      }
-      const choice = button.hasAttribute('data-amount') ? 'data-amount' : 'data-method';
-      if (button.hasAttribute(choice)) {
-        for (const option of phone.querySelectorAll('[' + choice + ']')) {
-          option.setAttribute('aria-pressed', String(option === button));
-        }
-        return;
-      }
-      const next = panes.find(pane => pane.dataset.pane === button.dataset.open);
-      if (!next) return;
-      const current = button.closest('[data-pane]');
-      triggers.set(current.dataset.pane, button);
-      if (next.dataset.pane === 'started') {
-        next.querySelector('.demo-charge-result').textContent =
-          '预付 ' + phone.querySelector('[data-amount][aria-pressed="true"]').dataset.amount + ' 元';
-        next.querySelector('.demo-method-result').textContent =
-          phone.querySelector('[data-method][aria-pressed="true"]').dataset.method;
-      }
-      current.hidden = true;
-      next.hidden = false;
-      const focus = triggers.get(next.dataset.pane) || next;
-      focus.focus({preventScroll:true});
-    });
-  }
   const gallery = document.querySelector('.gallery-tabs');
   const groupLinks = [...gallery.querySelectorAll('[data-group]')];
   const defaultGroup = groupLinks[0].dataset.group;

@@ -30,7 +30,7 @@ const galleryItems=[
   ['prize','飞天茅台'],['sample','体验酒'],['gift','到店礼'],['discount','五折券'],
   ['coupon','金额优惠券'],['again','再来一次'],['miss','谢谢参与'],['empty','暂无抽奖次数']
 ];
-const titles=new Map([...galleryItems,['coupon-five','5 元优惠券']]);
+const titles=new Map(galleryItems);
 const dialog=$('#viewer'),stage=$('#viewer-stage');
 const readers=[];
 let viewKeys=[],viewIndex=0,previousFocus;
@@ -74,15 +74,15 @@ $('#hero-screen-btn').onclick=()=>showViewer(heroViews[heroIndex][0],heroViews.m
 swipe($('.hero-visual'),changeHero);
 
 function slideshow(area,control,kind,delay,next) {
-  let visible=false,playing=!reduced.matches,held=false,timer;
+  let visible=false,playing=!reduced.matches,timer;
   function sync() {
     clearTimeout(timer);playButton(control,playing,kind);
-    if(playing&&visible&&!held&&!document.hidden&&!dialog.open)timer=setTimeout(()=>{next();sync()},delay);
+    if(playing&&visible&&!document.hidden&&!dialog.open)timer=setTimeout(()=>{next();sync()},delay);
   }
   control.onclick=()=>{playing=!playing;sync()};
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.14}).observe(area);
   reduced.addEventListener('change',()=>{playing=!reduced.matches;sync()});readers.push(sync);sync();
-  return {restart:sync,hold(on){held=on;sync()}};
+  return {restart:sync};
 }
 document.addEventListener('visibilitychange',()=>readers.forEach(fn=>fn()));
 const posters=[
@@ -125,39 +125,17 @@ const rewards=[
   ['miss','未中奖','结束本次抽奖','说明本次未中奖，顾客点击「知道了」即可退出。'],
   ['empty','次数用尽','说明无法继续的原因','没有可用次数时，屏幕提示「暂无抽奖次数」。']
 ];
-let rewardIndex=0,resultKey='gift',spinning=false;
-function setReward(i,variant) {
-  rewardIndex=i;const [key,label,title,desc]=rewards[i];resultKey=variant||key;
-  $('#reward-img').src=asset(resultKey);$('#reward-img').alt=titles.get(resultKey);$('#reward-title').textContent=title;$('#reward-copy').textContent=desc;
-  $('#reward-open').setAttribute('aria-label','放大'+titles.get(resultKey));$('#spin-status').textContent='';
+let rewardIndex=0;
+function setReward(i) {
+  rewardIndex=i;const [key,,title,desc]=rewards[i];
+  $('#reward-img').src=asset(key);$('#reward-img').alt=titles.get(key);$('#reward-title').textContent=title;$('#reward-copy').textContent=desc;
+  $('#reward-open').setAttribute('aria-label','放大'+titles.get(key));
   $$('#reward-tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
 }
-const rewardCycle=slideshow($('#rewards'),$('#reward-play'),'结果轮播',6900,()=>setReward((rewardIndex+1)%rewards.length));
-rewards.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>{setReward(i);rewardCycle.restart()};$('#reward-tabs').append(b)});
+rewards.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>setReward(i);$('#reward-tabs').append(b)});
 setReward(0);
-$('#reward-open').onclick=()=>{const list=rewards.map(x=>x[0]);list[rewardIndex]=resultKey;showViewer(resultKey,list)};
-$('#draw-rules').onclick=()=>showViewer('rules',['rules','draw']);
-
-// Clockwise sector centres, measured from the fixed twelve-o'clock pointer in the artwork.
-const sectors=[['miss',5],['prize',1],['coupon',3],['coupon-five',3],['discount',2],['gift',0],['sample',1],['again',4]];
-let angle=0;
-function spin() {
-  if(spinning)return;
-  spinning=true;rewardCycle.hold(true);
-  const buttons=[$('#spin-wheel'),$('#spin-button'),$('#draw-demo'),$('#reward-play'),...$$('#reward-tabs button')];
-  buttons.forEach(b=>b.disabled=true);$('#spin-status').textContent='转盘转动中…';
-  const chosen=Math.floor(Math.random()*sectors.length),[prize,state]=sectors[chosen];
-  const target=(360-(chosen*45+22.5))%360;
-  const end=angle+360*4+(target-angle%360+360)%360;
-  const wheel=$('#wheel'),duration=reduced.matches?100:3600;
-  const animation=wheel.animate([{transform:'rotate('+angle+'deg)'},{transform:'rotate('+end+'deg)'}],{duration,easing:'cubic-bezier(.14,.67,.15,1)',fill:'forwards'});
-  animation.finished.then(()=>{
-    angle=end%360;wheel.style.transform='rotate('+angle+'deg)';animation.cancel();
-    setReward(state,prize);$('#spin-status').textContent='本次试抽 · '+titles.get(prize);
-    buttons.forEach(b=>b.disabled=false);spinning=false;rewardCycle.hold(false);
-  });
-}
-$('#spin-wheel').onclick=$('#spin-button').onclick=$('#draw-demo').onclick=spin;
+$('#reward-open').onclick=()=>showViewer(rewards[rewardIndex][0],rewards.map(r=>r[0]));
+$('#draw-open').onclick=()=>showViewer('draw',['draw','rules']);
 
 const port=$('#gallery-port'),track=$('#gallery-track'),allKeys=galleryItems.map(s=>s[0]);
 function galleryGroup(copy) {

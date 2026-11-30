@@ -9,9 +9,8 @@
   <link rel="stylesheet" href="style.css?v=shared-shell-20261123">
   <link rel="stylesheet" href="../../detail-shell.css?v=portfolio-review-3">
   <script defer src="../../demos/available.js?v=portfolio-review-3"></script>
-  <script defer src="../../demos/viewer.js?v=login-flow-1"></script>
-  <script defer src="../../detail-shell.js?v=portfolio-review-3"></script>
-  <script defer src="app.js?v=portfolio-fold-9"></script>
+  <script defer src="../../detail-shell.js?v=case-only-1"></script>
+  <script defer src="app.js?v=case-only-1"></script>
 
 <link rel="stylesheet" href="../../portfolio-nav.css?v=home-scroll-detail-nav-17">
 <script defer src="../../portfolio-nav.js?v=home-scroll-detail-nav-17" data-case></script>
@@ -101,7 +100,7 @@
           <div class="flow-screen-wrap"><button type="button" class="image-button flow-screen" data-flow-view aria-label="放大当前 PPT 流程设计"><img id="flow-image" src="assets/ppt-outline.png" width="1440" height="1041" loading="lazy" alt="PPT 大纲生成界面"></button></div>
           <div class="flow-description"><div><span class="flow-kicker" id="flow-kicker">内容先于样式</span><h3 id="flow-title">先看清结构，再进入制作。</h3></div><p id="flow-description">把主题、章节和内页组织为可检查的大纲，让用户在生成之前确认内容方向，减少结果完成后才发现结构不合适的情况。</p></div>
         </div>
-        <div class="split-insight"><span class="split-line" aria-hidden="true"></span><p><strong>对话 + 预览，同屏协作。</strong>生成与完成阶段采用左右分屏：左侧保留任务上下文，右侧呈现页面结果，让过程信息和产出内容各有位置。</p><button type="button" class="text-button" data-open-demo>体验完整流程</button></div>
+        <div class="split-insight"><span class="split-line" aria-hidden="true"></span><p><strong>对话 + 预览，同屏协作。</strong>生成与完成阶段采用左右分屏：左侧保留任务上下文，右侧呈现页面结果，让过程信息和产出内容各有位置。</p></div>
       </div>
     </section>
 
@@ -188,12 +187,6 @@
     <div class="viewer-controls"><button type="button" id="viewer-prev">上一张</button><span id="viewer-counter" aria-live="polite">1 / 18</span><a id="viewer-original" href="assets/home.png" target="_blank" rel="noopener noreferrer">查看原图</a><button type="button" id="viewer-next">下一张</button></div>
   </dialog>
 
-  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
-    <div class="dialog-header"><div><span class="dialog-label">流程演示 · 使用真实设计稿</span><h2 id="demo-title">一键 PPT · 确认大纲</h2></div><button type="button" class="close-button" data-close-dialog="demo-dialog" aria-label="关闭流程演示"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
-    <div class="demo-step-indicators" id="demo-step-indicators" aria-label="演示步骤"></div>
-    <div class="demo-stage"><img id="demo-image" src="assets/ppt-outline.png" alt="PPT 大纲确认设计"></div>
-    <div class="demo-bottom"><p id="demo-caption">先确认大纲，确定内容方向与章节结构。</p><div class="demo-controls"><button type="button" id="demo-prev" disabled>上一步</button><button type="button" id="demo-next" class="primary-control">下一步</button><button type="button" id="demo-restart" hidden>重新体验</button></div></div>
-  </dialog>
   <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
 <script>
 window.addEventListener('DOMContentLoaded', () => window.mountDetailShell({root:document.getElementById('work-detail'),projectId:'work',title:'恒智易 Work',backHref:'../../index.html#projects'}));

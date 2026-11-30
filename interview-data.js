@@ -34,19 +34,19 @@ const portfolioInterviewData = {
       "source": "作品集首页 · 联系我"
     },
     "video": {
-      "label": "体验恒智影 AI",
-      "url": "https://hengzhiying-ai-interactive.abcgajgwhb.chatgpt.site",
-      "source": "恒智影 AI · 在线体验"
+      "label": "查看恒智影 AI 案例",
+      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/#project/studio",
+      "source": "恒智影 AI · 项目详情"
     },
     "ez": {
-      "label": "体验 EZvend 补货",
-      "url": "https://ezvend-merchant-app-bingyan.abcgajgwhb.chatgpt.site",
-      "source": "EZvend · Merchant App"
+      "label": "查看 EZvend 案例",
+      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/#project/ezvend",
+      "source": "EZvend · 项目详情"
     },
     "life": {
-      "label": "体验恒生活",
-      "url": "https://hengshenghuo-app-demo.abcgajgwhb.chatgpt.site",
-      "source": "恒生活 · App 交互演示"
+      "label": "查看恒生活案例",
+      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/#project/life",
+      "source": "恒生活 · 项目详情"
     },
     "grabot": {
       "label": "访问 Grabot 官网",
@@ -215,8 +215,8 @@ const portfolioInterviewData = {
         "恒智影 AI",
         "恒生活"
       ],
-      "question": "有可以直接点的演示吗？",
-      "answer": "可以。想看 AI 创作，可以打开恒智影，试一次从输入需求到预览作品。想看 B 端流程，可以在 EZvend 选一台设备试补货。恒生活则适合看用户端怎样找服务、查订单。这些演示使用示例数据。",
+      "question": "哪些案例可以看到完整的设计流程？",
+      "answer": "恒智影 AI 展示从提交创作需求到预览成片的过程，EZvend 记录商户怎样盘点和补货，恒生活则展示用户怎样找服务、查订单。可以选一个案例细看。",
       "aliases": [
         "在线体验",
         "发个 demo",
@@ -507,7 +507,7 @@ const portfolioInterviewData = {
         "劲来电"
       ],
       "question": "你能用数据说明设计价值吗？",
-      "answer": "我能展示设计改变了哪一步。比如 EZvend 的两种补货方式，可以比较完成同一任务所用时间、库存修正次数和提交出错率。目前我能展示的是设计稿和演示流程。涉及真实效率或转化提升，我会先核对上线口径和统计周期，再给具体数字。",
+      "answer": "我能展示设计改变了哪一步。比如 EZvend 的两种补货方式，可以比较完成同一任务所用时间、库存修正次数和提交出错率。作品集里可以看到这两种补货流程的设计稿。涉及真实效率或转化提升，我会先核对上线口径和统计周期，再给具体数字。",
       "aliases": [
         "效率提高了多少",
         "有真实业务数据吗",
@@ -809,7 +809,7 @@ const portfolioInterviewData = {
         "恒智影 AI"
       ],
       "question": "AI 视频生成要等，怎么让用户知道现在该做什么？",
-      "answer": "我把恒智影的核心过程拆成输入创作需求、生成中、成片预览。提交以后先反馈已进入生成，再给一个明确的结果入口。打开演示可以从输入一路走到预览和重新生成，检查每个阶段的主操作是不是清楚。",
+      "answer": "我把恒智影的核心过程拆成输入创作需求、生成中、成片预览。提交以后先反馈已进入生成，再给一个明确的结果入口。在结果页，用户可以先预览成片，再决定是否重新生成。",
       "aliases": [
         "恒智影怎么处理等待",
         "视频生成流程是什么",
@@ -1002,7 +1002,7 @@ const portfolioInterviewData = {
         "恒生活"
       ],
       "question": "签到、领券和下单怎样连成一条用户能看懂的路？",
-      "answer": "我会沿着「领到什么、去哪儿找、怎么用」检查。恒生活里有签到领小橙币、领取优惠券和我的券包，用户刚领完，下一步最想确认的是权益有没有到账、在哪里再找到。演示里可以自己走一遍领取和查看的流程。",
+      "answer": "我会沿着「领到什么、去哪儿找、怎么用」检查。恒生活里有签到领小橙币、领取优惠券和我的券包，用户刚领完，下一步最想确认的是权益有没有到账、在哪里再找到。项目详情展示了领券反馈和券包入口。",
       "aliases": [
         "恒生活怎么领券",
         "签到后怎么找到奖励",
@@ -1362,7 +1362,7 @@ const portfolioInterviewData = {
     "project_context": "追问中出现“这个项目”时，优先匹配上轮项目。项目不明确时，请访客在相关作品中选择。",
     "design_file_intent": "原稿、Figma、设计稿地址优先匹配 Q005。可点击体验、在线演示、demo 优先匹配 Q006。",
     "fallback": {
-      "answer": "我可以先带你看代表作，也可以从一个具体项目聊起。你想了解我的设计过程、负责范围，还是想直接体验作品？",
+      "answer": "我可以先带你看代表作，也可以从一个具体项目聊起。你想了解我的设计过程、负责范围，还是想看看项目界面？",
       "follow_ups": [
         "Q001",
         "Q002",

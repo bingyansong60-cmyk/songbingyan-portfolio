@@ -252,13 +252,6 @@ function bindToolkit(collage){
       if(record?.status!=='已上线'||!projects.some(project=>project[0]===id))continue;
       const card=document.createElement('div');card.className='toolkit-project';cards.append(card);
       entry(card,record.name,standaloneDetails.get(id)||casePages[id]||'#project/'+id,record.platform,record.cover?.src);
-      const demo=window.portfolioDemoFiles?.[id];
-      if(demo?.url||demo?.entry){
-        const link=external(document.createElement('a'));
-        link.className='toolkit-demo';link.textContent='打开演示 ↗';
-        link.setAttribute('aria-label',record.name+' · 打开演示');
-        link.href=demo.url||'demos/'+demo.entry;card.append(link);
-      }
     }
     heading(sitesLabel);body.append(resources);
   }
@@ -427,8 +420,7 @@ function renderProjectLongform([id,title]){
     return '<div class="portfolio-case-panel">'+parts.join('')+'</div>';
   };
   const intro = introEnd > introStart ? `<section class="portfolio-intro" aria-label="项目介绍" style="aspect-ratio:1920 / ${introEnd-introStart}"><div class="portfolio-intro-canvas" style="height:${introEnd-introStart}px">${caseIntros[id].replace(/(<img\b[^>]*?) src=/g, '$1 data-src=')}</div></section>` : '';
-  const coverActions = '<div class="portfolio-cover-actions"></div>';
-  const content = intro ? artwork(0,introStart) + coverActions + intro + artwork(introEnd,end) : artwork(0,end);
+  const content = intro ? artwork(0,introStart) + intro + artwork(introEnd,end) : artwork(0,end);
   app.innerHTML = `<article class="portfolio-case" tabindex="0" aria-label="${title}">
     <div class="portfolio-case-paper">
       ${content}
