@@ -31,7 +31,7 @@ const categoryOrder = {
 function getPortfolioCatalog(platform) {
   const rows = new Map(projects.map(project => [project[0], project]));
   const homeIds = homeFeaturedProjects.map(([id]) => id);
-  const showHomeFirst = platform === '精选项目' || (platform === '全部项目' && !window.portfolioAccess?.isUnlocked());
+  const showHomeFirst = platform === '精选项目' || platform === '全部项目';
   const priority = showHomeFirst ? homeIds : categoryOrder[platform] || [];
   const order = new Set([...priority, ...categoryOrder.APP, ...catalogCovers.keys(), ...workOrder, ...archiveProjects.map(p => p[0]), ...rows.keys()]);
   return [...order].map(id => rows.get(id)).filter(Boolean);
@@ -123,7 +123,7 @@ function getPortfolioCover(project) {
   const id = project[0];
   const projectImage = {
     'figma-plugins':'cases/figma-plugins/cover.webp', 'figma-fonts':'cases/figma-fonts/cover.webp',
-    'oppo-powerbank':'cases/oppo-powerbank/assets/cover.enc.json', smartwatch:'cases/smartwatch/assets/cover.enc.json'
+    'oppo-powerbank':'cases/oppo-powerbank/assets/cover.webp', smartwatch:'cases/smartwatch/assets/cover.webp'
   }[id];
   if (projectImage) return projectImage;
   const featured = catalogCovers.get(id);
@@ -149,7 +149,8 @@ function mountProjectBrowser(frame, categoryRoute) {
       <div id="project-type-track" class="project-platforms" role="group" aria-label="项目类型" tabindex="-1"></div>
       <button class="platform-arrow prev" type="button" aria-label="向左浏览项目分类" aria-controls="project-type-track" hidden><span aria-hidden="true"></span></button>
       <button class="platform-arrow next" type="button" aria-label="向右浏览项目分类" aria-controls="project-type-track" hidden><span aria-hidden="true"></span></button>
-    </div><div class="project-topics" role="group" aria-label="业务类别"></div></div>
+    </div></div>
+    <div class="project-topics" role="group" aria-label="业务类别"></div>
     <div class="project-browser-grid"></div><p class="project-browser-empty" role="status" hidden>当前筛选下暂无项目</p>
     <p class="campaign-archive" hidden><a href="cases/operations/">查看活动设计原稿合集 ↗</a></p>
     <div class="project-browser-contact"><p>需要一位认真负责的设计师吗？<br>很高兴能为您提供帮助，期待与您聊聊！</p><a href="#contact">联系我</a></div>
@@ -213,8 +214,7 @@ function mountProjectBrowser(frame, categoryRoute) {
     for (const project of platformProjects) {
       const [id,title,,date] = project;
       if (projectTopic !== '所有类别' && !domains.get(id).includes(projectTopic)) continue;
-      const locked = window.portfolioAccess.locked(id);
-      const src = locked ? '' : getPortfolioCover(project);
+      const src = getPortfolioCover(project);
       const link = document.createElement('a');
       link.href = standaloneDetails.get(id) || '#project/'+id;
       link.className = 'project-browser-card';
@@ -229,20 +229,8 @@ function mountProjectBrowser(frame, categoryRoute) {
           image.srcset = cover[0] + ' ' + cover[1] + 'w, ' + cover[2] + ' ' + cover[3] + 'w';
         }
         image.decoding = 'async'; image.alt = '';
-        if (src.endsWith('.enc.json')) {
-          window.portfolioAccess.loadCover(id, src).then(url => { image.src = url; }).catch(() => {
-            art.textContent = title;
-            art.classList.add('project-type-cover');
-          });
-        } else image.src = src;
+        image.src = src;
         art.append(image);
-      } else if (locked) {
-        link.dataset.locked = '';
-        link.setAttribute('aria-label',title + '，输入密码解锁');
-        const status = document.createElement('span');
-        status.className = 'folio-lock';
-        status.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8.5" width="12" height="9" rx="2"/><path d="M6.5 8.5v-3a3.5 3.5 0 0 1 7 0v3"/></svg>解锁查看';
-        art.append(status);
       } else {
         art.classList.add('project-type-cover');
         art.textContent = title.split('｜')[0];
@@ -303,10 +291,5 @@ function mountProjectBrowser(frame, categoryRoute) {
   const observer = new ResizeObserver(updateArrows);
   observer.observe(track);
   observer.observe(track.lastElementChild);
-  const refreshAccess = () => changePlatform(projectPlatform);
-  window.addEventListener('portfolio:unlocked', refreshAccess);
-  return () => {
-    observer.disconnect();
-    window.removeEventListener('portfolio:unlocked', refreshAccess);
-  };
+  return () => observer.disconnect();
 }

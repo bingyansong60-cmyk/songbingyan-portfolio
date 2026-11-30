@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Star 2">
+<use xlink:href="#stroke0_0_31" fill="#00C8CD"/>
+<use xlink:href="#stroke0_0_31" fill="url(#paint0_linear_0_31)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_31" x1="7.48661e-08" y1="8.61093" x2="14" y2="5.38907" gradientUnits="userSpaceOnUse">
+<stop offset="0.0699" stop-color="#3186FF"/>
+<stop offset="0.4546" stop-color="#346BF1"/>
+<stop offset="0.882" stop-color="#4FA0FF"/>
+</linearGradient>
+<path id="stroke0_0_31" d="M6.5357 0.379001C6.63898 -0.126334 7.36101 -0.126333 7.4643 0.379001C8.09796 3.47923 10.5208 5.90204 13.621 6.5357C14.1263 6.63898 14.1263 7.36101 13.621 7.4643C10.5208 8.09796 8.09796 10.5208 7.4643 13.621C7.36101 14.1263 6.63898 14.1263 6.5357 13.621C5.90204 10.5208 3.47923 8.09796 0.379001 7.4643C-0.126334 7.36101 -0.126333 6.63898 0.379001 6.5357C3.47923 5.90204 5.90204 3.47923 6.5357 0.379001Z"/>
+</defs>
+</svg>

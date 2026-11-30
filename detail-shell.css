@@ -164,3 +164,45 @@ html:has(.detail-scroll-header) { scroll-padding-top: 68px; }
 @media (max-width: 600px) {
   .detail-shell-header.detail-scroll-header { padding-inline: 12px; column-gap: 6px; }
 }
+
+/* Project cover actions and closing title */
+.portfolio-cover-actions {
+  padding: clamp(16px, 2.2vw, 30px) clamp(16px, 3.6vw, 52px);
+  background: #fff;
+}
+.portfolio-cover-actions:empty { display: none; }
+.case-demo-launch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  width: 100%;
+  min-height: clamp(48px, 4.25vw, 60px);
+  box-sizing: border-box;
+  padding: 12px 20px;
+  border: 1px solid #dedfe2;
+  border-radius: 999px;
+  background: #fff;
+  color: #44474d;
+  text-decoration: none;
+  font: 500 clamp(14px, 1.15vw, 16px)/1.5 "PingFang SC","Microsoft YaHei",sans-serif;
+  cursor: pointer;
+  transition: background-color .16s, border-color .16s;
+}
+.case-demo-launch::before {
+  content: "";
+  width: 0; height: 0;
+  border-block: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+.case-demo-launch:hover { background: #f6f7f8; border-color: #c7cacf; }
+.case-demo-launch:focus-visible { outline: 2px solid #1783ff; outline-offset: 3px; }
+.portfolio-reading-thanks {
+  margin: 0;
+  padding: clamp(56px, 7vw, 104px) 16px clamp(32px, 4.2vw, 64px);
+  background: #fff;
+  color: #141619;
+  text-align: center;
+  font: 600 clamp(38px, 5.3vw, 76px)/1.15 "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing: -.035em;
+}

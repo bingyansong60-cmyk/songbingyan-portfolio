@@ -146,7 +146,6 @@ function mountHomeIntro(frame, featured) {
   function demoLink(project) {
     const demo = window.portfolioDemoFiles?.[project];
     if (!demo) return null;
-    if (window.portfolioAccess.locked(project)) return projectLink(project);
     const href = demo.url || (demo.entry && 'demos/' + demo.entry);
     return href ? {label: '体验' + demo.name, href} : null;
   }
@@ -226,9 +225,7 @@ function mountHomeIntro(frame, featured) {
     const project = id && projects.find(([key]) => key === id);
     const covers = {studio: 3, work: 4, ezvend: 5, life: 7};
     const cover = covers[id] ? 'assets/project-list/imgRectangle' + covers[id] + '.webp' : workbookProjects[id]?.cover?.src;
-    if (project && window.portfolioAccess.locked(id)) {
-      link.textContent = project[1] + ' · 解锁查看';
-    } else if (project && cover) {
+    if (project && cover) {
       link.className = 'intro-case-card';
       const art = el('img');
       art.src = cover;
@@ -264,7 +261,7 @@ function mountHomeIntro(frame, featured) {
         const row = el('li');
         const link = el('a', '', name);
         link.href = '#project/' + id;
-        row.append(link, el('p', '', window.portfolioAccess.locked(id) ? '解锁查看' : note.answer));
+        row.append(link, el('p', '', note.answer));
         list.append(row);
       }
       details.append(list);
@@ -324,7 +321,6 @@ function mountHomeIntro(frame, featured) {
     openChat();
     pinned = true;
     message('sent', question);
-
     const reply = message('received', '');
     const dots = el('span', 'intro-typing');
     dots.setAttribute('aria-hidden', 'true');

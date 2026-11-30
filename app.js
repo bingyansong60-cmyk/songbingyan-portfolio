@@ -131,47 +131,6 @@ async function copyContact(label, value) {
   notify(label + '已复制');
 }
 
-function mountContactPage(){
-  node('141:385').textContent = '个人简历与联系方式';
-  const pdf = portfolioInterviewData.actions.resume.url;
-  const pageCount = 3;
-  const card = node('141:392');
-  node('190:15125').textContent = '预览简历';
-  const link = document.createElement('a');
-  link.className = 'contact-resume-link';
-  link.href = pdf;
-  link.setAttribute('aria-label', `预览个人简历，共 ${pageCount} 页`);
-  link.setAttribute('aria-haspopup', 'dialog');
-  card.append(link);
-  const dialog = document.createElement('dialog');
-  dialog.className = 'resume-preview';
-  dialog.setAttribute('aria-labelledby', 'resume-preview-title');
-  dialog.innerHTML = `<header>
-    <h2 id="resume-preview-title">个人简历</h2>
-    <a href="${pdf}" download="宋冰艳-个人简历.pdf">下载 PDF</a>
-    <form method="dialog"><button type="submit" aria-label="关闭简历预览" autofocus>关闭</button></form>
-  </header><div class="resume-preview-pages" tabindex="0" aria-label="简历正文"></div>`;
-  app.append(dialog);
-  const pages = dialog.querySelector('.resume-preview-pages');
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || typeof dialog.showModal !== 'function') return;
-    event.preventDefault();
-    if (!pages.childElementCount) {
-      for (let page = 1; page <= pageCount; page++) {
-        const image = new Image(1600, 2263);
-        image.alt = `宋冰艳个人简历，第 ${page} 页，共 ${pageCount} 页`;
-        image.src = `assets/resume-${page}.webp?v=2036afbd921d`;
-        pages.append(image);
-      }
-    }
-    dialog.showModal();
-    pages.scrollTop = 0;
-  });
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-}
-
 function setupContactMethods() {
   const methods = node('190:15123');
   const icon = node('141:393');
@@ -217,12 +176,12 @@ function bindNavigation(page){
   });
   const ids={'292:1854':'contact','612:13649':'resume','292:1861':'projects','614:16774':'contact','614:16782':'contact','614:16789':'contact','644:13607':'projects'};
   Object.entries(ids).forEach(([id,key])=>go(node(id),key));
-  if (page === 'contact') mountContactPage();
+  go(node('190:15124'),'resume');
   for (const [id, label, value] of [
-    ['692:14830', '邮箱', portfolioContact.email],
-    ['692:14828', '微信号', portfolioContact.wechat],
-    ['330:47684', '微信号', portfolioContact.wechat],
-    ['330:47676', '电话', '15701242481']
+    ['692:14830', '邮箱', 'Sliu6de@163.com'],
+    ['330:47676', '电话', '15701242481'],
+    ['692:14828', '微信号', 'S1570124'],
+    ['330:47684', '微信号', 'S1570124']
   ]) {
     const button = node(id);
     if (!button) continue;
@@ -292,9 +251,9 @@ function bindToolkit(collage){
       const record=workbookProjects[id];
       if(record?.status!=='已上线'||!projects.some(project=>project[0]===id))continue;
       const card=document.createElement('div');card.className='toolkit-project';cards.append(card);
-      entry(card,record.name,standaloneDetails.get(id)||casePages[id]||'#project/'+id,record.platform,window.portfolioAccess.locked(id) ? '' : record.cover?.src);
+      entry(card,record.name,standaloneDetails.get(id)||casePages[id]||'#project/'+id,record.platform,record.cover?.src);
       const demo=window.portfolioDemoFiles?.[id];
-      if(!window.portfolioAccess.locked(id) && (demo?.url||demo?.entry)){
+      if(demo?.url||demo?.entry){
         const link=external(document.createElement('a'));
         link.className='toolkit-demo';link.textContent='打开演示 ↗';
         link.setAttribute('aria-label',record.name+' · 打开演示');
@@ -468,10 +427,12 @@ function renderProjectLongform([id,title]){
     return '<div class="portfolio-case-panel">'+parts.join('')+'</div>';
   };
   const intro = introEnd > introStart ? `<section class="portfolio-intro" aria-label="项目介绍" style="aspect-ratio:1920 / ${introEnd-introStart}"><div class="portfolio-intro-canvas" style="height:${introEnd-introStart}px">${caseIntros[id].replace(/(<img\b[^>]*?) src=/g, '$1 data-src=')}</div></section>` : '';
-  const content = intro ? artwork(0,introStart) + intro + artwork(introEnd,end) : artwork(0,end);
+  const coverActions = '<div class="portfolio-cover-actions"></div>';
+  const content = intro ? artwork(0,introStart) + coverActions + intro + artwork(introEnd,end) : artwork(0,end);
   app.innerHTML = `<article class="portfolio-case" tabindex="0" aria-label="${title}">
     <div class="portfolio-case-paper">
       ${content}
+      ${id === 'ai3' ? '<h2 class="portfolio-reading-thanks">感谢阅读！</h2>' : ''}
       <nav class="portfolio-neighbors" aria-label="浏览其他项目">${neighbor(-1,'上一个项目')}${neighbor(1,'下一个项目')}</nav>
     ${portfolioFooterHtml}
     </div>
@@ -507,7 +468,7 @@ function render(){
   cleanProjectFilters = null;
   window.cleanupDetailShell?.();
   const [page,id]=(location.hash.slice(1)||'home').split('/');
-  if (page === 'resume') { location.replace(portfolioInterviewData.actions.resume.url); return; }
+  if(page==='resume'){location.replace(portfolioInterviewData.actions.resume.url);return;}
   if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':location.hash || '#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
   const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
@@ -520,7 +481,7 @@ function render(){
   bindNavigation(page);
   if (key === "about") {
     const greeting=node("330:47576")?.querySelector("p");
-    if(greeting){greeting.classList.add("about-hello");greeting.innerHTML='<span>你好👋 我是宋冰艳</span>';}
+    if(greeting) greeting.classList.add('about-hello');
   }
   if (key === "contact") setupContactMethods();
   if(key==='home'){
@@ -594,18 +555,6 @@ function render(){
 let routeVersion = 0;
 async function route(){
   const version = ++routeVersion;
-  const [targetPage,targetId] = location.hash.slice(1).split('/');
-  await window.portfolioAccess.ready;
-  if (version !== routeVersion) return;
-  const knownProject = targetPage === 'project' && (standaloneDetails.has(targetId) || projects.some(([id]) => id === targetId));
-  if (knownProject && window.portfolioAccess.locked(targetId)) {
-    const accepted = await window.portfolioAccess.ask();
-    if (version !== routeVersion) return;
-    if (!accepted) {
-      location.replace(projectListReturn.startsWith('#projects') ? projectListReturn : '#projects/all');
-      return;
-    }
-  }
   try {
     await preparePageAssets(location.hash);
   } catch {

@@ -10,7 +10,17 @@ window.portfolioDemoFiles = {
   "ai3": {
     "name": "恒智易 AI",
     "screen": "ai3.screen.html",
-    "entry": "ai3.html"
+    "entry": "ai3.html",
+    "stores": {
+      "apple": {
+        "name": "App Store",
+        "url": "https://apps.apple.com/cn/app/id6757727980"
+      },
+      "android": {
+        "name": "应用宝",
+        "url": "https://sj.qq.com/appdetail/com.hc.intelli_easy"
+      }
+    }
   },
   "studio": {
     "name": "恒智影 AI",
@@ -20,11 +30,31 @@ window.portfolioDemoFiles = {
   },
   "ezvend": {
     "name": "EZvend App",
-    "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/ezvend/"
+    "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/ezvend/",
+    "stores": {
+      "apple": {
+        "name": "App Store",
+        "url": "https://apps.apple.com/us/app/ezvend/id6756611976"
+      },
+      "android": {
+        "name": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=uni.app.UNI43B7B2E"
+      }
+    }
   },
   "life": {
     "name": "恒生活 App",
-    "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/hengshenghuo/"
+    "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/hengshenghuo/",
+    "stores": {
+      "apple": {
+        "name": "App Store",
+        "url": "https://apps.apple.com/cn/app/id1619082404"
+      },
+      "android": {
+        "name": "小米应用商店",
+        "url": "https://app.mi.com/details?id=com.hshenghuo.shop"
+      }
+    }
   },
   "work": {
     "name": "恒智易 Work",
@@ -32,5 +62,55 @@ window.portfolioDemoFiles = {
     "entry": "work.html",
     "web": true,
     "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/work/"
+  }
+};
+window.portfolioAppStores = {
+  "ai3": {
+    "apple": {
+      "name": "App Store",
+      "url": "https://apps.apple.com/cn/app/id6757727980"
+    },
+    "android": {
+      "name": "应用宝",
+      "url": "https://sj.qq.com/appdetail/com.hc.intelli_easy"
+    }
+  },
+  "ezvend": {
+    "apple": {
+      "name": "App Store",
+      "url": "https://apps.apple.com/us/app/ezvend/id6756611976"
+    },
+    "android": {
+      "name": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=uni.app.UNI43B7B2E"
+    }
+  },
+  "life": {
+    "apple": {
+      "name": "App Store",
+      "url": "https://apps.apple.com/cn/app/id1619082404"
+    },
+    "android": {
+      "name": "小米应用商店",
+      "url": "https://app.mi.com/details?id=com.hshenghuo.shop"
+    }
+  },
+  "merchant": {
+    "apple": {
+      "name": "App Store",
+      "url": "https://apps.apple.com/cn/app/id1607054023"
+    }
+  },
+  "channel": {
+    "apple": {
+      "name": "App Store",
+      "url": "https://apps.apple.com/cn/app/id1499321354"
+    }
+  },
+  "loan": {
+    "android": {
+      "name": "应用宝",
+      "url": "https://sj.qq.com/appdetail/com.puhui.hyj"
+    }
   }
 };

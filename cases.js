@@ -263,6 +263,814 @@ const caseStudies = {
       "title": "用明确状态解释设备行为",
       "body": "请开门、解锁失败与历史订单支付失败分别覆盖正常步骤和失败反馈。案例通过这些实际状态分析用户如何理解设备当前情况。"
     }
+  },
+  "ai": {
+    "angle": "把 AI 能力转化为用户可以直接开始的任务",
+    "problem": "基于人工智能技术的智能对话与内容生成平台，支持文本、图像、音频、视频等指令输入，可生成图片、表格、PPT、文本等内容，并支持个性化智能体创建。",
+    "audience": "个人用户、内容创作者与日常办公人群",
+    "decisions": [
+      {
+        "title": "场景化提问",
+        "body": "首页用示例问题连接文案、图片和专业咨询，让用户从具体任务开始表达需求。"
+      },
+      {
+        "title": "统一输入区",
+        "body": "把文本、语音与附件放进同一输入区域，通过操作状态区分表达方式，减少切换入口的学习成本。"
+      },
+      {
+        "title": "历史会话衔接",
+        "body": "侧边栏集中管理已有会话，新对话与历史记录分开呈现，支持用户重新进入未完成的任务。"
+      }
+    ],
+    "scope": "首页提问、会话管理、智能体选择、输入与生成状态、手机及 iPad 布局",
+    "flow": [
+      "首页",
+      "提出问题",
+      "思考与生成",
+      "继续追问",
+      "历史会话"
+    ],
+    "evidence": "Figma 现有首页、侧边栏和智能体界面；用户反馈与规范画板",
+    "aiStatus": "已记录流程",
+    "ai": "基于现有界面，让 GPT 辅助整理规范内容，Codex 输出设计变量、对话状态与可编辑规范，再人工核对细节。",
+    "verify": "检查首次提问成功率、历史记录查找路径与生成状态理解情况。",
+    "screenNote": {
+      "title": "输入方式如何被理解",
+      "body": "已读取的界面包含语音入口、生成中输入框和上翻历史后的复位箭头。它们分别处理表达方式、生成反馈和长对话定位，能支持对话连续性的具体讨论。"
+    }
+  },
+  "haieasy": {
+    "angle": "把中文 AI 产品能力转化为海外可理解的界面",
+    "problem": "\nHaieasy 是面向海外市场的 AI 助手，结合智能对话与 AI 硬件，服务日常问答及办公记录场景。基于中文版核心能力，精简功能结构，推出英文、印尼语版本。",
+    "audience": "海外 AI 助手与会议记录用户",
+    "decisions": [
+      {
+        "title": "本地化功能名称",
+        "body": "围绕录音、问答与记录等任务命名，避免只翻译技术术语。"
+      },
+      {
+        "title": "预留文案弹性",
+        "body": "以长文本检查按钮、卡片与导航容器，降低多语言页面断行失控的可能。"
+      },
+      {
+        "title": "延续多端结构",
+        "body": "手机与 iPad 共享任务逻辑，同时根据宽度调整信息密度。"
+      }
+    ],
+    "scope": "英文及印尼语界面、多端布局和文案适配",
+    "flow": [
+      "选择能力",
+      "输入或录音",
+      "生成记录",
+      "查看内容"
+    ],
+    "evidence": "海外版与多语言适配资料",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 产生多语言草稿与长文本测试样本，再结合产品术语人工复核表达和界面长度。",
+    "verify": "检查语言切换后布局、术语一致性与录音状态可理解性。"
+  },
+  "loan": {
+    "angle": "在消费金融产品中组织生活服务入口",
+    "problem": "恒生活借款是一款面向个人用户的消费金融产品。为丰富平台服务场景与用户体验，产品在金融服务之外整合智能零售、生活消费、汽车服务及本地生活等业务，打造多元化的生活服务入口。\n\n恒生活板块承担生活服务展示与业务连接的重要作用，需要在有限的移动端空间内组织多类业务入口，平衡信息层级、视觉统一性与用户操作效率，建立清晰、便捷的服务体验。",
+    "audience": "使用生活服务的 App 用户",
+    "decisions": [
+      {
+        "title": "生活服务的入口组织",
+        "body": "个人负责范围为恒生活业务板块。根据服务属性组织首页入口、金刚区和内容层级，帮助用户发现并进入所需服务。"
+      },
+      {
+        "title": "多内容区域的布局",
+        "body": "结合业务卡片、营销展示与附近服务安排页面节奏，核对滚动、分类切换和导航入口之间的关系。"
+      },
+      {
+        "title": "图标与卡片的规范统一",
+        "body": "统一生活服务板块的图标、字体、间距和组件样式，完善不同内容状态的反馈，并与产品研发核对交付。"
+      }
+    ],
+    "scope": "恒生活版块内的生活服务界面",
+    "flow": [
+      "进入生活版块",
+      "选择服务",
+      "浏览内容",
+      "完成操作"
+    ],
+    "evidence": "现有用户端定位与服务模块资料",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助梳理不同业务的入口名称和提示语，人工检查是否容易产生业务误解。",
+    "verify": "检查模块切换、订单定位和返回原页面的体验。",
+    "screenNote": {
+      "title": "首页与滑动后的信息层级",
+      "body": "现有页面同时展示首页内容与滑动后样式，设计分析可以对照内容密度、入口优先级与浏览连续性。"
+    }
+  },
+  "cabinet": {
+    "angle": "把线下货柜操作和线上交易状态连接起来",
+    "problem": "恒生活依托物联网与智能零售技术，构建线上线下融合的便捷消费服务体系。智能货柜小程序作为连接用户与线下设备的重要入口，围绕扫码开柜、商品选购、自动结算及订单管理等核心场景，为用户提供高效、便捷的自助购物体验。",
+    "audience": "线下货柜购物用户",
+    "decisions": [
+      {
+        "title": "突出设备身份",
+        "body": "扫码后确认设备信息，为后续购买和售后保留上下文。"
+      },
+      {
+        "title": "以状态解释交易",
+        "body": "选购、结算与订单记录分层呈现，避免用户将设备动作和付款状态混淆。"
+      },
+      {
+        "title": "提供订单回溯",
+        "body": "完成购物后仍能找到对应交易，方便核对商品与处理问题。"
+      }
+    ],
+    "scope": "商品选购、自动结算与订单管理",
+    "flow": [
+      "扫码",
+      "确认设备",
+      "选购",
+      "结算",
+      "订单"
+    ],
+    "evidence": "项目表中的小程序定位与模块",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助整理扫码失败、结算中和订单异常等场景的提示语草案，再按设备规则确认。",
+    "verify": "核对设备识别、结算反馈和售后入口。",
+    "screenNote": {
+      "title": "扫码入口与商品列表相互承接",
+      "body": "扫码入口说明线下操作起点，商品列表承接后续选择。两张界面的信息衔接影响用户是否理解当前购物场景。"
+    }
+  },
+  "charging": {
+    "angle": "把扫码启动后的充电进度讲清楚",
+    "problem": "劲来电是恒生活旗下的智能充电服务品牌，业务覆盖两轮电动车与新能源汽车充电场景。平台以智能充电终端为基础，通过小程序连接线下设备与线上服务，围绕设备查找、扫码启动、充电状态查看及费用结算等核心环节，为用户提供便捷、透明的充电服务体验。",
+    "audience": "电动车与汽车充电用户",
+    "decisions": [
+      {
+        "title": "明确设备与端口",
+        "body": "在启动前确认选择对象，降低场地内多设备带来的混淆。"
+      },
+      {
+        "title": "分离启动与进行中",
+        "body": "用明确状态区分操作提交和设备实际充电反馈。"
+      },
+      {
+        "title": "衔接费用与结束",
+        "body": "把时长、费用和结束操作组织在同一任务语境中。"
+      }
+    ],
+    "scope": "设备查找、扫码启动、状态与费用结算",
+    "flow": [
+      "找设备",
+      "扫码",
+      "启动",
+      "查看状态",
+      "结算"
+    ],
+    "evidence": "现有充电服务小程序介绍",
+    "aiStatus": "可继续应用的方法",
+    "ai": "让 AI 辅助整理启动失败、连接中断和费用提示文案，人工核对计费逻辑。",
+    "verify": "核对端口身份、启动反馈和结束充电确认。"
+  },
+  "arcade": {
+    "angle": "让扫码后的设备玩法和购买路径更容易理解",
+    "problem": "恒生活围绕智能终端拓展本地生活服务，业务涉及智能零售、游艺与潮玩等场景。小橙游艺作为连接线下游艺设备的小程序，承接抓娃娃机、扭蛋机、夹卡机及泡泡车等设备的购买与使用服务。面对不同设备的计费方式和操作差异，项目需要清晰呈现设备、套餐与金币信息，串联扫码、购买、启动及售后流程，为用户提供便捷、易理解的游艺体验。",
+    "audience": "线下游艺用户",
+    "decisions": [
+      {
+        "title": "设备信息与玩法对应",
+        "body": "展示当前设备与可用服务，减少扫码后对玩法的猜测。"
+      },
+      {
+        "title": "说明购买内容",
+        "body": "将次数、权益和价格放在相关位置，帮助用户理解购买对象。"
+      },
+      {
+        "title": "连接设备使用",
+        "body": "支付后明确下一步，让线上订单能回到线下操作。"
+      }
+    ],
+    "scope": "设备服务入口、购买与使用页面",
+    "flow": [
+      "扫码",
+      "了解玩法",
+      "选择服务",
+      "购买",
+      "使用"
+    ],
+    "evidence": "小橙游艺与潮玩服务项目资料",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助归纳不同设备的规则表达，再按真实玩法校对术语与提示。",
+    "verify": "核对购买内容、次数变化和设备启动反馈。",
+    "screenNote": {
+      "title": "同一平台承接不同设备玩法",
+      "body": "抓娃娃与扭蛋机界面对应不同的设备服务。信息结构需要让用户先认出当前设备，再理解商品或次数的购买方式。"
+    }
+  },
+  "box": {
+    "angle": "把潮玩展示和扫码交易连成完整路径",
+    "problem": "奇点BOX是恒生活布局潮玩文创自助零售的品牌，涉及盲盒、手办、挂件等商品。作品集可以在此背景下，聚焦你负责的扫码交易与售后界面，而不是泛泛介绍潮玩市场。新浪财经",
+    "audience": "线下潮玩购买者",
+    "decisions": [
+      {
+        "title": "保留商品展示焦点",
+        "body": "用商品图与名称组织选择，同时把价格和购买入口放在清晰层级。"
+      },
+      {
+        "title": "明确扫码交易步骤",
+        "body": "连接设备与商品，避免用户在支付前失去购买对象。"
+      },
+      {
+        "title": "完成后可追溯",
+        "body": "将出货反馈与售后入口衔接到订单记录。"
+      }
+    ],
+    "scope": "盲盒扫码购买、交易反馈与售后流程",
+    "flow": [
+      "扫码",
+      "选商品",
+      "支付",
+      "出货反馈",
+      "售后"
+    ],
+    "evidence": "奇点 BOX 项目简介与封面",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助列举支付和出货的状态组合，人工确认设备实际支持的状态。",
+    "verify": "核对支付成功但出货未完成时的信息表达。"
+  },
+  "box-saas": {
+    "angle": "在品牌展示与业务配套之间建立一致体验",
+    "problem": "奇点BOX围绕潮玩、IP衍生品与文创商品拓展线下自助零售场景。本项暂按品牌配套小程序定位，承接品牌展示与消费服务；是否涉及商家管理、多租户配置等SaaS能力，需以独立设计稿确认。",
+    "audience": "潮玩消费者及品牌服务使用者",
+    "decisions": [
+      {
+        "title": "建立品牌识别",
+        "body": "统一商品展示与品牌入口的视觉表达。"
+      },
+      {
+        "title": "按消费任务组织信息",
+        "body": "围绕浏览、选择和后续服务展开，减少品牌内容对操作的干扰。"
+      },
+      {
+        "title": "保留扩展空间",
+        "body": "用稳定页面结构承接新增商品和服务内容。"
+      }
+    ],
+    "scope": "品牌展示与消费服务小程序界面",
+    "flow": [
+      "了解品牌",
+      "浏览内容",
+      "选择服务"
+    ],
+    "evidence": "品牌服务及 SaaS 配套的现有项目说明",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助归类商品和服务命名，再人工统一页面术语。",
+    "verify": "检查品牌入口、商品信息和线下服务之间的对应关系。"
+  },
+  "pinball": {
+    "angle": "让买珠、储珠和积分兑换各有清楚的含义",
+    "problem": "面向线下弹珠游艺场景，连接实体设备与会员账户，提供买珠、储值、存取珠、积分及团购核销等服务。产品需要同时解释用户资产与设备操作，让游玩前、中、后的服务连续衔接。",
+    "audience": "弹珠机游艺会员",
+    "decisions": [
+      {
+        "title": "区分资产类型",
+        "body": "珠数与积分分别展示，让余额含义和使用范围明确。"
+      },
+      {
+        "title": "交易后给出反馈",
+        "body": "买珠和兑换完成后提示资产变化，方便用户核对。"
+      },
+      {
+        "title": "衔接实体设备",
+        "body": "设备操作与会员账户关联，明确本次使用的对象。"
+      }
+    ],
+    "scope": "买珠、储珠与积分兑换页面",
+    "flow": [
+      "进入设备",
+      "买珠",
+      "游玩",
+      "储珠或兑换"
+    ],
+    "evidence": "弹珠机项目表模块说明",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助整理资产变化示例，人工验证单位、金额和兑换规则。",
+    "verify": "核对余额变化、重复提交与设备使用提示。"
+  },
+  "ai-web": {
+    "angle": "让网页创作工作台承接输入和结果编辑",
+    "problem": "Web 创作涉及持续输入和结果查看，界面需要充分利用桌面宽度并保留操作上下文。",
+    "audience": "网页端内容创作用户",
+    "decisions": [
+      {
+        "title": "输入与结果分区",
+        "body": "让用户可以对照指令查看产物，避免来回滚动寻找上下文。"
+      },
+      {
+        "title": "围绕编辑组织动作",
+        "body": "将生成后可能继续调整的内容放在结果区域附近。"
+      },
+      {
+        "title": "统一状态表达",
+        "body": "让等待、失败和可编辑状态有不同的视觉反馈。"
+      }
+    ],
+    "scope": "Web 工作台的信息组织与界面方向",
+    "flow": [
+      "描述任务",
+      "生成内容",
+      "预览",
+      "继续调整"
+    ],
+    "evidence": "项目表中的网页创作工作台定位，范围待确认",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助列出创作结果类型与编辑动作，确认范围后再转化为界面组件。",
+    "verify": "优先确认功能范围，再验证输入、预览和编辑是否衔接。"
+  },
+  "retail": {
+    "angle": "在实体设备上建立无需培训的购买引导",
+    "problem": "面向线下弹簧售货设备的自助购物场景，大屏同时承担待机宣传、商品展示、操作引导和出货反馈。项目需要连接屏幕操作与设备实际动作，并明确售罄、货道异常及出货失败等状态。",
+    "audience": "线下自助购物用户",
+    "decisions": [
+      {
+        "title": "待机与操作分开",
+        "body": "宣传画面需要可退出并明确进入购买的方式。"
+      },
+      {
+        "title": "操作反馈对应设备",
+        "body": "购买、出货与完成状态分别呈现，让用户理解等待原因。"
+      },
+      {
+        "title": "异常可继续处理",
+        "body": "在失货或设备问题发生时，提供可理解的后续处理方向。"
+      }
+    ],
+    "scope": "待机宣传、操作引导、选购和出货反馈",
+    "flow": [
+      "待机",
+      "选购",
+      "支付",
+      "出货",
+      "完成"
+    ],
+    "evidence": "智能零售终端项目简介",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助整理设备交易状态矩阵，人工对照终端接口和真实反馈确认。",
+    "verify": "核对触控区域、远距离可读性和异常处理提示。"
+  },
+  "wine": {
+    "angle": "在一块屏幕里区分购买与领取两种任务",
+    "problem": "面向瓶装酒品的自助零售场景，设备大屏提供商品浏览、购买入口、活动参与与领取，并承接骑手取货码操作。项目需要在同一屏幕内区分消费者购买和骑手取货两类任务。",
+    "audience": "酒柜购买与取货用户",
+    "decisions": [
+      {
+        "title": "区分任务入口",
+        "body": "购买与取货码领取分别引导，减少进入错误流程。"
+      },
+      {
+        "title": "统一商品信息",
+        "body": "商品图、名称与购买信息按一致结构呈现。"
+      },
+      {
+        "title": "给出领取反馈",
+        "body": "取货提交与设备实际执行分别反馈，帮助用户理解当前进度。"
+      }
+    ],
+    "scope": "商品浏览、购买与凭码取货界面",
+    "flow": [
+      "选择购买或取货",
+      "选商品或输码",
+      "设备执行",
+      "完成"
+    ],
+    "evidence": "酒柜现有功能说明",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助梳理无效取货码、等待取货和设备异常文案，人工校对业务规则。",
+    "verify": "核对任务分流、取货码反馈和设备等待提示。"
+  },
+  "vertical": {
+    "angle": "把竖屏空间分配给商品与交易反馈",
+    "problem": "围绕奇点BOX潮玩零售设备，项目覆盖商品展示、购物车、扫码支付和多商品出货。不同版本与屏幕形态需要重新安排商品及操作区域，同时保持交易规则和异常反馈的一致性。",
+    "audience": "潮玩自助购买用户",
+    "decisions": [
+      {
+        "title": "突出商品主视觉",
+        "body": "让商品图承担识别任务，名称和价格紧随其后。"
+      },
+      {
+        "title": "控制交易区密度",
+        "body": "购物车与支付信息按操作阶段展开，避免首屏堆叠。"
+      },
+      {
+        "title": "保持尺寸间一致性",
+        "body": "不同竖屏采用相同的信息优先级，并检查触控区域。"
+      }
+    ],
+    "scope": "商品展示、购物车、扫码支付和出货状态",
+    "flow": [
+      "浏览",
+      "加入购物车",
+      "扫码支付",
+      "出货"
+    ],
+    "evidence": "盲盒竖屏的多尺寸及版本升级说明",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助生成多长度商品名和不同购物车数量，用于检验布局边界。",
+    "verify": "检查长名称、多个商品和支付状态下的可读性。"
+  },
+  "charge-h5": {
+    "angle": "把场地、设备与经营数据放进商家日常任务",
+    "problem": "劲来电是恒生活的智能充电业务品牌，覆盖两轮车和汽车充电场景。商家运营H5面向运营商及场站管理人员，集中承接场地设备、计费策略、收款认证、购卡管理和经营统计等工作。",
+    "audience": "充电场地运营人员",
+    "decisions": [
+      {
+        "title": "按管理对象分层",
+        "body": "先定位场地与设备，再查看具体计费和运营信息。"
+      },
+      {
+        "title": "数据连接业务动作",
+        "body": "让经营统计能对应到场地、设备或交易记录。"
+      },
+      {
+        "title": "配置前确认范围",
+        "body": "计费调整需要提示作用对象，防止误改其他设备。"
+      }
+    ],
+    "scope": "场地设备、计费策略、购卡与经营统计",
+    "flow": [
+      "选择场地",
+      "管理设备",
+      "配置计费",
+      "查看经营数据"
+    ],
+    "evidence": "充电商家 H5 项目表说明",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助整理配置项和表单校验草案，人工检查计费口径和作用范围。",
+    "verify": "核对统计口径、筛选条件及配置影响范围。"
+  },
+  "arcade-h5": {
+    "angle": "把多设备运营问题定位到可处理的对象",
+    "problem": "根据项目表，本项目面向线下游艺设备的商家和运营人员，通过移动H5承接场地、设备、订单及经营查看等管理任务。与同系列充电运营工具共用文件，但游艺专属功能仍需单独定位。",
+    "audience": "游艺商家与运营人员",
+    "decisions": [
+      {
+        "title": "用场地收拢设备",
+        "body": "将设备信息与所在场地关联，降低多设备查找成本。"
+      },
+      {
+        "title": "把状态作为查找线索",
+        "body": "设备与订单状态需要一致命名，便于筛选和判断。"
+      },
+      {
+        "title": "经营信息可下钻",
+        "body": "统计应能回到具体记录，帮助运营核对数据。"
+      }
+    ],
+    "scope": "场地、设备、订单及经营数据管理",
+    "flow": [
+      "查看概况",
+      "筛选设备",
+      "定位订单",
+      "查看经营记录"
+    ],
+    "evidence": "游艺商家端 H5 项目定位",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助列举不同设备规模的内容样本，人工验证列表与筛选结构。",
+    "verify": "检查多设备情况下的定位效率与订单状态一致性。",
+    "screenNote": {
+      "title": "设备管理连接交易记录",
+      "body": "设备管理与购币订单页面分别承接设备定位和交易核对，便于展示面向商家的管理逻辑。"
+    }
+  },
+  "drama": {
+    "angle": "让用户从发现短剧自然进入连续观看",
+    "problem": "恒生活App内的短剧内容模块，提供剧场浏览、分类推荐、搜索、播放、选集和继续观看等功能。本项目围绕内容发现与连续观看，组织用户从找剧到看剧、再到返回续看的体验。",
+    "audience": "App 内短剧观看用户",
+    "decisions": [
+      {
+        "title": "发现与续看分层",
+        "body": "将新内容探索和继续观看分别处理，减少回找已看内容的成本。"
+      },
+      {
+        "title": "明确集数状态",
+        "body": "播放内容与当前集数需要一致，帮助用户理解进度。"
+      },
+      {
+        "title": "保留回访入口",
+        "body": "收藏和历史记录为后续回访提供路径。"
+      }
+    ],
+    "scope": "发现、分类、搜索、收藏和继续观看",
+    "flow": [
+      "发现短剧",
+      "进入播放",
+      "选择剧集",
+      "收藏或续看"
+    ],
+    "evidence": "短剧 H5 与历史、点赞、收藏空页资料",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助整理空状态和播放异常提示，再按真实播放逻辑校对。",
+    "verify": "检查返回列表、续看进度和无收藏状态。"
+  },
+  "book": {
+    "angle": "让阅读从选书到续读保持连续",
+    "problem": "恒生活App内的小说阅读模块，围绕书城、搜索、作品详情、目录、阅读及书架提供服务。项目需要兼顾选书效率、正文阅读与阅读进度延续，形成发现、保存和继续阅读的路径。",
+    "audience": "移动端数字阅读用户",
+    "decisions": [
+      {
+        "title": "区分找书与阅读",
+        "body": "书城、搜索和书架承担不同目的，入口命名保持稳定。"
+      },
+      {
+        "title": "作品详情支持判断",
+        "body": "书名、内容简介和开始阅读动作形成清晰顺序。"
+      },
+      {
+        "title": "保存阅读上下文",
+        "body": "阅读进度和书架连接，减少重复查找。"
+      }
+    ],
+    "scope": "书城、搜索、详情、书架与阅读进度",
+    "flow": [
+      "找书",
+      "了解作品",
+      "阅读",
+      "加入书架",
+      "续读"
+    ],
+    "evidence": "小说 H5 项目说明",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助生成长短书名和简介测试样本，验证文字溢出与阅读层级。",
+    "verify": "检查长章节、阅读返回和进度延续。"
+  },
+  "auto": {
+    "angle": "让车型比较转化为带着意向的询价",
+    "problem": "面向有选车需求的用户，通过车型浏览、品牌及级别筛选、参数查看和询价表单承接购车意向，再由客户经理提供报价服务。项目核心是车型信息与咨询衔接，而非在线完成整车交易。",
+    "audience": "汽车浏览与询价用户",
+    "decisions": [
+      {
+        "title": "筛选缩小范围",
+        "body": "以品牌与车型等信息帮助用户定位候选内容。"
+      },
+      {
+        "title": "参数辅助比较",
+        "body": "统一参数组织方式，减少不同车型之间的理解成本。"
+      },
+      {
+        "title": "询价承接当前车型",
+        "body": "让咨询动作携带用户正在查看的对象。"
+      }
+    ],
+    "scope": "车型浏览、品牌筛选、参数与询价",
+    "flow": [
+      "筛选车型",
+      "查看参数",
+      "发起询价"
+    ],
+    "evidence": "车商城 H5 项目表定位",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助整理参数字段和咨询提示语，人工核对车型信息及填写要求。",
+    "verify": "检查筛选回退、参数可比性和询价对象一致性。"
+  },
+  "installment": {
+    "angle": "让商品价格与分期条件一起被理解",
+    "problem": "为用户提供商品浏览、购买及分期支付选择的商城模块，涉及商品信息、配送地址、订单确认与收银台等环节。项目需要同时表达商品价格、分期预估和最终支付选择，让交易信息清楚可辨。",
+    "audience": "分期商城消费者",
+    "decisions": [
+      {
+        "title": "总价与条件关联",
+        "body": "相关信息靠近呈现，让用户在选择前看到完整费用语境。"
+      },
+      {
+        "title": "订单前再次核对",
+        "body": "确认阶段明确商品、支付方式和关键条件。"
+      },
+      {
+        "title": "状态与行动一致",
+        "body": "付款中、成功与失败状态提供对应的下一步。"
+      }
+    ],
+    "scope": "商品选择、地址、订单确认和支付",
+    "flow": [
+      "选商品",
+      "理解分期条件",
+      "确认订单",
+      "支付"
+    ],
+    "evidence": "分期商城 H5 项目说明",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助检查费用文案的歧义，具体金额和分期规则由业务与人工复核。",
+    "verify": "核对价格口径、条件展示和订单确认信息。"
+  },
+  "local": {
+    "angle": "让一张券从购买到核销都有明确状态",
+    "problem": "围绕本地商户的券包消费，连接用户购券、支付、查看凭证与商家扫码核销，并支持多次使用、核销历史及退款处理。项目重点是让双方都能理解权益内容、使用次数和履约状态。",
+    "audience": "本地生活消费者与商家",
+    "decisions": [
+      {
+        "title": "先理解使用条件",
+        "body": "有效期、适用范围和使用方式与券内容相关联。"
+      },
+      {
+        "title": "用状态组织券包",
+        "body": "将未使用和已核销等记录区分，方便快速找到可用券。"
+      },
+      {
+        "title": "核销后保留凭证",
+        "body": "把次数、使用记录和退款状态衔接到订单。"
+      }
+    ],
+    "scope": "购券、支付、凭证、核销与退款",
+    "flow": [
+      "购券",
+      "支付",
+      "查看凭证",
+      "到店核销",
+      "回查记录"
+    ],
+    "evidence": "本地生活双端 H5 项目说明",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助整理券生命周期和状态名称，再按核销规则人工检查。",
+    "verify": "检查多次使用券、有效期和退款后状态。"
+  },
+  "health": {
+    "angle": "让不同健康服务在商城里容易区分",
+    "problem": "昌联健康围绕互联网医院提供医疗健康相关服务。本项目依据现有设计稿，聚合药品、陪诊、海外医疗相关服务及个人服务入口，帮助用户区分服务类型、商品信息与就诊人资料。",
+    "audience": "健康商城及医疗服务用户",
+    "decisions": [
+      {
+        "title": "以任务组织分类",
+        "body": "药品购买、挂号陪诊与权益服务采用可理解的分类。"
+      },
+      {
+        "title": "保持服务说明完整",
+        "body": "费用、服务内容和使用方式按相关层级呈现。"
+      },
+      {
+        "title": "个人入口承接后续",
+        "body": "订单、服务记录和个人信息支持用户回查。"
+      }
+    ],
+    "scope": "医疗服务入口、健康商城与个人服务区域",
+    "flow": [
+      "选择服务",
+      "了解内容",
+      "提交需求或购买",
+      "查看记录"
+    ],
+    "evidence": "医疗商城与互医频道的现有设计说明",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助归类服务入口和统一文案格式，医疗内容和服务承诺需人工复核。",
+    "verify": "检查分类含义、服务边界与订单回查入口。"
+  },
+  "overseas-admin": {
+    "angle": "把渠道协作放进可追溯的后台流程",
+    "problem": "面向经销商准入、资料维护、业务协作、订单跟进、经营数据及渠道管理的业务协同后台。",
+    "audience": "平台与企业端管理人员",
+    "decisions": [
+      {
+        "title": "以业务阶段组织模块",
+        "body": "准入、资料与订单形成清楚的处理顺序。"
+      },
+      {
+        "title": "权限对应操作",
+        "body": "角色与权限影响可见内容和可执行动作，界面反馈需要一致。"
+      },
+      {
+        "title": "数据回到协作对象",
+        "body": "经营和渠道数据关联经销商，方便核对与跟进。"
+      }
+    ],
+    "scope": "平台及企业后台、角色权限、订单结算和经营统计",
+    "flow": [
+      "准入",
+      "资料协作",
+      "订单",
+      "结算",
+      "经营数据"
+    ],
+    "evidence": "现有两套后台需求与交付范围",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助整理角色权限矩阵和空状态清单，再与业务逐项核对。",
+    "verify": "检查越权入口、筛选状态和修改后的数据一致性。"
+  },
+  "operations": {
+    "angle": "让活动吸引力连接规则理解与实际使用",
+    "problem": "运营活动需要兼顾视觉曝光和参与条件，用户应能理解获得什么、如何获得以及在哪里使用。",
+    "audience": "生活消费平台活动用户",
+    "decisions": [
+      {
+        "title": "标题直达活动利益",
+        "body": "让主视觉与奖励内容对应，建立清晰阅读顺序。"
+      },
+      {
+        "title": "规则靠近行动",
+        "body": "参与条件和有效期与操作入口形成关联。"
+      },
+      {
+        "title": "奖励连接后续使用",
+        "body": "优惠券或小橙币到帐后，有明确查看和消费路径。"
+      }
+    ],
+    "scope": "签到、小橙币、优惠券及活动视觉",
+    "flow": [
+      "了解活动",
+      "参与",
+      "获得奖励",
+      "查看与使用"
+    ],
+    "evidence": "现有恒生活运营活动资料",
+    "aiStatus": "可继续应用的方法",
+    "ai": "用 AI 辅助扩展活动文案方向和规则检查项，最终视觉与权益规则由人工确认。",
+    "verify": "检查奖励说明、领取反馈和使用限制是否一致。"
+  },
+  "work-platform": {
+    "angle": "把企业 AI 服务的开通、审核与运营放进同一管理流程",
+    "problem": "智易 Work 平台管理端面向平台运营及系统管理员，围绕企业客户接入、AI 服务开通、资源配置与日常运营，构建统一的后台管理体系。系统覆盖企业租户、服务审核、审批流、智能体、积分商品与订单，并支持会员活动、消息模板、版本配置及角色权限管理，连接企业服务与平台自营两类业务。",
+    "audience": "平台运营、服务审核人员与系统管理员",
+    "decisions": [
+      {
+        "title": "多租户业务的导航分组",
+        "body": "以企业服务、产品能力、平台自营和系统管理划分导航，统一列表、筛选与表单表达，让业务范围与操作归属清晰可辨。"
+      },
+      {
+        "title": "审批过程与操作影响",
+        "body": "围绕服务配置、合同上传、审核通过及驳回等环节完善提示，帮助管理员判断当前进度并理解操作结果。"
+      },
+      {
+        "title": "状态表达与记录回溯",
+        "body": "统一状态标签、反馈和日志入口，使审批与配置处理能够被核对，并复用后台通用组件。"
+      }
+    ],
+    "scope": "企业租户、服务审核、审批流、智能体、积分商品、平台自营运营与角色权限",
+    "flow": [
+      "创建企业租户",
+      "配置服务",
+      "上传合同",
+      "审核处理",
+      "运营维护"
+    ],
+    "evidence": "Figma 平台管理端的租户列表、服务审核和审批流画板",
+    "aiStatus": "可继续应用的方法",
+    "ai": "可用 AI 辅助整理租户服务状态、审核分支和长表单检查项，再由设计师逐项对照业务规则、权限与界面反馈。",
+    "verify": "重点检查审核权限、合同缺失提示、服务状态变化和操作日志之间是否一致。"
+  },
+  "work-enterprise": {
+    "angle": "让组织、应用权限与 AI 使用资源形成清晰的管理关系",
+    "problem": "智易 Work 企业后台面向企业管理员，帮助企业将 AI 能力接入内部组织与日常工作。系统围绕部门、成员、智能体和知识库建立管理结构，并通过额度配置、用量明细与积分订单支持 AI 资源分配和使用追踪，配合角色权限、文档访问权限与操作日志，满足企业内部不同职责的管理需求。",
+    "audience": "企业管理员、部门负责人及应用管理人员",
+    "decisions": [
+      {
+        "title": "组织成员与使用权限",
+        "body": "通过部门层级、成员归属和批量操作承接人员维护，将智能体配置、知识文档与访问权限关联，明确谁可以使用什么。"
+      },
+      {
+        "title": "资源额度与实际消耗",
+        "body": "区分额度分配、实际消耗和积分增购的信息层级，让管理员能够核对资源使用与配置关系。"
+      },
+      {
+        "title": "数据导入前的预览确认",
+        "body": "以填写接口、获取数据、预览确认、导入组织同步路径，在批量操作前提供检查内容的机会。"
+      }
+    ],
+    "scope": "部门、成员、智能体配置、知识库、文档权限、额度、用量、订单及角色管理",
+    "flow": [
+      "维护部门成员",
+      "配置应用与知识",
+      "设置角色权限",
+      "发放额度",
+      "核对用量"
+    ],
+    "evidence": "Figma 企业后台的部门、成员、知识库、额度及数据同步画板",
+    "aiStatus": "可继续应用的方法",
+    "ai": "可用 AI 辅助整理角色与文档访问权限矩阵、批量导入字段和异常样本；具体权限边界和额度规则由设计师与业务人员共同核对。",
+    "verify": "重点检查成员变更部门后权限、文档访问范围，以及额度和用量数据的表达是否一致。"
+  },
+  "channel": {
+    "angle": "连接客户资源、线索与渠道合作的运营任务",
+    "problem": "面向行业从业者的智能推广与渠道运营工具，用于客户资源、线索、订单及合作渠道的开拓、管理与运营。",
+    "audience": "行业从业者与渠道运营人员",
+    "decisions": [
+      {
+        "title": "客户资源与线索定位",
+        "body": "围绕客户与线索对象组织信息，后续结合实际界面进一步核对检索方式。"
+      },
+      {
+        "title": "订单与合作渠道衔接",
+        "body": "按项目资料中的订单与渠道管理范围整理业务关系。"
+      },
+      {
+        "title": "面向具体任务展开",
+        "body": "以开拓、管理和运营为分析起点，界面细节需要结合设计稿继续补充。"
+      }
+    ],
+    "scope": "客户资源、线索、订单及合作渠道相关界面",
+    "flow": [
+      "客户资源",
+      "线索管理",
+      "订单",
+      "渠道运营"
+    ],
+    "evidence": "用户提供的项目数据表",
+    "aiStatus": "可继续应用的方法",
+    "ai": "可借助 AI 梳理客户、线索和订单字段及状态词表，再结合实际业务逐项确认。",
+    "verify": "结合实际界面核对客户信息、订单状态和合作渠道之间的对应关系。"
   }
 };
-window.portfolioAccess.registerData({"iv":"f77TcbIoVRcgL3ru","data":"pElSFyaX+bcodxwkLsRtkwgTuGfu4up17Zd9Gs61r+GWp+A74n/JpKuzNOaDQ62ldjboc7dHg63yDZMe5Qj5U2P9wVlX8CK2iIw1hO7/UO4pujyRTkm5rwpcCG2oIGjY3FlxPfmj8mOYuZ+5Si/wK3oiWBOM5cPWdXSDfH4EGWd3kTrLObfNK+OJL3atQUPRuukZZoK8ZFc8HKlScPK1T0UKubqiX55ucYbdsfzW1m23NjZMb3HRdUz6cxYZ8gfuadkwRAytY61U16fBFakNUt6hPWmyAQeaaY4W3v168KXFz5Y/b95bcmYhhWpF7AD8kAzt4qywbR9DGxzIPQ15PptoO6McktqnCJqU8tnVQ8VJoAjdwvDpCEYFTmPL/tO7cKoj2oZVo5Fu5BfrL/KALEv+1P00q3BOJvCzs/hcZyqwMPeLu0aKLS3IAW3uJ7ccUKpmVB+m5BAwWmYM2sHn6e6oOW32p4Uy7WdboCzt9BQ5Xh7Qu2OzFWB042GbuAbqAnDJXAOVjEwlHzToZLxMVNohUY5sSQMz5/U108It3n8Hyw3iM/xztB0BOgpcO3dkUGhjLX8wEdn/2IR/3MMp+CKj7ICZaoG/mIjN/SALjyylJx/idFB/QXYFzGiMboIbb9+DjZKQmhIahW/hWSDjjAocODei+oUKTHcmYrBg1ub4Hhs6fJSnXzz1LjS8rQBVUU2LaU+ecBvUSJmcwF04pdBqp83cDEZZFnoV7Oy38nsaLRWkrZ+qcnLx9hf5qfEKAj4iEaR9Stsdxz4gw4dXfjweNbkask/x/rsdS3AANifJeB9nyHLKrvZdwKrydEB4/EPXWo5851CWD6r9mCxj2i/C9DJKN7Ja7t6rQWGbqSI9UkiH+HCs/FTopezAYuUGfzC1tApoLlwZ7XaeowioJIqBceb1enuh2UWBo6b+lBCRWZyXWkVvtc0sJQqhfcpblm44UZGyPf0pfNhYbGLn8SUpyxrhp+yh0iyBe1Ibbyqujq0xixhX4UGz1o19cMuA7PnJpJQT5E5/yPBQlew3NE2QSOsm477J+VDZusOfT5dUVMBbDJhka3oyBMiBxqhJ4xQQr23e4AWdDwOqnpjw/0vXzTBv/9rVnWOVWdJmmKvE+X1V9l3a6wq88t3sVNK1XTQQ9WgUJGThppISz6kukLZlj+oT76iuchjGbKGAqPJGsf3E9RXMNcTqoswdOFYN5tWCUDFQGTEQ5/QRaebG5ddqPjGdrXYEVrGSYMHDr0ajN+PCNWnPeWKzQqKSaZ9YHJQKVildBk7FeSFQdgkgEKA89znwb2ZzgVd6XYHWqN1/jxicTm1WW1b6LYZvfnV1Pz5tDKiKaJfQNrR0nIX8Qy6EG26sCZLFR6PxBPrVHpfWaf15N53bvQ4oX0napov1+sNgWuKCP1s6MsJRRvHU1aYFjoGq9Sl67j52fU4iAmVRzHDnYR9dXbvFPIS0cNHCwGZA3hHYssh++0Sh1a2SG64gEd3z2JM24oPbyrxOjZ1A37xHcUhTq6Ciu3KS2uqxAf7LCdXmPN3TJ1eRv3fhH2Sz/vKpsccxpxgD0hl+RK9JOEEPt86Pop10o6aM6gPVdBsBd88HX6QxXzrH5xhiapsuWrw4kYU4KwMUHJzflY7+XVkt3a5YgUyuFSQn2bmfsFKQqIy7eZnfS8+QpN6nMMSGB+TKrAdO1C1RDn/QXHObo4AJrGIL955B+9Y4ZOPCT8+znjKs0441ByYBWM0QcQltA9C1Ilg3WdG/QkhjuQVZyBtPDiPHhA8YJ18PBTSx6+Kx1s2rpQv0hwWFElou5mTMbl1hQyH1pEx+i2mgpTDnFIRdpRqHsEP9+HJQ8adTnjOFNZPS5OsNtkBwf5XG2F5qiShHWVrv+jQW3FisFqvUWONb8UcDjp/el48TzkqU8o53qsk4M7Jy5jIpgmAY36Trhs3iyEp/EL5RJPX6na5MnxhsaEITQQq+6MqAS34+r7cBeBs0vq8L8orZ12iehEKOrROBKQJ3CUVd4OrIJsUAG7hvuAVqA1xPmeqAi4b83cSFdQ/lciEhOAHmjkrXcVY9x0tOXYff9lsiGR+4Eyb2DX3hdWR6O/+/O3QxTUpkmDyYleoCXACacxDCEOp5BB5sA53+oOWujML7HkO/0860jINWVSoXT4SFWkac8mAGwol64E7agNOa3gmT2F/Ay2Obnme9wCBsyCkHIGwkvK9qmVC/co6p3C0IzhmhOmpwo2QGMia6lYXpsLhATO3ziSgpV+v8hP7sWGt9Oc+MHBaH5ZyMSQlY1M0rvxbwHW15PlhfZRB2PTv7IpuIbfqBPl73axUgqq96KI4KH5jY0loZPwGdnYOY6pAEEg8UEpx4Qc5/J0hdBWZ/3bl0XOkSBQASDhpPQxIU4EExRF8b1pzb+SjNhcJlS6XNCxknrws6Qz0cy9nj4iHzrtgOT0XFP3u4wypW2UNvQU0+dz/wARKIc+zzYEqbXeEMV9KNM8kO8F+502q2nvjaMY4y2j8jUB5AdUHgWF+PE5HyB3sJtUNyanhErjuvY8Nlt1G+kyWunrCjLUf3wWGxHzPnAHOur5hatyIiZ/1XHQVZw+ff804FgPeMavr0zHF2HhCW4eZ552JG6j5lm8jfvzgEZn8wKa/ZPflVhfuHTptIXBIYDm+NMbb3PWBsIrv+3KX/zmwENgb6baDGPybUB1RK524ra6yDdTQBaM3KuI2AnjshAZjiUvWBZ61ExD8SadZ7KaUnN1pT0ntwinJfmRfz7o7Gs2U5jvwLeOzoewL/lCWWPekgyh40exOCXtCOiIsnc85wm4kqnV0AOddA6csHXmMDYi7Ha1w8mPocEgV3z4SMKqq+mHaxrA/IQZlcjOBdaufW6dzBmpKfcfb/vGr9SK9YuuH8XQZENZu2Qi4br7xra5K/WQpdLx6+6WFpyPPtFnE3E/xz7N7Euj7JUDb3vpu3QosW7N6YzqRCUZ84BvUaGT6dNBpAdtYAg9/lIaD2y7lZ4+wtKUhYBQnohE7LB3MhrK+ALqNVs75oVWho/aPrhEtna90NXgTvWPrUnNFSd6Lj3AGMRpsDnJPM3SnIRpaOsxHuQs1yAS50qS158rfVEFGIq/qylL+NyBYmcpar5ZRbdZfxg4NaYL0YTmZMHmQjYX6NxXQXK3iQCAv/GLBlLWAtEjxaNplisFM1VqGluWMMHqhHpz4AmwhLlDrcKKx+NTDo3OY666cv5T7bRLrI4YFQD2muznDIeJWdvB18BaU1TMLsDXoaB99Kw9p7QmQLGbikaujcfEGgAzjReD3RWzLOXMEeEB5MVYE3/50n0cr6m78dbJisIcI4Rwjm7hZ/K7ddUDOm8/gfsVbewzCENGe2KCEe+gB8+nTiDabWjc5n7NoXW7GDTN0dIK3PvYdWgPKeGkgUg38HjmF6XViaFNHPHeJrBhOXg2BN9EEQJj9I342PF7Rqu5Zbvtn6EqW1a8q2sJdJtZ9iJLGoMOiLWpjvqc2O3CGrg7tEt5GsbqCmYMIVkp5J+3Zmgfs6CzpJ0n2HdCKT+zQhN/AePnkCnOaljKHZmeBVrSI2aJFimZEdsHCaiQTeRNTLeQWoWjt9gRlNngrub+hbMMtn6ViyFC7cn9R7AnNtNDh846ozuWtHjiZ78BZqqICRpPFtd3bblHhnlTwgyjvo4eQ15UNnFu+e53zAZ7I4ZXRohZVzY/cK+QmGls3iwQ4UPBXocaFVUBjYnXbxnvFM5U7LJhIC32gs/MjS+NoAd3+vLye7CRYjTrx8gwEx7IhzYNnoSpSENXFcesICEasek2XTMWSMssGeH7Uk4WVKuL3LQSKTvgxFnsyIr3KBHKW804xeGoyblPqpxVLxx7y4LvqhwENx990fNDLQVHKRLSTq2xIxtuyTlYAbNZlsKJF1GU67JnmzEEX5szoXz3lVQCL1kFkxWvgqhX0FdPb4wjtEE4ZJB76VQRwRHwAKZQtJ0qM7o2M8oGnXSy9+US1roOlTve49GhXkTec5pr17tqZ3+YnunyxQtrL+TwTvVPumDlNCXRIvEWwN7A7tfR6CYlLuHZkihm7MCtLQH438DbuVnJ2GlalwbGNqnfeHaF6QBu6CCpZr5gKbzAYDeSCYP3YrH5I89cRylUDeOc1B19OFt/TApxJNJ/txel5SUcToLVGJnht6l4aw+SQ8IvBo6uyKo95POqwVoVV7dXzbnJWAtprcwjaCDbhXjsC8b5v/38P09ui+DQuP9jGBof0vWPiix5LrYeaJAZOHGu26G/Y9Dv5TMK408r44Qf2c9apaI3U2sIgvAgiQCJZ6VZ9TBOQWzqH8R4NB+niq5twR7TsQDyeGtPqC0xsjNIyA+Y/PYXhNtHOEWjIHd1IOTfPhWMybyAYUDBS62v8O+J3HVxrEDjQvXG0SOdMAZjZ94IRbcPv4P8UsIoWq2mOPFXWdb5uwdrbNEwCwKnryNSyBA/nsLYuqtVWSjj4izrFIyPKfD7R2xcUSZm+nvfhjFGW9/QMJrQytKlJNvq5Fi2JZ8s8v6Mae7SmEaBXym1cY5xC7DqjsqN3/rpXKP/kNSedB0sPAUOMkjjOTdrjxPy44uzVFatHHlUfxabgwOa7kNQeCbDyOGVYj2ZGTc6A9heRVd1Tp+Ox5jZvhcqxnWTlN/Y5Gv2b30CPJE6UXN6d1Tbqd1wGcVJvlMOKJzAtLBRDsRbwfubR41oCL7ZIHCmsOcZwxtBKNJg/o0iC5I6W7gzcZfF4if2+Jb3+Ok9qur9NKhcVP83CrTv5CBsR815RUobE7XpGi72Do2DQwEISabUrINLchGc3kldp0KQldaAST6ntEQcrgyViu9Kbdd48WB1FsjZmstdHEk17iLRCsZwY03dvCDs+53Z9pQcm/NrfmYA0VoBX9uxS0LB8o6wJvQz+k0+f0DrXxrIOO6zQNsGrjBfGt27Rwn/2kWq6v8Avrn+eBsCQOtNgl0Y6CcCxQPGMxeoEhyqt6Sgz8tQiHe8cVsKkYEVbzLDe5yBDUVW0wcGJXub2pGSk4W22kogO2nB8geuVpovPv3HCViufYfoZYZbB247abeAVkuH4D+CEkz5ddlz/0cmDU3mbOhEZUOLEnOJuuulzNE/nJmnkgTJCRxrFXsgwdkMBFWUlm8+NdOMKubNnVurdrxK4/sRssHYZ3Z4vdjoL5YzZdT0af8CZ2pOzd1Ol8lzXsqjC6iZ/IPHDKA1USa4s6j6/1SR1sig/mBKDezJBcAadPVAv4xXL8d4H3CX36tt6zPCpT06LZ2hR31YF9ApldCjbjGDbb9F18hZO0ljVWmqllGvO4jLMFX2M0rXyCn2ujvYsJonBLg0gykcgv0GYJaewTt90WeH+G8HUqADfbsYOs+Vb4zBJg/Xuyw12orss415yH7l49mbN/9ECmp8H81eji67diAIj52Z5rNMIKi4qixHbBSXkZv6aDqp9UcmY40zGlB8xqgWF6zEaO3NGLBcnrpYp5D0N8DbIN21KhlaW1ZlWnyk++QXApJtoyMCWzpK8SvbJvrPloJ6eTnjU4jrjx4/WlixCQafUxEfFGRHMbDLItj3/MvgTewu2e/0FhmEXY+4OhCg+4/NAEpzXeeUCez9UrlnX2qARcgabplonGRscSwIXYgEZpgm7j9aYgyBHIQswMfv1BbDCI0GTZU7rh+F+k/ZOOjit4eA1FGa2/YRam+a0X2HAij7QjUMWZ4oo7G7MMJ/pzuINq6yXSeDqkGkZn+cZ4ZEHiKv+agC/0sIW9SloYajCtU07MCrOZyP6SqKYajJ5YPYwJxk0W60kgh8UVEMfNzrJ6JO6TJ+mcugM25Z9Dwzr9w+2facM9UbT2TrXNP02Ywv99DYdGCNxdQaR2IWpo/cBkbpbqXTqrxChnsqCWTcSTh7UbJjsEyW4Ui1twXEB2LHjk6d2lH35ue6jdcJv8HD0NKGaxpDOc4oZMdAqOo1NflVNEn6dKNlkZN1k24pj4uZnt7twlWkEKTp3QddWrdDWHjVOeOOm2yzRv3Gt6YWpHKtAr2FLakjaUoTI/yghtl6hIEsQ8pjBR0anffAlh6Abpb12aJWFi2Navlk4FtLqwxfKHT7XyIK/6rJg7Mle0nVbwUoCJkvLyYg7+jX5raxp/dd3QDAMiKtaAR4FEaQAhHQm97Dgls3j0jef7YrTfky8RnUJkdKPu94PbWCUA2cMdlpMuDWE0Ndnbawy2obfq3pXId9yaNS+Av7HprTn0MOuNTldbKOVI8Cs/E7l+JL7a6pwCn7WR0it0ktC2F6LyEpTK4SL8bI/5yNtKiQHM8PhQOGeNB+jQfizffXKCjhh0hx4qyaS7IvSEtN8b5tO4iGmh4v3BgHdA/NIygu9/v6uf5gLuH05o/xbSjGVLzvURlA7yme0kThyf3V1U45kGzy4ePOEOQ1ekzsyVM4bAlCbN30ElxgIVL5OmQILerZ+3nGsx9v7T1VQ1jAtaSPtrSsITQZoHW2UdbisGzcVq0SQk3/NucqqQ2DJLRHMUx9hkpVx5nOsVrWf00ffUAWTkiXbH9dcTn4Lt/7qpivxGu21wgk+WCKVs4w+7lhWRtjR5RQZ2Kznnf0Ti1AJvqq+oewZ+uNbIJ6Yji+EAgaknJbJw/kjE8SIeFk+SuIIYO9oWfUb7drkv/iFfTxFDI98v7K3ugtZO4yhnfAVQTMCAOnBL4ZDZeadhYQC8wbdxB895jxc5pLC4C2b778NvUH9eY11Aic4DATqWU1/WfZwZaFscML0fWuKFtyZ5QsVaFcyBd1nk3Rm/hQmvMkYvfk4jKJCCOA9PuNgjbA0QZ+MtEex60EI1DnsU29i8O+oxISFil1KreQGeJUbxdTbxYfOxHplo7PaX8Yg7h4xHHSIufaOCQXxz+fWYn+bmaHVHcVkjB614cbuBrAebCcCy9GeBBkvjqH2s1eHbNHjh3X/gDgMmtJW5J5G9aH7MOodkxYas9w3WhaBCQJ6NYb3JuptnHXXARNnTa/YMd2Cula1Q9ODt3SJ2gshSojdifHRm8E3SqDc8f74Gln7Z5HIluQHTs5MzZcR6NWUPLAgxvl6x4Krh/BKz+3GymXxN/Ymu5iyI+yrAR+grL3XMH6zfXGq821/osYHcouFuHOhASYZsIUS3w765HH3ChTCK2aVb01qYMiYUbQY4p61SDBLBGMi45BnLrEii6XSloUifChNCItpR6DQGnqXcvRRV2hBz7YCP88AyIfXibtG6TPRODCpSsUhk7fn/yY5aqdbVc8Qku9MTRmj1MmWHTP2GQtc7P9T+NVCd0vQIdNk/9iNY9vBh163I11WNfhuzdptDw/eD2An2M7+jZ6GjdRz7hwXT6d1+FfzF4ZW9vYx8DX68/e7tn4EXtjmuNYWN0E+AnOJ571jqOHppAHdTyUPMc2yjJ3BnRESdf5+fz4RcTjrb8IcdsyKn3Fjt7oLp+iQKfrxSBqSaaeuqM97H0KtPFeOPudabDW3ps7Z4AaaaoyKOTamy9o8O38Zr4UD0E9H8UwT4ea2dhxIb6BkwPIiaqLZgkJltLHJ999TjD+a2y2b1pp7Y+rJ8X91nri8C3PlqRu6ElQl29T/MybFdyk9IiR6hkRdNxQSeOBIkCz08pYzvl9gvjaX8APSgJqBYiza73aXG6yPZHldhHA8bjQuPl0pgikkLUOVcQtHQN+J1Yrtm52h5cdbDgekqxjWmcQx2mU47j4eDnh5+3KmFdmYgM3MDplxA1hSfPujn5hw3C9xi+Ijf1VeK85+ar/QbCgK8Ziv3U5V+Bm/zwflwrvP68iFWcTtmNDCFGhzGr4h89JqnFWwCxFme4/KgJ25opKZ92KIwtjKIzi7HVbwRhmN+ZIQ51pKcXWaWb9VG/C4zOTLs9Zc8ege7c6gzYFY/fRCaWObTYeISXDxgdWbV0x+bKRkFBkv8QrdE2AodnPikdf8SF0leRI9I3Gh5CSQBAI9Kn4cYMYje7wVsXofFYImdYiROX9nbo1Zw3274bapaDNYJQfhS6YYyKM3QC3Fqs2fk4FIBrd0onqdd9I0l5RsSLRqRgMotVBzTYf+Eirq+XpXkSUcKFVBpSjN90zlpSBe/JeIFeGYFRR52FbM2icNwnKDqOPvX8/X7YEhIR2C4+mP+6hthO0BlpTwoAxlTv42PqeNUa3UosNy5C85WnWnvM+Y0KGLIhHrcec3R7b25EBNdCG6NWbxR5UERvegSe/HcgaIztz1MW3FhjeNNptoGYUKotPJhlfVUUWbL1A8R7LouRh5JiL8oYTCu+PyauZYGSf3onegdszbQSckXBAuYmijci0kWS0dPGjgFmp5pLzm3b6DtWm40r0hiV8FHwrpOUSCa7uNI3WvTxBi0AR+16iUtmTfrIVHHxXg071QU76Lz2jtHiNzUTzBi+5MayzMLouHzejQ1HuVJE/MCEzDSmUrYL8JpEftL4dZvfh1y3Td7mhTmJNV44eVpRA2sBlGxVFHX4eyLUU35zwlJ0jc6WBJYn/J0VZKE35cFEkXqNr1BV9/cQI6tNjy40kseqG42rUXf+vKYRspJ3cNm6MffG1gMDKjYkKmwyKvLQg07pA+7rBrC+PV/Ok86u4Jo8qziayKzVWh0sbKPFi1K/jgIYViBZ9eIpBdnLsItI8P3z9Op12UPWG6nHZheEwZgDWiZJ9XBSa7+wcD/aRrdoJ5ytKs22CD++08D0WpNhkhSr+/+MOMwEqcgRP9RMpvsJEubKfg+b3nON3t0PtOrzkUIoH+OOSaIawaXMxAdCsU33ZKMyn0RAKkZx3Yz5656e9jHSQMlVl8k1rPuYphY/LJYoyANn2n8UK4DeHEfx+8svB27tiWhuVWvpteJbDlugeznOaWNv0vJtS1MvkJYK8JJzi/40zKela6ts20fTlj4UdWSYykvhRancyeBSYdslUWMDH6GGzsWo3ss3Q2+iB10M8KIxCo/p/44qNK0ypyujbPq49maGKKyb96TRDNCJ3o9C31zbSA6stdmQ46k1e60aeUvV6as9B4ndeZ5KuFy1AcKSICjJdXpK5Pw8Ob5eRbuwwrlc9g2zRHyjYcsKR0Wzb5AWg09bt+pOFHuK8u9QMuE2rtaxIMkwL7DqQKRtSSt3yPKzzLKxxZtcTSuLF0zeeHOMqhyLcNl0nJH52qFsZth8Ot2DdwfnMi354uBbIDu9k7e1R50DTsZ/tsoh9+yh3TCQ38qbHcmr7WDAqGsXnpCuWPQ3Ur81aYyPLfodoslUUfCuCuKlHtnvxsa0Mm8/T2pbnFJ2ZjGDC3jgZl3v3RqPcWYnBN1lN88QPHuP5TRzBgnsTEjarrXX1Ruq8AIXbllDg24LBmScU0KofWfTedge53zJGnRJRIT3VVuNsNkvyNAc4QemKSM7TaNKXSl0JSjfS3pSRrv/i2wLE77LqOOnHfhuAbd+CdUI+bX/e2jkRXgyMYNoViRQKfrCRdiFtUomvEcm1T0VfknH57PTCThUo68hdppIQwTwMu5rZk+SmHbICpF8gUWOzdemwlXhANkbXPJRIKVZ652vQfypfyOyLJ4BnjYDMUTX9IHaHK6G4BMvQVHlkfopqZcRrYWyng2a11R15X7Fyeho14muWi3AED2tX75YpUd2ZJpX9Z7MsUVL672HTBkPe+c+FqZpM6ZWOq1yu4zsu841/K8nK0+zDM97yt7dNb/0EfoxluTeyP3XR0rfDYZoOW+cWaF8UrcX+OtnzQSHH13uEainTkXAdk2Dm6mXRkYKpkph8TXLBIAbpzsqcTIJlAwmXSbA05eCBbxtSWg0wIWd9u9GxASqdg1yOKIpHkDYdeEVcBz4PcMftaXa9aE6m7LY8k40ytNwXDLRCKLbW+t3S2Ra3NooyDv+pmuQgfimqXJmwZs85ou+ZI5xhQhAcqt57FeqPI0tXApva1BeJq+UK0KdlIlThIbCJbPeNhiByP+9IJ3LLrud5tt6zHZHQUrR1mR34C49nvVG5X+zczeLwt0QcbHqngDmkCuXvI5j4XT6nC6Pj+QIB0GLYCIx+TgpglqouNfuPJS15AC76VOH0XLHK96r9bZNEi/MVc+cfaWpTbNzCWVgxTFYM6bwu3HfGxjKjo8mUpTSbFv34quCQ3txPDQo+8x0gI92GvyhFsJBjxmkm5sKtY8xMmqSCJ35HVZedZh3KPMjHv9TDB+1NSBeBWgbRGDGfcbsW/6U5BLdd8UYArAy29S8hVXEF3UZetIEO7uiarnR8ufu4Im/In/poCCMKMn3t9QmZG3pyQggO+Hu5xP9Xt0Vd4Vl95a2rSXY47PFHba3mVassMa5nUc6l85odTOGzmqwHTFGfJoBvMIp/HBcmq9b5GH84UmmsHyq9Zyj43M1U098BSiszk4gAVkNp2wRxWkidCXr0Mb9zCRJLeOTBqX8MP8T2/rkwjh7dKSUac30T/ICi87zo7s6ugav+lpeV+J+i4yedyqxtJ48owtPDEWAXE3T6WcQeOiQwl93BbbNx1bdCk/+Mt5FuNVqhinawKVvwg2V52zvG6MjNNSUfbMKTt6FnuHjMXBBoeuZlgq/FK4HwYOTztWXQZp9zkJEx1jJrQYol29xthqenBrD5Irpyc/2+rBZUJWjOAj81FBb3AhSe0/nrfxIn9xouAT7E+vTGC1t4uMPZ7gpX7DL6U4CJbXmJnrXRJIe3rIMYiWUWV2P2+Ub6ComjLxLu+Ot7D6WCNujHUXwLhxVDEVQk1b1bH+wmCNPjLgJf/42NYe9SO4aNFA9V9Di2OhOyKoG4PK5ACms4KzHAqu2niRvtd+sFfBR+tp3bKn7ZCBg9BFeHr4Q/jaQg1ZvqU+U2/KQKgkwpYIq6tTxc4A/Fosm3l494gjE/wI5GgCFoDvSd+tY7CcBkOEaNItUqHQO4IM6nh9VLo42hsjRj1gmvkwzCG2MCJZMAGdE5wFW+QtmYfHsYlMFRxPmmW4gOUtftMqN1pm7joh8mIvfuy3C9oEkrzzV8BumUZtLfq+UdS0DgE1KVTX8Z+WaU/UnKGutMM13V+dCaXgPoJjZcZhx1n0EKWzE09eoEMsUcV6w9EFFzbzzZikQHn+iN3KV6MfFPT/wic/PPPB6VgSisycAlpizc8i9xk+GcEU1Rl/MGKdI0wxquEqLr6zs9UhLwC1gMCTZSrNkNAlIXe7NhKFLvcIlOMk/l8wBBodjtQ8YEUZ/lqg9NiC3DwWfOzIo+AyMx6wcrb7wIrfy8IFz/chTklFng9ipGv7OKW2PCvU9bfIxgCLOLZoJP6vMvHfROhtSO8fUcZSDOWwiMtxYqlrx9Hdpmuz8O/qjDaPlKlylr47KAB8mIeg4h7qGLIzyAkDAj/heqwd2kvKOcG6NOpzielQa5oL9J5hqSz0f7jRrzWDJqLJvFyNc9Nwcr4yMvoOWfdW/MrVgbUAzeNzXZOhbAn9Idrc7lgp4h+LjjPJl2xV+B/gbu+vTIGDsyUzqKIKPHBEDICdrjorkh7t/v2DPikVTlxU4IcPPaTWPc+W32bewZD5uQjtokBBk+2xt+3neiqFdAbtufwl2ylkbZz72LFVKXgpbTTeJYZcc0tiHjDSOLCyRrTaggnoWXkelz7rrqX13AWZOtIwIdKu4F7t4JKufmC9qKvfmS54ykg5pFIEgirrhm2MHEIqWiNa3HkukSygP1AexYYsrbCbK3YlW9y4/2HY37XAE8VB9Y64AnQL3A99TjjNO24as62Q9pFiM9eD+P9EBHzZNLP3KlLNXRbSOUml/+EioiewAtjs5b0IaC8lypuSW8/NJpWaz/vR/ZHPNmaeEpo6viIYuimkPKtAcrfPXBnl/srsBcGq2qji6dYCvQceBeJc+uTID26uq/1v6eafqN6+EBgp0RbxZk+t03CMpgy0eNk39igryGO8rhlDmMVDgEp/qtQ5sRtgR2KqIUee/Uf/llS00ofOBxgyeYnpLpA6BfWAD0pdM5cRqpD88fdkVhyyWSpczeVfvmQu/F1SOMOYgVD5e6oIGzqJh9RPc2qGU7s4OKBQBMN3bS1QUpGAn7oAUsVUWabZgS6cKGQHu4Zb1v6hG41Tu9MzC+9CanZ/+9m0ygm+Ptpeg/8TkGxMQPxlTNOdhTCKELT178obPEYoQcjlKzTh/repfuZiwgzhXVtroQYDIrY8oX/ymEZtiVyzcz1sj1S9wL+wdDNQTPTRdXOAiPvdj+y9GVHpPDPfGpNHP6iQ4VRpi/yrRIWQMcCDTB15wMGQqlt+cz/Y1OZt6lh/ACFOQagE1VWC3QqWiStiX9wOaH8+95PvOwiptclPAnttklajH5GoYmGl3Q1Ri4qe/eXwq2cecVdGvgO0YXSXBwCIzZi4rroNTgEPTDX5f6YO2vxK20mHjIcpe4yLyq93PDdcSPKqTUNx00RQB1606tHbw7DgKqjkcHUBCH/nW9cXmrGFqXS+mjJdSHfFVo86eyWOYcoBOH8EJwShJncUenmPRQXK/22JDHYBDH7V0bRKIfz1PE08W7hEBxNNTyjC6pZEV45hiSJm6U0I26Vinu/E3UJ6XlxSWNdpki3+baT5J+AGR2dRMasLaKOtTcnQBP36C4YcBjsvtxR9jJXKFXXMPN2CckpppPacA5E/J2RNy45mCeXBWzdcKi97507ukj5oHlqE5Fo9CIbx/W3T5Dp8rPDCe9oTXt4gyb/mYRR1/nSAuj+yeC+LMfZVDCNZKeyphwC7PE0kgE2LbqxY5Fgi5CbLSLZRT2qf7Wphg49+NPyJ8WAjhcuLniS0KrWwfzbIk8Dzt3PGnI6RS6dCVZtcz9iiVAgvZLuhfWfQ4D1rEzeM9nwBdGTDN41cKr+yVO6BSAiSYALqTefFOJvbsv16B7UwefWDh/J8p9oAmocGmXR8yLwfd2Qy8aAFCIZq4PSzzcmNTlzziq5y154veyfMWjClYd2UbuOegDy+5V32cDlq6P5xZNN/PLMs6D7NX6FWIh5hr1K2Kwt88NxqqT0qvXJAt2+2VeATnzvWa62bXa4d8mXnt8Vq1dsonGC6QxfD29r0bAgMHkdk2afeBfFzoUP7LljtYBvBrez7CO1mntkEDQrhruraWU73NVreWuHz5PiH2UK/ricmVBAryHiQ7rCxFX58B42J0Ne32jNhyJmWcFOm53wUSsPR/qTlo/sdULA7E7RzWo/tauUyu9ChUo8E/+HG3OzqQ6LD0WmI4YsZ6nivmJWQvRyKCBBp6sDeUyu30IMwr8bcjKfcH564ub+Om+/J2PCmxezzwgMEUF6zeBcZYW3+SHR7ParnHnCFNzi+ef2R7qDBwj6C8jlfKaSqM+ExsCepI21wDFgbX4sgSt5PXiNwrhHtAhtIqXx48huKZ8PH2jqI/bE7KBm6xqU10CMEcvRQ/Y9NzBUHVtwaRSeDK1zMyeLLdsV/FmfLzOPgYjPdjh93UiyV9HZpGam5oLpco5ag1sWTqUTdK0VeGlQ5Zwd3uVqHA8J6wwz8ocCJGnnNcBRw7/HdhkZZq+fy5z7vZYbq+lMFKHsOrlpIS/S+iCGYquV0fVq0+esjvCN7vESnuLkJPeCZL58vCjTKu9YINHEESRl7nYeS9/nH0R0yulr53wufQPuvE6M2ZiYz4pshz10scyyROx6/UoBOLv3V5VE6X6lsECC65bSaAhUIXG4qSqLMlerqWp+ivtiwm+ycWkEmHuOV8k0Ve2sGpRO7J0zMX7t4tyF2ly4XhwS+JZAtMoyvk+d4frrjEJMjSC4cOOtuQObKVNNbWaIpJLO6y7ApF8S1ecJnnYn3aUALkNFPCKtDtxdgCUYpmi/WJZEwK7JR7ml85nENUIYpeaPebEMBKy7NGopREZPUVXOpWIo2Lwl7O8tDGiG3SoUh03EkT36wzwvZOrCEKjBkdl+29UgYbRHU3b+CG+8klsmUXKnDXlC/YaOM2ubagUfvqFongYakzILuRBXT+lSd7UHbGProR5AjUf/5K6PN4pkEeLcMBXddNnEra81nP2vC8iLo5ddqHQKQnxd6NHum6RfvKMdoRd1V/DRdA3s8BeZHmUF8YN64VmoL9fTsEGZFal5+Q346i0BZchEeytX3O5197ihrW6StDT5L2W9N8cskNpm8CaNyf0GwiOU9a8M9PH1xKlRCR+DQUTwDVHPlYwRTrsC6j2V1icl6AE/l7Z+Gfi0wSOu1L3bkDGxjNR/k8xv/sn/tJtIM3Kn56veKPzUT5mkl5qjfUaE7v7BXW/CVavxf8fX7e9kQFOr9H86Sga3Ro/IoFw7CkPwU5mQFp2rGBIeBotWEXt76wRcH9wu1t6NsRODTbD+EYGN2sXoLt/ps3m6nKKhrjxWKWg/MxaTyogErfDeioFqmPYR2el7jvKETRDXblwjTS8ED/STRo3keeF5dtCDKxLlQz5iW4AZkAw7dTnEVuJxtdePeENwnGU0a9Jl1iHaprcKYBG5I88vCC8y+JtFJPxm0qTUv0MZt6V04wMY3SLNMA48460FgSSsAV61CO/ggIAckBZY6kF5GXNZONy1ORYBl64uDalIMZrCVurVb+J+sACwoBy0vXFk1FUTQRTkNh5pr50QoGdxrYr4AgIbLdNX31nS33DUHl7UTMkl/AALAvzyoeRT3vXpw2K6f4QFFgtyml5Gxw11yMRJ7KM5lixFRCeF+9qyUpzp8LF7KGZ7Tydzo5hQom5N7YgkdNFbRyxIdtP2LgI9cZqw84S1m9Hs/anZJAsJmIpsegnUNXEE9ET/wSdN/+5PtorLRo1EC8agMX9N9rNyBNPBJjqvo3SyTGDdYb8G7RgMQMk5P2AxPhhaFj9tvEnWrPEyjvyHn/DB0lWUvNnvDiQWTyizaSDlxvLtDQuX4dbIvJP4xAUrv55XFqoCV7IM+xVWd7ClKm2P112BA7GvURexLB7dHgfj8sytts11vslrhSZb2Dn9IObQ/+sXAIhTDAKNUDv/UrJhl9AW07VKT6uPXbM0irQhFvM5QGIfXY+2Pp5j4UxpUIgq1N7KSEFp/tPHLe5s9WrmrGfEVMK+uwcCaIOvFarApfLwxH4LrvQ==","gzip":true},"portfolio:data:caseStudies", values => Object.assign(caseStudies, values));

@@ -86,7 +86,9 @@
     find('.viewer-tab').textContent = demo.name.split(' · ')[0];
     const frame = document.createElement('iframe');
     frame.title = demo.name + '交互演示';
-    frame.src = new URL(demo.screen, base);
+    const screenUrl = new URL(demo.screen, base);
+    if (id === 'ai3') screenUrl.searchParams.set('v','login-flow-1');
+    frame.src = screenUrl;
     let tools;
     if (id === 'studio') {
       tools = document.createElement('button');

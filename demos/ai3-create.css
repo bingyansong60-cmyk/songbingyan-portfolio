@@ -1,0 +1,39 @@
+.phone:has(.ac-creator) .status { background: #666; }
+.phone:has(.ac-creator) > .home { display: none; }
+.page:has(.ac-creator) { overflow: hidden; }
+.ac-creator { display: flex; height: 100%; flex-direction: column; background: white; }
+.ac-back { flex: 1 1 0; min-height: 28px; width: 100%; background: linear-gradient(#0009, #0009), url("media/ai3-create/backdrop.webp") center top / 100% auto no-repeat, #666; position: relative; }
+.ac-back::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 12px; background: linear-gradient(transparent, white); }
+.ac-panel { flex: 0 0 auto; display: grid; grid-template-rows: 92px 54px 48px; background: #f4f5f5; border-radius: 16px; margin: 0 12px 12px; }
+.ac-reference { position: relative; padding: 12px; }
+.ac-upload { width: 68px; height: 68px; border-radius: 12px; background: #e7e8e8 center / cover; display: grid; place-content: center; justify-items: center; gap: 6px; font-size: 10px; }
+.ac-upload img { width: 15px; height: 15px; margin: 4px; }
+.ac-upload.has-preview > * { opacity: 0; }
+.ac-remove { position: absolute; top: 8px; left: 65px; width: 21px; height: 21px; border-radius: 100%; background: #222; color: white; }
+.ac-options, .ac-entry { border-top: .5px solid #fff; display: flex; align-items: center; padding: 0 12px; gap: 8px; }
+.ac-chip, .ac-words { height: 30px; border: .5px solid #eeeff0; background: #f4f5f5; border-radius: 6px; }
+.ac-chip { padding: 0 10px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
+.ac-select::after { content: ''; width: 8px; height: 5px; background: url("media/ai3-create/chevron.svg") center/contain no-repeat; }
+.ac-words, .ac-words > img { width: 30px; height: 30px; display: block; }
+.ac-entry input { min-width: 0; flex: 1; font: inherit; font-size: 14px; color: #191919; background: transparent; border: 0; padding: 0; height: 42px; outline: 0; }
+.ac-entry input::placeholder { color: #b5bed2; }
+.ac-send { display: grid; width: 24px; height: 24px; place-items: center; }
+.ac-send img { grid-area: 1/1; }
+.ac-send img:last-child { rotate: 180deg; }
+.ac-send:disabled { opacity: .4; }
+.ac-keyboard { flex: 0 0 min(291px, 36%); display: grid; grid-template-rows: repeat(4, minmax(24px, 42px)) 1fr; align-content: start; gap: 11px; background: #c7cbd0; padding: 10px 5px 15px; }
+.ac-keyrow { display: flex; gap: 6px; justify-content: center; height: 100%; }
+.ac-key { flex: 0 1 31px; background: #fff; border-radius: 5px; color: #121212; box-shadow: 0 1px 0 #0005; font: 22px/1 Arial, sans-serif; }
+.ac-keyrow:nth-child(3) { justify-content: space-between; }
+.ac-keyrow:nth-child(3) .ac-special { width: 42px; height: 100%; }
+.ac-keyrow:nth-child(3) .ac-special img { display: block; width: 100%; height: 100%; }
+.ac-special[aria-pressed=true] { filter: brightness(1.1); }
+.ac-lastrow .ac-key { flex: 1; font-size: 15px; background: #adb3bc; }
+.ac-lastrow .ac-key:nth-child(2) { flex: 2; background: #fff; }
+.ac-keyboard-tools { display: flex; justify-content: space-between; align-items: end; padding: 0 24px 8px 18px; }
+.ac-keyboard-tools .ac-special > img { display: block; width: 26px; height: 26px; }
+.ac-keyboard-tools > img { width: 15px; height: 25px; }
+@media (pointer: coarse) {
+  .ac-keyboard { display: none; }
+  .ac-panel { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
+}

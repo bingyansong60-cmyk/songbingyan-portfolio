@@ -1,0 +1,141 @@
+.materialsPage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #171717;
+  background: #f5f5f5;
+}
+.materialsPage [hidden] { display: none !important; }
+.phone:has(.materialsPage) > .home { display: none; }
+.materialsPage .pageHeader { flex: none; }
+.materialsPage .materialToggle {
+  inset: 0 12px auto auto;
+  height: 44px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.materialScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.materialList {
+  margin: 12px;
+  padding: 4px 16px;
+  background: #fff;
+  border-radius: 16px;
+}
+.materialRow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 59px;
+  gap: 10px;
+  text-align: left;
+}
+.materialRow img { flex: none; object-fit: contain; }
+.materialCopy { flex: 1; min-width: 0; }
+.materialCopy strong, .materialCopy small {
+  display: block;
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+}
+.materialCopy strong { font-size: 14px; font-weight: 500; line-height: 20px; }
+.materialCopy small { font-size: 11px; line-height: 15px; color: #999; }
+.materialMark {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #d5e2f4;
+  border-radius: 50%;
+}
+.materialRow[aria-pressed=true] .materialMark { background: #006dfe; border-color: #006dfe; }
+.materialRow[aria-pressed=true] .materialMark::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.materialActions {
+  position: relative;
+  flex: none;
+  display: flex;
+  gap: 12px;
+  height: 102px;
+  padding: 12px 20px 46px;
+  background: #fff;
+}
+.materialActions::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 134px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: #151515;
+}
+.materialActions button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  border-radius: 24px;
+  background: #f1f8ff;
+  color: #006dfe;
+  font-size: 14px;
+}
+.materialActions button:last-child { background: #006dfe; color: #fff; }
+.materialList.materialEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 351px;
+  padding: 120px 0 0;
+  color: #999;
+  font-size: 14px;
+  line-height: 20px;
+}
+.materialStatus {
+  position: absolute;
+  top: calc(50% - 22px);
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 80%);
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+}
+.materialStatus.saving::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgb(255 255 255 / 40%);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: material-spin .8s linear infinite;
+}
+@keyframes material-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .materialStatus.saving::before { animation: none; } }

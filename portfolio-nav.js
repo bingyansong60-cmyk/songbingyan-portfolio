@@ -23,17 +23,19 @@
     }
     nav.append(link);
   }
-  let homeVisible=false;
-  function syncHomeBackground() {
-    nav.classList.toggle('is-scrolled',homeVisible && window.scrollY>1);
+  function syncBackground() {
+    nav.classList.toggle('is-scrolled', window.scrollY > 1);
   }
-  if(!isCase) window.addEventListener('scroll',syncHomeBackground,{passive:true});
+  if (!isCase) {
+    window.addEventListener('scroll', syncBackground, {passive:true});
+    window.addEventListener('pageshow', syncBackground);
+  }
   function selectPage() {
     const [page,id]=(location.hash.slice(1)||'home').split('/');
     const detail=isCase || (page==='project' && projects.some(p=>p[0]===id));
-    homeVisible=!isCase && page==='home';
-    document.documentElement.classList.toggle('portfolio-home-page',homeVisible);
-    syncHomeBackground();
+    document.documentElement.classList.toggle('portfolio-home-page', !detail && page === 'home');
+    document.documentElement.classList.toggle('portfolio-nav-page', !detail);
+    syncBackground();
     if(detail){nav.remove();return;}
     if(!nav.isConnected) document.body.prepend(nav);
     const active=page==='project' || page==='work'?'projects':page;

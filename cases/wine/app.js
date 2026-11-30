@@ -3,7 +3,7 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const asset = key => window.caseAssets?.[key] || 'assets/' + key + (['baijiu','berry'].includes(key) ? '.svg' : '.webp');
+const asset = key => window.caseAssets?.[key] || 'https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/wine/assets/' + key + (['baijiu','berry'].includes(key) ? '.svg' : '.webp');
 const icons = {
   back:'m11 5-7 6 7 6M5 11h9a6 6 0 0 1 6 6',prev:'m14.5 5.5-6.5 6.5 6.5 6.5',next:'m9.5 5.5 6.5 6.5-6.5 6.5',
   right:'M4 12h15m-6-6 6 6-6 6',up:'M12 20V4m-6 6 6-6 6 6',external:'M6 18 18 6m-9 0h9v9',

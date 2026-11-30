@@ -1,0 +1,23 @@
+/* Figma's 375px chat canvas uses a 351px composer and a 291px writing column. */
+#form.composer {padding:11px;min-height:88px;}
+#form .inputrow {min-height:20px;}
+#form .inputrow > textarea {box-sizing:border-box;width:calc(100% - 36px);height:20px;padding:0;border:0;font-size:14px;line-height:20px;letter-spacing:normal;overflow-wrap:anywhere;scrollbar-width:none;}
+#form .inputrow > textarea::-webkit-scrollbar {display:none;}
+#form .inputrow > .composerMeasure {position:absolute;inset:0 auto auto 0;height:0;min-height:0;visibility:hidden;overflow:hidden;pointer-events:none;}
+#form #expand {width:24px;height:24px;}
+#form .tools {margin-top:16px;}
+#form #attachmentChips {height:68px;margin-bottom:24px;padding:0;display:flex;flex-wrap:nowrap;align-items:stretch;overflow-x:auto;scrollbar-width:none;}
+#form:has(#attachmentChips:not([hidden])) .tools {margin-top:8px;}
+#form #attachmentChips button {position:relative;flex:0 0 68px;height:68px;padding:0 4px;white-space:normal;word-break:break-word;overflow:hidden;}
+#form #attachmentChips button::after {content:'×';position:absolute;right:2px;top:2px;width:20px;height:20px;border-radius:50%;color:white;background:#292929aa;text-align:center;font:16px/20px sans-serif;}
+#form #attachmentChips img {width:100%;height:100%;object-fit:cover;}
+#form #attachmentChips button:has(img) {padding:0;}
+#form .typing {top:0;line-height:20px;max-width:291px;}
+#form .voiceHold {height:20px;}
+.phone[data-page="chat"]:has(#message:focus) .timeline {padding-bottom:24px;}
+.phone[data-page="chat"]:has(#message:focus) .bottom > .chips {display:none;}
+#editor {height:min(440px, 100%);max-height:100%;padding:0 20px;display:grid;grid-template-rows:44px minmax(0,1fr) 56px;gap:0;}
+#editor .editorBar {align-items:center;}
+#editor .editorBar button {font:inherit;min-height:40px;}
+#editor #draft {width:calc(100% - 10px);height:100%;min-height:0;padding:0;border:0;overflow-y:auto;outline:none;font-size:14px;line-height:20px;}
+#editor #draftSend {justify-self:end;align-self:center;}

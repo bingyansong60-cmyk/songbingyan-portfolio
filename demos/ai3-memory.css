@@ -1,0 +1,27 @@
+.phone:has(.ai-memory) .home {height:34px;background:#f5f5f5;padding-bottom:9px}
+.phone:has(.ai-memory) .status {background:#fff}
+.ai-memory {min-height:100%;background:#f5f5f5;color:#191919;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.ai-memory .ai-memory-header {background:#fff;font-weight:500}
+.ai-memory-header .ai-memory-clear {inset:0 15px 0 auto;height:44px;padding:0;color:#ff4d4f;font-family:inherit;font-size:14px;font-weight:500;line-height:20px}
+.ai-memory-header .ai-memory-clear:disabled {opacity:.45;cursor:default}
+.ai-memory-body {padding:12px}
+.ai-memory-setting {display:flex;align-items:center;gap:8px;height:60px;padding:0 20px;background:#fff;border-radius:12px;font-size:14px;line-height:20px}
+.ai-memory-setting img:last-child {margin-left:auto}
+.ai-memory-description {margin:12px 0 24px;font-size:11px;line-height:15px;color:#999}
+.ai-memory-description span {color:#191919}
+.ai-memory-list {margin:0;padding:0 20px;list-style:none;border-radius:12px;background:#fff}
+.ai-memory-row {position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:15px 0}
+.ai-memory-row + .ai-memory-row:not(:last-child)::before {content:"";position:absolute;inset:0 0 auto;height:1px;background:#f5f6f8}
+.ai-memory-row:last-child:not(:first-child) {padding-top:0}
+.ai-memory-entry {flex:1;min-width:0}
+.ai-memory-entry p {margin:0;font-size:14px;line-height:20px;color:#191919}
+.ai-memory-entry time {display:block;margin-top:4px;color:#b5bed2;font-size:12px;line-height:17px}
+.ai-memory-remove {position:relative;display:grid;place-items:center;width:18px;height:18px;padding:0}
+.ai-memory-remove::after {content:"";position:absolute;inset:-8px}
+.ai-memory-shade {position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:rgba(0,0,0,.8)}
+.ai-memory-confirm {width:min(280px,calc(100% - 32px));padding-top:32px;border-radius:20px;background:#fff;text-align:center;color:#191919;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.ai-memory-confirm h2 {margin:0;font-size:18px;line-height:25px;font-weight:600}
+.ai-memory-confirm p {margin:12px 0 0;color:#888;font-size:16px;line-height:24px}
+.ai-memory-confirm-actions {display:flex;gap:12px;padding:20px}
+.ai-memory-confirm-actions button {flex:1;height:44px;padding:0;border-radius:46px;background:rgba(23,131,255,.06);color:#006dfe;font-family:inherit;font-size:14px;font-weight:500}
+.ai-memory-confirm-actions button:last-child {background:#006dfe;color:#fff}
