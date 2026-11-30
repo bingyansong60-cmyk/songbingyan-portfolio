@@ -455,8 +455,6 @@ function renderProjectLongform([id,title]){
   window.scrollTo(0,0);
 }
 
-const featuredStoreProjects = new Set(['ai3', 'ezvend', 'life', 'merchant']);
-
 function addFeaturedLinks(card, id) {
   const title = workbookProjects[id].name;
   const projectLink = document.createElement('a');
@@ -468,26 +466,23 @@ function addFeaturedLinks(card, id) {
 
   const tags = card.lastElementChild.lastElementChild;
   tags.classList.add('featured-tags');
-  const link = document.createElement('a');
-  if (id === 'grabot') {
-    link.className = 'project-visit-link';
-    link.textContent = '访问网站';
-    link.href = 'https://www.grabot.com/';
-    link.setAttribute('aria-label', '访问 GRABOT 官网（在新标签页打开）');
-  } else {
-    if (!featuredStoreProjects.has(id)) return;
-    const stores = window.portfolioAppStores?.[id];
-    const platform = window.portfolioStorePlatform();
-    const store = stores?.[platform] || (platform === 'harmony' && stores?.android) || stores?.apple;
-    if (!store?.url) return;
-    link.className = 'featured-store-link';
-    link.textContent = '已上线';
-    link.href = store.url;
-    link.setAttribute('aria-label', '在' + store.name + '查看' + title + '（在新标签页打开）');
+  const stores = window.portfolioAppStores?.[id];
+  const platform = window.portfolioStorePlatform();
+  const store = stores?.[platform] || (platform === 'harmony' && stores?.android) || stores?.apple;
+  const officialWebsite = id === 'grabot';
+  const url = officialWebsite ? 'https://www.grabot.com/' : store?.url;
+  const badge = document.createElement(url ? 'a' : 'span');
+  badge.className = 'featured-release-badge';
+  badge.textContent = '已上线';
+  if (url) {
+    const destination = officialWebsite ? '访问 GRABOT 官网' : '在' + store.name + '查看' + title;
+    badge.classList.add(officialWebsite ? 'featured-website-link' : 'featured-store-link');
+    badge.href = url;
+    badge.target = '_blank';
+    badge.rel = 'noopener noreferrer';
+    badge.setAttribute('aria-label', '已上线，' + destination + '（在新标签页打开）');
   }
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  tags.append(link);
+  tags.append(badge);
 }
 
 let cleanProjectFilters;
