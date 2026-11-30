@@ -40,6 +40,28 @@
     document.body.prepend(header);
   }
 
+  const grabotBack = document.querySelector('[data-grabot-back]')
+    || (caseId === 'grabot' && document.querySelector('.standalone-detail-header .detail-shell-back'));
+  if (grabotBack) {
+    const from = new URLSearchParams(location.search).get('from');
+    if (/^(?:home|about(?:\/workflows)?|contact|projects(?:\/[a-z0-9-]+)?|project\/[a-z0-9-]+)$/.test(from) && from !== 'project/grabot') {
+      grabotBack.href = '../../#' + from;
+      grabotBack.addEventListener('click', event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const navigation = window.navigation;
+        const current = navigation?.currentEntry;
+        const prior = current && navigation.entries()[current.index - 1];
+        if (!prior?.url) return;
+        const previous = new URL(prior.url);
+        if (!previous.hash) previous.hash = 'home';
+        if (previous.href === grabotBack.href) {
+          event.preventDefault();
+          history.back();
+        }
+      });
+    }
+  }
+
   window.mountDetailShell = function ({root, projectId, title, backHref = '#projects'}) {
     window.cleanupDetailShell?.();
     document.body.classList.add('detail-shell-page');

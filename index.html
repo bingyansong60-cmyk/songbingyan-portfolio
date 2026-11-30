@@ -9,14 +9,15 @@ const projectLongforms = {
   ezvend: [1200,2177,23216],
   work: [1272,2268,21789],
   life: [1309,2609,34699],
-  grabot: [1311,2295,20245],
   merchant: [0,0,23093]
 };
 const caseImageSizes = '(max-width: 600px) 100vw, (max-width: 1489px) 94vw, 1400px';
 function caseImageSources(path) {
-  if (path.includes('/merchant-') || path.includes('/grabot-')) {
-    const version = path.endsWith('/grabot-18') ? '?v=2' : '';
-    return [[800,'-mobile'],[1440,'-sm'],[2800,'-2x'],[5760,'']].map(([w,suffix]) => path + suffix + '.webp' + version + ' ' + w + 'w').join(', ');
+  if (path.includes('/merchant-')) {
+    return [[800,'-mobile'],[1440,'-sm'],[2800,'-2x'],[5760,'']].map(([w,suffix]) => path + suffix + '.webp ' + w + 'w').join(', ');
+  }
+  if (path.endsWith('/ai3-24')) {
+    return [[1440,'-sm'],[2800,'-2x'],[4200,'']].map(([w,suffix]) => path + suffix + '.webp?v=watch-home-3 ' + w + 'w').join(', ');
   }
   // This photo's 4200px original is lighter than a quality-matched 2800px copy.
   const middle = path.endsWith('/life-08') ? '' : path + '-2x.webp?v=2 2800w, ';
@@ -44,7 +45,7 @@ function loadPageFile(src) {
 
 function preparePageAssets(hash) {
   const [page,id] = hash.slice(1).split('/');
-  if (page === 'project' && standaloneDetails.has(id)) return Promise.resolve();
+  if (page === 'project' && (id === 'grabot' || standaloneDetails.has(id))) return Promise.resolve();
   if (page === 'project' && Object.hasOwn(projectLongforms,id)) {
     const path = 'assets/case-artwork/' + id + '-00';
     let link = document.querySelector('link[data-case-cover]');
@@ -70,7 +71,7 @@ function preparePageAssets(hash) {
 }
 preparePageAssets(location.hash).catch(() => {});
 </script>
-<link rel="stylesheet" href="figma.css"><link rel="stylesheet" href="style.css?v=portfolio-exhibits-21"><script defer src="project-data.js?v=folio-catalog-30"></script><script defer src="demos/available.js?v=portfolio-review-3"></script><script defer src="detail-shell.js?v=case-only-1"></script><link rel="stylesheet" href="home-intro.css?v=portfolio-review-3"><script defer src="interview-data.js?v=resume-9ac1d238db6a"></script><script defer src="home-intro.js?v=case-only-1"></script><link rel="stylesheet" href="project-browser.css?v=portfolio-review-3"><script defer src="case-text.js"></script><script defer src="project-browser.js?v=open-projects-1"></script><script defer src="app.js?v=case-only-1"></script><link rel="stylesheet" href="detail-shell.css?v=portfolio-review-3">
+<link rel="stylesheet" href="figma.css"><link rel="stylesheet" href="style.css?v=portfolio-exhibits-21"><script defer src="project-data.js?v=folio-catalog-30"></script><script defer src="demos/available.js?v=portfolio-review-3"></script><script defer src="detail-shell.js?v=case-only-1"></script><link rel="stylesheet" href="home-intro.css?v=portfolio-review-3"><script defer src="interview-data.js?v=resume-9ac1d238db6a"></script><script defer src="home-intro.js?v=case-only-1"></script><link rel="stylesheet" href="project-browser.css?v=portfolio-review-3"><script defer src="case-text.js"></script><script defer src="project-browser.js?v=open-projects-1"></script><script defer src="app.js?v=grabot-watch-home-3"></script><link rel="stylesheet" href="detail-shell.css?v=portfolio-review-3">
 <link rel="stylesheet" href="portfolio-nav.css?v=portfolio-review-3">
 <script defer src="project-gallery.js?v=featured-gallery-19"></script>
 <script defer src="portfolio-nav.js?v=portfolio-review-3"></script>

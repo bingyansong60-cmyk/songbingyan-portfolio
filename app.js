@@ -396,7 +396,7 @@ function loadImagesNearReader(root) {
 
 function renderProjectLongform([id,title]){
   const [introStart,introEnd,end] = projectLongforms[id];
-  const imageWidth = ['grabot','merchant'].includes(id) ? 5760 : 4200;
+  const imageWidth = id === 'merchant' ? 5760 : 4200;
   const position = projectSequence.indexOf(id);
   const neighbor = (offset,label) => {
     const neighborIndex = (position + offset + projectSequence.length) % projectSequence.length;
@@ -410,11 +410,12 @@ function renderProjectLongform([id,title]){
       const nextY = Math.min(stop,y+1024);
       const height = Math.round(nextY*imageWidth/1920) - Math.round(y*imageWidth/1920);
       const path = 'assets/case-artwork/' + id + '-' + String(tile).padStart(2,'0');
+      const revisedWatch = id === 'ai3' && tile === 24;
       const sources = caseImageSources(path);
       const attributes = tile === 0
         ? `sizes="${caseImageSizes}" srcset="${sources}" src="${path}-sm.webp?v=2" fetchpriority="high"`
-        : `sizes="${caseImageSizes}" data-srcset="${sources}" data-src="${path}-sm.webp?v=2"`;
-      parts.push(`<div class="portfolio-art-tile" data-art-height="${nextY-y}"><a class="artwork-zoom-link" href="${path}.webp${path.endsWith('/grabot-18') ? '?v=2' : ''}" style="aspect-ratio:${imageWidth} / ${height}" aria-label="放大${title}第 ${tile+1} 段设计稿"><img ${attributes} width="${imageWidth}" height="${height}" alt="${title} · ${tile===0?'项目封面':'设计稿第 '+(tile+1)+' 段'}" decoding="async"></a></div>`);
+        : `sizes="${caseImageSizes}" data-srcset="${sources}" data-src="${path}-sm.webp?v=${revisedWatch ? 'watch-home-3' : '2'}"`;
+      parts.push(`<div class="portfolio-art-tile" data-art-height="${nextY-y}"><a class="artwork-zoom-link" href="${path}.webp${revisedWatch ? '?v=watch-home-3' : ''}" style="aspect-ratio:${imageWidth} / ${height}" aria-label="放大${title}第 ${tile+1} 段设计稿"><img ${attributes} width="${imageWidth}" height="${height}" alt="${title} · ${tile===0?'项目封面':'设计稿第 '+(tile+1)+' 段'}" decoding="async"></a></div>`);
       tile++;
     }
     return '<div class="portfolio-case-panel">'+parts.join('')+'</div>';
@@ -545,8 +546,17 @@ function render(){
   }
 }
 let routeVersion = 0;
-async function route(){
+async function route(event){
   const version = ++routeVersion;
+  if (/^#project\/grabot(?:\/|$)/.test(location.hash)) {
+    const detail = new URL('cases/grabot/', location.href);
+    if (event?.oldURL) {
+      const previous = new URL(event.oldURL);
+      detail.searchParams.set('from', previous.hash.slice(1) || 'home');
+    }
+    location.replace(detail.href);
+    return;
+  }
   try {
     await preparePageAssets(location.hash);
   } catch {
