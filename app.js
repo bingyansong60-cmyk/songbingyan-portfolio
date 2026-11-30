@@ -43,9 +43,7 @@ projects.push(...archiveProjects);
 projects.push(['channel','恒先锋｜渠道推广运营端','APP','','渠道推广 · 运营工具','面向行业从业者的智能推广与渠道运营工具。']);
 // The homepage and its gallery present the same projects in the same order.
 const homeFeaturedProjects = [
-  ['ai3', '292:2441'], ['ezvend', '297:2604'], ['life', '297:2631'],
-  ['grabot', '297:2650'], ['merchant', '298:6570'], ['studio', '298:6589'],
-  ['work'], ['pos']
+  ["ai3", "292:2441"], ["ezvend", "297:2604"], ["life", "297:2631"], ["merchant", "298:6570"], ["studio", "298:6589"], ["grabot", "297:2650"], ["work"], ["pos"]
 ];
 const cardDescriptions = Object.fromEntries(projects.map(p=>[p[0],p[5]]));
 for(const project of projects){
@@ -70,13 +68,21 @@ projects.push(
   ["red-coupon", "18 元券包｜红包领取活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒生活以红色红包突出 18 元券包，连接货柜弹窗、领取明细和手机号注册。"],
   ["app-coupon", "18 元货柜券｜APP 联动活动", "UI运营活动", "", "本地生活 · 货柜活动", "从货柜入口领券，再进入恒生活 APP 扫码购物。蓝绿色天空与草地贯穿弹窗、领取和下载环节。"],
   ["newcomer-coupon", "30 元新人券｜货柜拉新活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒小花 APP 的新人货柜券活动。小程序展示 30 元券包，下载页说明使用入口，H5 承接用户注册。"],
-  ['equipment-decals','设备贴纸设计','平面物料','','零售 · 充电设备','充电设备与零售售货柜的贴纸和操作标识。','portfolio-media/equipment-decals'],
+  ["mobility-decals", "出行设备贴纸", "平面物料", "", "新能源出行 · 充电设备", "双孔插座、十路和二十路充电站的机身面贴，以及扫码充电和现场使用指引。"],
+  ["vending-decals", "售货机贴纸", "平面物料", "", "智能零售 · 售货柜", "从柜门上的购物提示到整机的品牌识别，贴纸跟随机身分件落位，适配景区、酒店、医院和品牌定制货柜。"],
+  ["arcade-decals", "潮玩设备贴纸", "平面物料", "", "娱乐潮玩 · 游艺设备", "奇点 BOX 的蓝绿色盲盒机与两款橙色格斗机，分别通过机身侧贴、顶部标识和操作区贴纸组织整机视觉。"],
   ['company-profile','GRABOT｜公司简介设计','平面物料','','海外 · 智能零售','面向海外客户的英文公司介绍。','portfolio-media/company-profile'],
   ['brochures','画册设计','平面物料','','新能源出行 · 海外零售','劲来电画册与 GRABOT A5 画册。','portfolio-media/brochures'],
-  ['posters','海报设计','平面物料','','零售 · 潮玩 · 出行','奇点 BOX 潮玩九宫格、充电与零售海报。','portfolio-media/posters']
+  ["overseas-posters", "GRABOT｜海外品牌海报", "平面物料", "", "海外品牌 · 智能零售", "GRABOT 面向海外市场的两张英文海报，分别用于 G610 产品预售和圣诞节品牌传播。"],
+  ["collectible-posters", "奇点 BOX｜潮玩海报", "平面物料", "", "娱乐潮玩 · 零售设备", "以 T48 盲盒机为主角的九张系列海报，依次展示三款配色、潮玩 IP、预售与门店应用。"],
+  ["charging-posters", "出行充电推广海报", "平面物料", "", "新能源出行 · 充电服务", "围绕免费充电和电子充电卡两项服务，把优惠内容与参与方式放在首要阅读位置。"],
+  ["retail-posters", "零售与新品推广海报", "平面物料", "", "智能零售 · 新品推广", "面向商家的服务展架与开店邀约、面向用户的货柜券海报，以及恒智易 AI 录音卡预售物料。"],
+  ["figma-plugins", "拾用｜Figma 插件库官网", "官网", "", "设计工具 · 插件导航", "按设计任务和使用场景筛选 Figma 插件，查看插件信息与使用入口。"],
+  ["figma-fonts", "Figma 字体库官网", "官网", "", "设计工具 · 字体查询", "查找适合设计稿的字体，通过字样预览对比字体。"],
+  ["oppo-powerbank", "OPPO 充电宝｜屏幕 UI 设计", "硬件大屏", "", "充电设备 · 嵌入式屏幕", "在充电宝的小屏上呈现电量、功率、充放电状态和保护提示。"],
+  ["smartwatch", "恒小芯智能手表｜屏幕 UI", "硬件大屏", "", "可穿戴设备 · 智能硬件", "手表端的表盘与小屏信息展示。"]
 );
 const categories = {
-  APP: ['APP','macOS / Windows','macOS / Win'],
   '终端硬件':['硬件大屏'],
   '后台管理':['后台管理','Web']
 };
@@ -275,8 +281,8 @@ function bindToolkit(collage){
     const sitesLabel='设计网站';
     const resources=document.createElement('div');resources.className='toolkit-grid';
     entry(resources,'宋冰艳 · UI 设计作品集','#home','当前作品集');
-    entry(resources,'拾用 · Figma 插件导航','https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/','插件库');
-    entry(resources,'Figma 字体快速查询','https://bingyansong60-cmyk.github.io/font-library/','字体库');
+    entry(resources,'拾用 · Figma 插件导航','#project/figma-plugins','插件库');
+    entry(resources,'Figma 字体快速查询','#project/figma-fonts','字体库');
     entry(resources,'UI 设计资料库','https://bingyansong60-cmyk.github.io/ui-design-resource-library/','设计资源');
     heading('作品封面');
     const cards=grid();
@@ -286,9 +292,9 @@ function bindToolkit(collage){
       const record=workbookProjects[id];
       if(record?.status!=='已上线'||!projects.some(project=>project[0]===id))continue;
       const card=document.createElement('div');card.className='toolkit-project';cards.append(card);
-      entry(card,record.name,standaloneDetails.get(id)||casePages[id]||'#project/'+id,record.platform,record.cover?.src);
+      entry(card,record.name,standaloneDetails.get(id)||casePages[id]||'#project/'+id,record.platform,window.portfolioAccess.locked(id) ? '' : record.cover?.src);
       const demo=window.portfolioDemoFiles?.[id];
-      if(demo?.url||demo?.entry){
+      if(!window.portfolioAccess.locked(id) && (demo?.url||demo?.entry)){
         const link=external(document.createElement('a'));
         link.className='toolkit-demo';link.textContent='打开演示 ↗';
         link.setAttribute('aria-label',record.name+' · 打开演示');
@@ -521,6 +527,7 @@ function render(){
     homeFeaturedProjects.forEach(([id,n])=>{
       if (!n) return;
       const card=node(n);
+      card.dataset.featuredId=id;
       const project=projects.find(p=>p[0]===id);
       const textGroup=card.lastElementChild.firstElementChild;
       const title=textGroup.firstElementChild.querySelector('p');
@@ -557,10 +564,15 @@ function render(){
       titleGroup.firstElementChild.querySelector('p').textContent=project[1];
       const summary=card.querySelector('.project-card-summary');if(summary)summary.textContent=cardDescriptions[id]||project[5];
       const image=card.querySelector('img');image.src=workbookProjects[id].cover.src;image.alt=project[1]+'项目封面';image.loading='lazy';
-      const tag=card.lastElementChild.lastElementChild.querySelector('p');if(tag)tag.textContent=id==='work'?'AI 办公':'终端硬件';
+      const tag=card.lastElementChild.lastElementChild.querySelector('p');if(tag)tag.textContent={work:'AI 办公',pos:'终端硬件',haieasy:'AI 录音'}[id];
+      card.dataset.featuredId=id;
       // Cloning excludes event listeners; bind only this project's destination.
       go(card,'project/'+id);card.setAttribute('aria-label',project[1]);grid.append(card);
     });
+    for (const [id] of homeFeaturedProjects) {
+      const card=grid.querySelector('[data-featured-id="'+id+'"]');
+      if(card)grid.append(card);
+    }
   }
   if(key==='work')cleanProjectFilters = mountProjectBrowser(app.querySelector('.artboard'), id);
   if (!app.querySelector("portfolio-footer")) app.insertAdjacentHTML("beforeend", portfolioFooterHtml);
@@ -582,6 +594,18 @@ function render(){
 let routeVersion = 0;
 async function route(){
   const version = ++routeVersion;
+  const [targetPage,targetId] = location.hash.slice(1).split('/');
+  await window.portfolioAccess.ready;
+  if (version !== routeVersion) return;
+  const knownProject = targetPage === 'project' && (standaloneDetails.has(targetId) || projects.some(([id]) => id === targetId));
+  if (knownProject && window.portfolioAccess.locked(targetId)) {
+    const accepted = await window.portfolioAccess.ask();
+    if (version !== routeVersion) return;
+    if (!accepted) {
+      location.replace(projectListReturn.startsWith('#projects') ? projectListReturn : '#projects/all');
+      return;
+    }
+  }
   try {
     await preparePageAssets(location.hash);
   } catch {

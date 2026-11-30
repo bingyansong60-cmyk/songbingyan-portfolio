@@ -23,9 +23,17 @@ let projectTopic = '所有类别';
 
 const catalogCovers = new Map(featuredCovers);
 
-function getPortfolioCatalog() {
+const categoryOrder = {
+  APP: ['ai3','ezvend','life','merchant','studio','haieasy'],
+  H5: ['installment','auto','drama','book','health','arcade-h5','charge-h5'],
+  '小程序': ['cabinet','charging','arcade','box','box-saas','pinball']
+};
+function getPortfolioCatalog(platform) {
   const rows = new Map(projects.map(project => [project[0], project]));
-  const order = new Set([...catalogCovers.keys(), ...workOrder, ...archiveProjects.map(p => p[0]), ...rows.keys()]);
+  const homeIds = homeFeaturedProjects.map(([id]) => id);
+  const showHomeFirst = platform === '精选项目' || (platform === '全部项目' && !window.portfolioAccess?.isUnlocked());
+  const priority = showHomeFirst ? homeIds : categoryOrder[platform] || [];
+  const order = new Set([...priority, ...categoryOrder.APP, ...catalogCovers.keys(), ...workOrder, ...archiveProjects.map(p => p[0]), ...rows.keys()]);
   return [...order].map(id => rows.get(id)).filter(Boolean);
 }
 
@@ -54,12 +62,6 @@ const exhibitCovers = {
     "assets/portfolio-media/campaign-cover-3x.webp",
     3600
   ],
-  "equipment-decals": [
-    "assets/portfolio-media/equipment-decals.webp",
-    1200,
-    "assets/portfolio-media/equipment-decals-3x.webp",
-    3600
-  ],
   "company-profile": [
     "assets/portfolio-media/company-profile.webp",
     1000,
@@ -72,17 +74,58 @@ const exhibitCovers = {
     "assets/portfolio-media/brochures-3x.webp",
     3000
   ],
-  "posters": [
-    "assets/portfolio-media/posters.webp",
-    1000,
-    "assets/portfolio-media/posters-3x.webp",
-    3000
+  "mobility-decals": [
+    "cases/equipment-decals/assets/two-installed.webp",
+    1280,
+    "cases/equipment-decals/assets/two-installed-3x.webp",
+    5118
+  ],
+  "vending-decals": [
+    "cases/equipment-decals/assets/lake.webp",
+    757,
+    "cases/equipment-decals/assets/lake-3x.webp",
+    2271
+  ],
+  "arcade-decals": [
+    "cases/equipment-decals/assets/qidian-box.webp",
+    1450,
+    "cases/equipment-decals/assets/qidian-box-3x.webp",
+    11742
+  ],
+  "overseas-posters": [
+    "cases/posters/assets/g610-launch.webp",
+    1100,
+    "cases/posters/assets/g610-launch-3x.webp",
+    1125
+  ],
+  "collectible-posters": [
+    "cases/posters/assets/poster-01.webp",
+    700,
+    "cases/posters/assets/poster-01-3x.webp",
+    1125
+  ],
+  "charging-posters": [
+    "cases/posters/assets/free-charge.webp",
+    932,
+    "cases/posters/assets/free-charge-3x.webp",
+    1125
+  ],
+  "retail-posters": [
+    "cases/posters/assets/retail-poster.webp",
+    1100,
+    "cases/posters/assets/retail-poster-3x.webp",
+    1125
   ]
 };
 
 function getPortfolioCover(project) {
   if (exhibitCovers[project[0]]) return exhibitCovers[project[0]][0];
   const id = project[0];
+  const projectImage = {
+    'figma-plugins':'cases/figma-plugins/cover.webp', 'figma-fonts':'cases/figma-fonts/cover.webp',
+    'oppo-powerbank':'cases/oppo-powerbank/assets/cover.enc.json', smartwatch:'cases/smartwatch/assets/cover.enc.json'
+  }[id];
+  if (projectImage) return projectImage;
   const featured = catalogCovers.get(id);
   if (featured) return 'assets/project-list/' + (typeof featured === 'number' ? 'imgRectangle' + featured : featured) + '.webp';
   return workbookProjects[id]?.cover?.src || (project[6] ? 'assets/' + project[6] + '.webp' : '') ||
@@ -112,8 +155,8 @@ function mountProjectBrowser(frame, categoryRoute) {
     <div class="project-browser-contact"><p>需要一位认真负责的设计师吗？<br>很高兴能为您提供帮助，期待与您聊聊！</p><a href="#contact">联系我</a></div>
     ${portfolioFooterHtml}</section>`;
   const grid = frame.querySelector('.project-browser-grid');
-  const allProjects = getPortfolioCatalog();
-  const domains = new Map(allProjects.map(([id,title,,,type]) => [
+  const featuredIds = new Set(homeFeaturedProjects.map(([id]) => id));
+  const domains = new Map(projects.map(([id,title,,,type]) => [
     id, projectTopicRules.filter(([,match]) => match.test(type || title)).map(([label]) => label)
   ]));
   const topicGroup = frame.querySelector('.project-topics');
@@ -153,8 +196,8 @@ function mountProjectBrowser(frame, categoryRoute) {
     projectPlatform = label;
     frame.querySelector('.campaign-archive').hidden = label !== 'UI运营活动';
     const formats = categories[label] || [label];
-    platformProjects = allProjects.filter(([id,,format]) =>
-      label === '全部项目' || (label === '精选项目' ? catalogCovers.has(id) : formats.includes(format))
+    platformProjects = getPortfolioCatalog(label).filter(([id,,format]) =>
+      label === '全部项目' || (label === '精选项目' ? featuredIds.has(id) : formats.includes(format))
     );
     const available = new Set(platformProjects.flatMap(([id]) => domains.get(id)));
     if (!available.has(projectTopic)) projectTopic = '所有类别';
@@ -170,7 +213,8 @@ function mountProjectBrowser(frame, categoryRoute) {
     for (const project of platformProjects) {
       const [id,title,,date] = project;
       if (projectTopic !== '所有类别' && !domains.get(id).includes(projectTopic)) continue;
-      const src = getPortfolioCover(project);
+      const locked = window.portfolioAccess.locked(id);
+      const src = locked ? '' : getPortfolioCover(project);
       const link = document.createElement('a');
       link.href = standaloneDetails.get(id) || '#project/'+id;
       link.className = 'project-browser-card';
@@ -184,8 +228,21 @@ function mountProjectBrowser(frame, categoryRoute) {
           image.sizes = '(max-width:600px) 94vw, (max-width:900px) 46vw, 384px';
           image.srcset = cover[0] + ' ' + cover[1] + 'w, ' + cover[2] + ' ' + cover[3] + 'w';
         }
-        image.decoding = 'async'; image.alt = ''; image.src = src;
+        image.decoding = 'async'; image.alt = '';
+        if (src.endsWith('.enc.json')) {
+          window.portfolioAccess.loadCover(id, src).then(url => { image.src = url; }).catch(() => {
+            art.textContent = title;
+            art.classList.add('project-type-cover');
+          });
+        } else image.src = src;
         art.append(image);
+      } else if (locked) {
+        link.dataset.locked = '';
+        link.setAttribute('aria-label',title + '，输入密码解锁');
+        const status = document.createElement('span');
+        status.className = 'folio-lock';
+        status.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8.5" width="12" height="9" rx="2"/><path d="M6.5 8.5v-3a3.5 3.5 0 0 1 7 0v3"/></svg>解锁查看';
+        art.append(status);
       } else {
         art.classList.add('project-type-cover');
         art.textContent = title.split('｜')[0];
@@ -246,5 +303,10 @@ function mountProjectBrowser(frame, categoryRoute) {
   const observer = new ResizeObserver(updateArrows);
   observer.observe(track);
   observer.observe(track.lastElementChild);
-  return () => observer.disconnect();
+  const refreshAccess = () => changePlatform(projectPlatform);
+  window.addEventListener('portfolio:unlocked', refreshAccess);
+  return () => {
+    observer.disconnect();
+    window.removeEventListener('portfolio:unlocked', refreshAccess);
+  };
 }

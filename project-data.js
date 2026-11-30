@@ -326,9 +326,9 @@ const workbookProjects = {
     "status": "已上线",
     "team": "本人负责 UI 设计；协作产品经理、研发工程师、测试及运营人员",
     "cover": {
-      "src": "assets/portfolio-media/pos-hero-card.webp",
-      "width": 1100,
-      "height": 423
+      "src": "cases/pos/assets/grabot-cover-mobile-hd.webp",
+      "width": 2048,
+      "height": 1514
     }
   },
   "vertical": {

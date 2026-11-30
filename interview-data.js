@@ -7,7 +7,6 @@ const portfolioInterviewData = {
   "ordering": "priority 为首页招聘问答的建议顺序。排序依据为常见面试主题和作品相关度。",
   "homepage": [
     "Q001",
-    "Q002",
     "Q007",
     "Q044",
     "Q003",
@@ -87,7 +86,6 @@ const portfolioInterviewData = {
     {
       "id": "Q002",
       "priority": 2,
-      "homepage_label": "哪些是你独立做的？",
       "audience": [
         "老板",
         "设计负责人"
