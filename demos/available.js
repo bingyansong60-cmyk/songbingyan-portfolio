@@ -99,6 +99,10 @@ window.portfolioAppStores = {
     "apple": {
       "name": "App Store",
       "url": "https://apps.apple.com/cn/app/id1607054023"
+    },
+    "android": {
+      "name": "PP 助手",
+      "url": "https://wap.pp.cn/app_BycxdzYqdzD/"
     }
   },
   "channel": {

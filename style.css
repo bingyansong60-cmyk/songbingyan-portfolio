@@ -425,6 +425,20 @@ body{margin:0;color:#111;font-family:"PingFang SC","Microsoft YaHei","Noto Sans 
 
 .project-visit-link{margin-left:auto;align-self:center;white-space:nowrap;font-size:14px;line-height:1.5;color:#75757d;text-decoration:none;cursor:pointer;transition:color .2s}.project-visit-link:hover{color:#111;text-decoration:underline;text-underline-offset:4px}.project-visit-link:focus-visible{outline:2px solid #786de8;outline-offset:4px}
 
+
+.featured-project-link{position:absolute;inset:0;z-index:1;border-radius:16px}
+.featured-project-link:focus-visible{outline:2px solid #7378fb;outline-offset:-3px}
+.artboard .featured-tags{flex-wrap:wrap;overflow:visible;min-height:24px}
+.featured-tags :is(.featured-store-link,.project-visit-link){position:relative;z-index:2}
+.featured-store-link{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:2px 8px;box-sizing:border-box;border-radius:3px;background:#edf5f0;color:#33684d;font-size:12px;line-height:1.4;text-decoration:none;white-space:nowrap}
+.featured-store-link::after{content:"↗";font-size:12px;line-height:1}
+.featured-store-link:hover{background:#deeee3;color:#214f38}
+.featured-store-link:focus-visible{outline:2px solid #33684d;outline-offset:-2px}
+@media(pointer:coarse){
+  .artboard .featured-tags:has(.featured-store-link,.project-visit-link){min-height:44px}
+  .featured-tags :is(.featured-store-link,.project-visit-link)::before{content:"";position:absolute;top:50%;inset-inline:0;height:44px;transform:translateY(-50%)}
+}
+
 .archive-designs a{display:block;cursor:zoom-in}
 .archive-designs img{display:block;width:100%;height:auto}
 

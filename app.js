@@ -455,6 +455,41 @@ function renderProjectLongform([id,title]){
   window.scrollTo(0,0);
 }
 
+const featuredStoreProjects = new Set(['ai3', 'ezvend', 'life', 'merchant']);
+
+function addFeaturedLinks(card, id) {
+  const title = workbookProjects[id].name;
+  const projectLink = document.createElement('a');
+  projectLink.className = 'featured-project-link';
+  projectLink.href = '#project/' + id;
+  projectLink.setAttribute('aria-label', '查看' + title + '项目详情');
+  card.dataset.action = '';
+  card.firstElementChild.after(projectLink);
+
+  const tags = card.lastElementChild.lastElementChild;
+  tags.classList.add('featured-tags');
+  const link = document.createElement('a');
+  if (id === 'grabot') {
+    link.className = 'project-visit-link';
+    link.textContent = '访问网站';
+    link.href = 'https://www.grabot.com/';
+    link.setAttribute('aria-label', '访问 GRABOT 官网（在新标签页打开）');
+  } else {
+    if (!featuredStoreProjects.has(id)) return;
+    const stores = window.portfolioAppStores?.[id];
+    const platform = window.portfolioStorePlatform();
+    const store = stores?.[platform] || (platform === 'harmony' && stores?.android) || stores?.apple;
+    if (!store?.url) return;
+    link.className = 'featured-store-link';
+    link.textContent = '已上线';
+    link.href = store.url;
+    link.setAttribute('aria-label', '在' + store.name + '查看' + title + '（在新标签页打开）');
+  }
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  tags.append(link);
+}
+
 let cleanProjectFilters;
 function render(){
   cleanProjectFilters?.();
@@ -494,16 +529,6 @@ function render(){
       if(tag)tag.textContent={ai3:'AI APP',ezvend:'海外零售',life:'数字生活',grabot:'品牌官网',merchant:'商家运营',studio:'AI 影像'}[id];
       const record=workbookProjects[id];
       if(record?.cover&&card.querySelector('img'))card.querySelector('img').src=record.cover.src;
-      go(card,'project/'+id);
-      if(id==='grabot'){
-        const visit=document.createElement('a');
-        visit.className='project-visit-link';visit.textContent='访问网站';
-        visit.href='https://www.grabot.com/';visit.target='_blank';visit.rel='noopener noreferrer';
-        visit.setAttribute('aria-label','访问 GRABOT 官网（新标签页）');
-        visit.addEventListener('click',event=>event.stopPropagation());
-        visit.addEventListener('keydown',event=>event.stopPropagation());
-        card.lastElementChild.lastElementChild.append(visit);
-      }
     });
   }
   if(key==='home'){
@@ -520,12 +545,13 @@ function render(){
       const image=card.querySelector('img');image.src=workbookProjects[id].cover.src;image.alt=project[1]+'项目封面';image.loading='lazy';
       const tag=card.lastElementChild.lastElementChild.querySelector('p');if(tag)tag.textContent={work:'AI 办公',pos:'终端硬件',haieasy:'AI 录音'}[id];
       card.dataset.featuredId=id;
-      // Cloning excludes event listeners; bind only this project's destination.
-      go(card,'project/'+id);card.setAttribute('aria-label',project[1]);grid.append(card);
+      grid.append(card);
     });
     for (const [id] of homeFeaturedProjects) {
       const card=grid.querySelector('[data-featured-id="'+id+'"]');
-      if(card)grid.append(card);
+      if (!card) continue;
+      addFeaturedLinks(card, id);
+      grid.append(card);
     }
   }
   if(key==='work')cleanProjectFilters = mountProjectBrowser(app.querySelector('.artboard'), id);

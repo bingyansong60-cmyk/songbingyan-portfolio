@@ -13,14 +13,19 @@
     return header;
   }
 
-  function appendStoreLink(header, stores) {
+  function storePlatform() {
     const device = navigator.userAgent + ' ' + (navigator.userAgentData?.platform || navigator.platform || '');
     let platform;
     if (/HarmonyOS|OpenHarmony|Harmony OS|ArkWeb/i.test(device)) platform = 'harmony';
     else if (/Android/i.test(device)) platform = 'android';
     else if (/iPhone|iPad|iPod|Macintosh|MacIntel|Mac OS/i.test(device)) platform = 'apple';
 
-    const store = stores?.[platform];
+    return platform;
+  }
+  window.portfolioStorePlatform = storePlatform;
+
+  function appendStoreLink(header, stores) {
+    const store = stores?.[storePlatform()];
     if (!store) return;
     const link = document.createElement('a');
     link.className = 'detail-shell-trial detail-shell-store';

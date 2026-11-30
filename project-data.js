@@ -17,7 +17,7 @@ const workbookProjects = {
   },
   "ai3": {
     "row": 2,
-    "name": "恒智易 AI｜智能体创作平台 3.0",
+    "name": "恒智易 AI App",
     "platform": "APP",
     "date": "2026年4月至今",
     "type": "AI 智能体应用、产品改版、多端适配\nAI 人工智能 · 海外 App · 多语言本地化 · iPad 适配",
@@ -33,7 +33,7 @@ const workbookProjects = {
   },
   "work": {
     "row": 3,
-    "name": "恒智易 Work｜AI 智能办公工作台",
+    "name": "智易 Work AI",
     "platform": "macOS / Windows",
     "date": "2026年10月至11月 · 2个月",
     "type": "AI 智能办公 / 桌面端应用设计",
@@ -61,7 +61,7 @@ const workbookProjects = {
   },
   "life": {
     "row": 4,
-    "name": "恒生活｜数字生活用户端",
+    "name": "恒生活App",
     "platform": "APP",
     "date": "2024年9月至今",
     "type": "数字生活平台、智能零售、本地生活服务、APP 改版与业务迭代",
@@ -77,7 +77,7 @@ const workbookProjects = {
   },
   "ezvend": {
     "row": 5,
-    "name": "EZvend｜海外智能售货运营端",
+    "name": "EZvend App",
     "platform": "APP",
     "date": "2026年1月至今",
     "type": "海外智能零售 / B 端运营管理 / 国际化 APP / 智能硬件生态",
@@ -93,7 +93,7 @@ const workbookProjects = {
   },
   "merchant": {
     "row": 6,
-    "name": "恒掌柜｜智能货柜商家端",
+    "name": "恒掌柜 App",
     "platform": "APP",
     "date": "2024年9月至今",
     "type": "",
@@ -109,7 +109,7 @@ const workbookProjects = {
   },
   "studio": {
     "row": 7,
-    "name": "恒智影 AI｜智能影像创作平台",
+    "name": "恒智影 AI",
     "platform": "APP",
     "date": "2026年7月至8月 · 2个月",
     "type": "0–1 独立负责\nAI 产品设计\nUI/UX 设计\n设计体系搭建",
@@ -153,7 +153,7 @@ const workbookProjects = {
   },
   "cabinet": {
     "row": 9,
-    "name": "恒生活｜智能货柜服务小程序",
+    "name": "恒生活小程序",
     "platform": "小程序",
     "date": "2026年4月至5月 · 2个月",
     "type": "智能零售 / IoT / 小程序",
@@ -169,7 +169,7 @@ const workbookProjects = {
   },
   "charging": {
     "row": 10,
-    "name": "劲来电｜智能充电服务小程序",
+    "name": "劲来电 小程序",
     "platform": "小程序",
     "date": "2025年4月",
     "type": "智能硬件 / IoT / 新能源出行",
@@ -185,7 +185,7 @@ const workbookProjects = {
   },
   "arcade": {
     "row": 11,
-    "name": "智能游艺与潮玩服务小程序",
+    "name": "小橙游艺 小程序",
     "platform": "小程序",
     "date": "2025年5月",
     "type": "",
@@ -201,7 +201,7 @@ const workbookProjects = {
   },
   "box": {
     "row": 12,
-    "name": "恒生活盲盒／奇点·BOX扫码小程序",
+    "name": "奇点·BOX小程序",
     "platform": "小程序",
     "date": "2025年8月",
     "type": "智能零售 / 潮玩消费 / 微信小程序 / 软硬件联动",
@@ -233,7 +233,7 @@ const workbookProjects = {
   },
   "pinball": {
     "row": 14,
-    "name": "恒生活 - 弹珠机",
+    "name": "弹珠机",
     "platform": "小程序",
     "date": "2026年6月",
     "type": "线下游艺 / 会员服务 / 微信小程序 / 设备交互",
@@ -249,7 +249,7 @@ const workbookProjects = {
   },
   "grabot": {
     "row": 15,
-    "name": "GRABOT｜海外智能零售品牌官网",
+    "name": "GRABOT官网",
     "platform": "官网",
     "date": "2025年11月",
     "type": "海外品牌官网 / 智能零售 / B端营销展示 / Web设计",
@@ -301,7 +301,7 @@ const workbookProjects = {
   },
   "wine": {
     "row": 16,
-    "name": "智能酒柜｜零售终端 UI",
+    "name": "智能酒柜售终端",
     "platform": "硬件大屏",
     "date": "2026年4月",
     "type": "酒类零售 / 智能终端 / 触控大屏 / 购买与取货服务",
@@ -317,7 +317,7 @@ const workbookProjects = {
   },
   "pos": {
     "row": 17,
-    "name": "海外智能售货 POS｜运营终端 UI",
+    "name": "智能售货 POS终端",
     "platform": "硬件大屏",
     "date": "2026年5月",
     "type": "海外智能零售 / 消费者支付终端 / 嵌入式UI / 英文交互",
@@ -333,7 +333,7 @@ const workbookProjects = {
   },
   "vertical": {
     "row": 18,
-    "name": "盲盒机｜终端 UI",
+    "name": "盲盒机终端",
     "platform": "硬件大屏",
     "date": "2025年10月",
     "type": "潮玩零售 / 智能硬件大屏 / 多尺寸适配 / 版本升级",
@@ -349,7 +349,7 @@ const workbookProjects = {
   },
   "charge-h5": {
     "row": 19,
-    "name": "劲来电｜商家运营 H5",
+    "name": "劲来电商家端 H5",
     "platform": "H5",
     "date": "2025年3月1日至今",
     "type": "充电运营 / B端管理工具 / 移动H5 / 物联网设备管理",
@@ -365,7 +365,7 @@ const workbookProjects = {
   },
   "arcade-h5": {
     "row": 20,
-    "name": "小橙游艺｜商家运营 H5",
+    "name": "小橙游艺商家端 H5",
     "platform": "H5",
     "date": "2025年8月1日至今",
     "type": "游艺运营 / B端管理工具 / 移动H5 / 设备管理",
@@ -381,7 +381,7 @@ const workbookProjects = {
   },
   "drama": {
     "row": 21,
-    "name": "恒生活APP｜短剧内容服务 H5",
+    "name": "短剧内容服务 H5",
     "platform": "H5",
     "date": "2026年7月",
     "type": "内容消费 / 短视频娱乐 / App内嵌H5 / C端体验",
@@ -397,7 +397,7 @@ const workbookProjects = {
   },
   "book": {
     "row": 22,
-    "name": "恒生活APP｜小说内容服务 H5",
+    "name": "小说内容服务 H5",
     "platform": "H5",
     "date": "2026年9月",
     "type": "数字阅读 / 内容服务 / App内嵌H5 / C端体验",
@@ -477,7 +477,7 @@ const workbookProjects = {
   },
   "work-platform": {
     "row": 27,
-    "name": "智易 Work｜平台管理端",
+    "name": "智易 Work 平台管理系统",
     "platform": "WEB",
     "date": "2026年10月",
     "type": "企业级 AI 服务运营与多租户管理系统",
@@ -493,7 +493,7 @@ const workbookProjects = {
   },
   "work-enterprise": {
     "row": 28,
-    "name": "智易 Work｜企业后台",
+    "name": "智易 Work 企业管理系统",
     "platform": "WEB",
     "date": "2026年10月",
     "type": "企业 AI 应用配置与组织资源管理系统",
