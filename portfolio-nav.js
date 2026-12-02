@@ -17,9 +17,7 @@
     link.textContent = label;
     link.href = isCase ? new URL('#' + route, root).href : '#' + route;
     if (route === 'resume') {
-      if (!isCase) link.href = portfolioInterviewData.actions.resume.url;
-      link.target = '_blank';
-      link.rel = 'noopener';
+      link.href = isCase ? new URL('#resume', root).href : '#resume';
     }
     nav.append(link);
   }
