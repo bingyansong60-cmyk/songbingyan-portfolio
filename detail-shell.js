@@ -84,7 +84,33 @@
       (root.querySelector('.portfolio-case-paper')||root).prepend(overview);
     }
     appendStoreLink(header, window.portfolioAppStores?.[projectId]);
+    const progress = document.createElement('div');
+    progress.className = 'case-reading-progress';
+    progress.setAttribute('aria-hidden','true');
+    header.append(progress);
+    const scroller = root.matches('.portfolio-case') ? root : window;
+    const updateProgress = () => {
+      const el = scroller === window ? document.documentElement : root;
+      progress.style.transform = 'scaleX(' + Math.min(1,Math.max(0,el.scrollTop / Math.max(1,el.scrollHeight-el.clientHeight))) + ')';
+    };
+    scroller.addEventListener('scroll',updateProgress,{passive:true});
+    window.addEventListener('resize',updateProgress);
+    updateProgress();
+    const sections = [...root.querySelectorAll('.case-quick-overview,.portfolio-case-panel,.portfolio-intro,.portfolio-neighbors')];
+    if(sections.length > 1){
+      const nav=document.createElement('nav');nav.className='case-reading-nav';nav.setAttribute('aria-label','项目阅读导航');
+      let artwork=0;
+      sections.forEach(section=>{
+        const button=document.createElement('button');button.type='button';
+        button.textContent=section.matches('.case-quick-overview')?'速览':section.matches('.portfolio-intro')?'项目介绍':section.matches('.portfolio-neighbors')?'更多项目':(++artwork===1?'设计展示':'详细设计');
+        button.addEventListener('click',()=>section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+        nav.append(button);
+      });
+      (root.querySelector('.portfolio-case-paper')||root).prepend(nav);
+    }
     window.cleanupDetailShell = () => {
+      scroller.removeEventListener('scroll',updateProgress);
+      window.removeEventListener('resize',updateProgress);
       header.remove();
       document.body.classList.remove('detail-shell-page');
       window.cleanupDetailShell = null;
