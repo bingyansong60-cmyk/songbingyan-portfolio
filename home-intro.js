@@ -101,6 +101,7 @@ function mountHomeIntro(frame, featured) {
             <div class="intro-shortcuts" aria-label="快捷入口">
               <div class="intro-shortcut-row" data-interview-topics aria-label="推荐提问"></div>
               <div class="intro-shortcut-row">
+                <a href="#projects">精选作品 <span>↗</span></a>
                 <a href="#contact">联系我 <span>↗</span></a>
                 <a href="${portfolioInterviewData.actions.resume.url}" target="_blank" rel="noopener">简历&amp;作品集 <span>↗</span></a>
                 <a href="#about">关于我 <span>↗</span></a>
@@ -110,7 +111,7 @@ function mountHomeIntro(frame, featured) {
         </div>
         <form class="intro-question">
           <span class="intro-prompt" aria-hidden="true">›_</span>
-          <input type="text" aria-label="向宋冰艳提问" placeholder="问问冰艳的作品或设计经历……" maxlength="220" autocomplete="off">
+          <input type="text" aria-label="向宋冰艳提问" placeholder="作品集智能导览：了解项目或设计经历……" maxlength="220" autocomplete="off">
           <button type="submit" aria-label="发送问题" disabled>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -157,8 +158,8 @@ function mountHomeIntro(frame, featured) {
       if (action === 'projects') return project ? projectLink(project) : {label: showPortfolio ? '浏览全部作品' : item.label, href: '#projects'};
       if (action === 'resume') return {label: item.label, href: item.url};
       const url = new URL(item.url);
-      const internal = url.hostname === new URL(portfolioInterviewData.actions.projects.url).hostname;
-      return {label: item.label, href: internal ? (url.pathname === '/' && url.hash ? url.hash : url.pathname + url.search + url.hash) : item.url};
+      const internal = url.origin === location.origin && url.pathname === location.pathname;
+      return {label: item.label, href: internal ? (url.hash || url.pathname + url.search) : item.url};
     });
     if (entry.id === 'Q007') links.push({label:'看我的设计工作流', href:'#about/workflows'});
     return {text:entry.answer, links, next:entry.follow_ups, project, showPortfolio};
