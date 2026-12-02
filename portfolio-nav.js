@@ -74,43 +74,6 @@
     back.setAttribute('aria-hidden',String(!flipped));
     card.setAttribute('aria-label',flipped?back.textContent+'，点击翻回':card.dataset.frontLabel);
   });
-  if (!isCase) {
-    const corner=document.createElement('button');
-    corner.hidden=true;corner.type='button';corner.className='play-corner';corner.setAttribute('aria-label','揭开页角，进入项目画廊');corner.setAttribute('aria-haspopup','dialog');
-    corner.innerHTML='<span class="play-hint" aria-hidden="true">揭开看看<svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5c0 6 11 2 8-1C7 1 3 6 8 10s12 3 17 6m-6-1 6 1-1-6"/></svg></span><span class="play-fold" aria-hidden="true"></span>';
-    const play=document.createElement('dialog');
-    document.body.append(corner,play);
-    const openPlay=createProjectGallery(play,corner);
-    corner.addEventListener('click',openPlay);
-    let start;
-    corner.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];corner.setPointerCapture(e.pointerId);});
-    corner.addEventListener('pointermove',e=>{if(start){const delta=Math.max(0,Math.min(95,(start[0]-e.clientX+start[1]-e.clientY)/2));corner.style.setProperty('--stretch',delta+'px');}});
-    corner.addEventListener('pointerup',e=>{if(start && ((start[0]-e.clientX)+(start[1]-e.clientY)>42))openPlay();start=null;corner.style.removeProperty('--stretch');});
-    corner.addEventListener('pointercancel',()=>{start=null;corner.style.removeProperty('--stretch');});
-    function syncCorner(){
-      if(play.open) return;
-      const route=location.hash.slice(1).split('/')[0]||'home';
-      const page=document.scrollingElement;
-      const ready=document.querySelector('#app portfolio-footer');
-      const atEnd=ready && page && page.scrollHeight-page.clientHeight-page.scrollTop<=2;
-      corner.hidden=!(['home','about','contact'].includes(route) && atEnd);
-    }
-    function routeChanged(){
-      corner.hidden=true;
-      if(play.open) play.close();
-      requestAnimationFrame(syncCorner);
-    }
-    const pageSize=new ResizeObserver(syncCorner);
-    pageSize.observe(document.body);
-    pageSize.observe(document.getElementById('app'));
-    document.addEventListener('scroll',syncCorner,{passive:true});
-    window.addEventListener('resize',syncCorner,{passive:true});
-    window.addEventListener('pageshow',syncCorner);
-    window.addEventListener('hashchange',routeChanged);
-    play.addEventListener('close',syncCorner);
-    syncCorner();
-  }
-
   selectPage();
   window.addEventListener('hashchange', selectPage);
 })();
