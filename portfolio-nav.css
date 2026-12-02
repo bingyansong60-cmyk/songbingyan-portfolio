@@ -61,7 +61,8 @@ body.detail-shell-page #app:has(> .portfolio-case) {
 }
 @media(max-width:620px){
   :root {--portfolio-nav-height:60px}
-  nav.portfolio-main-nav {gap:12px}
+  nav.portfolio-main-nav {gap:clamp(0px, 1.5vw, 8px)}
+  nav.portfolio-main-nav > a {padding-inline:clamp(3px, 1.2vw, 7px)}
 }
 @media print {
   nav.portfolio-main-nav {display:none}

@@ -19,9 +19,9 @@ const portfolioInterviewData = {
       "source": "作品集首页 · 精选作品"
     },
     "resume": {
-      "label": "查看简历",
-      "url": "assets/song-bingyan-resume.pdf?v=9ac1d238db6a",
-      "source": "作品集首页 · 简历"
+      "label": "查看简历&作品集",
+      "url": "assets/song-bingyan-resume.pdf?v=ee8ffd3db4b5",
+      "source": "作品集首页 · 简历&作品集"
     },
     "about": {
       "label": "关于我",
@@ -562,7 +562,7 @@ const portfolioInterviewData = {
         "个人资料"
       ],
       "question": "能发一份简历吗？",
-      "answer": "可以，点「查看简历」就能看我的经历。如果你想结合项目看，可以先读最近一段经历，再对照恒智易和 EZvend 这两个案例。",
+      "answer": "可以，点「查看简历&作品集」就能看到我的工作经历和精选项目。如果你想结合项目看，可以先读最近一段经历，再对照恒智易和 EZvend 这两个案例。",
       "aliases": [
         "简历下载",
         "有 PDF 简历吗",

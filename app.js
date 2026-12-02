@@ -136,7 +136,7 @@ function setupContactMethods() {
   const icon = node('141:393');
   icon.className = 'resume-pdf-icon';
   icon.innerHTML = '<svg viewBox="0 0 78 99" aria-hidden="true"><path d="M14 4h34l17 17v65c0 4-3 7-7 7H14c-4 0-7-3-7-7V11c0-4 3-7 7-7Z" fill="#fff8f7" stroke="#f2c9c4" stroke-width="2"/><path d="M48 4v13a5 5 0 0 0 5 5h12" fill="#ffd8d2"/><path d="M20 34h25m-25 8h16" fill="none" stroke="#e4b9b5" stroke-width="3" stroke-linecap="round"/><rect x="2" y="53" width="53" height="26" rx="6" fill="#c94539"/><text x="28" y="71" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="15" font-weight="bold" letter-spacing="1">PDF</text></svg>';
-  node('141:388').textContent = '查看个人简历，或通过微信、邮箱、电话联系我。';
+  node('190:15124').href = portfolioInterviewData.actions.resume.url;
   methods.className = 'contact-methods-grid';
   methods.replaceChildren();
   const contacts = [
@@ -174,7 +174,6 @@ function bindNavigation(page){
   });
   const ids={'292:1854':'contact','612:13649':'resume','292:1861':'projects','614:16774':'contact','614:16782':'contact','614:16789':'contact','644:13607':'projects'};
   Object.entries(ids).forEach(([id,key])=>go(node(id),key));
-  go(node('190:15124'),'resume');
   for (const [id, label, value] of [
     ['692:14830', '邮箱', 'Sliu6de@163.com'],
     ['330:47676', '电话', '15701242481'],

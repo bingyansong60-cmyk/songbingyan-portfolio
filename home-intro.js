@@ -102,7 +102,7 @@ function mountHomeIntro(frame, featured) {
               <div class="intro-shortcut-row" data-interview-topics aria-label="推荐提问"></div>
               <div class="intro-shortcut-row">
                 <a href="#contact">联系我 <span>↗</span></a>
-                <a href="${portfolioInterviewData.actions.resume.url}" target="_blank" rel="noopener">看简历 <span>↗</span></a>
+                <a href="${portfolioInterviewData.actions.resume.url}" target="_blank" rel="noopener">简历&amp;作品集 <span>↗</span></a>
                 <a href="#about">关于我 <span>↗</span></a>
               </div>
             </div>

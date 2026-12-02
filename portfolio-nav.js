@@ -9,7 +9,7 @@
   nav.setAttribute('aria-label', '主导航');
   const links = [
     ['首页', 'home'], ['项目', 'projects'], ['关于我', 'about'],
-    ['简历', 'resume'], ['联系我', 'contact']
+    ['简历&作品集', 'resume'], ['联系我', 'contact']
   ];
   for (const [label, route] of links) {
     const link = document.createElement('a');
