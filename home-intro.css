@@ -216,3 +216,5 @@
 .artboard [data-node-id="330:47576"]>p:not(.about-hello){width:100%;font-size:clamp(16px,1.28vw,18px);line-height:2;word-break:normal;overflow-wrap:break-word}
 .artboard [data-node-id="330:47576"]>p:not(.about-hello)>span{line-height:inherit}
 @media(max-width:600px){.artboard [data-node-id="330:47576"]{gap:16px}}
+
+@media(max-width:600px){.intro-question input{font-size:16px}.intro-question button{width:44px;height:44px}.intro-shortcuts :is(button,a){min-height:44px}.intro-question{backdrop-filter:none;background:#fff}}
