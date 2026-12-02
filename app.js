@@ -43,7 +43,7 @@ projects.push(...archiveProjects);
 projects.push(['channel','恒先锋｜渠道推广运营端','APP','','渠道推广 · 运营工具','面向行业从业者的智能推广与渠道运营工具。']);
 // The homepage and its gallery present the same projects in the same order.
 const homeFeaturedProjects = [
-  ["ai3", "292:2441"], ["ezvend", "297:2604"], ["life", "297:2631"], ["merchant", "298:6570"], ["studio", "298:6589"], ["grabot", "297:2650"], ["work"], ["pos"]
+  ["ai3", "292:2441"], ["studio", "298:6589"], ["work"], ["ezvend", "297:2604"], ["life", "297:2631"], ["merchant", "298:6570"]
 ];
 const cardDescriptions = Object.fromEntries(projects.map(p=>[p[0],p[5]]));
 for(const project of projects){
@@ -95,7 +95,7 @@ function action(el,fn){
   el.addEventListener('click',fn);
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});
 }
-function go(el,key){action(el,()=>{if(key==='resume'){window.open(portfolioInterviewData.actions.resume.url,'_blank','noopener');}else location.hash=key;});}
+function go(el,key){action(el,()=>{if(key==='resume'){location.hash='resume';}else location.hash=key;});}
 function notify(text){
   const notice=document.querySelector('#notice');
   notice.textContent=text;
@@ -488,7 +488,7 @@ function render(){
   cleanProjectFilters = null;
   window.cleanupDetailShell?.();
   const [page,id]=(location.hash.slice(1)||'home').split('/');
-  if(page==='resume'){location.replace(portfolioInterviewData.actions.resume.url);return;}
+  if(page==='resume'){app.innerHTML='<section class="resume-online"><h1>简历 &amp; 作品集</h1><p>在线预览或下载 PDF</p><a href="assets/song-bingyan-resume.pdf" download>下载 PDF</a><a href="assets/song-bingyan-resume.pdf" target="_blank" rel="noopener">打开原文件 ↗</a>'+[1,2,3].map(n=>`<img loading="${n===1?'eager':'lazy'}" decoding="async" src="assets/resume-${n}.webp" alt="简历第 ${n} 页">`).join('')+'</section>'+portfolioFooterHtml;window.scrollTo(0,0);return;}
   if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':location.hash || '#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
   const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
@@ -525,6 +525,7 @@ function render(){
   }
   if(key==='home'){
     const grid=node('297:2685');
+    for (const card of [...grid.children]) { if (!homeFeaturedProjects.some(([,n]) => n && card.dataset.nodeId === n)) card.remove(); }
     homeFeaturedProjects.forEach(([id,n])=>{
       if (n) return;
       const card=grid.firstElementChild.cloneNode(true);
