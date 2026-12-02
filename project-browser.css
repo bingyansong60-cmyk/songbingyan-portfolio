@@ -76,3 +76,7 @@
 @media(max-width:600px){.project-platforms button{min-width:84px}.platform-arrow::before{width:54px}}
 
 .campaign-archive{margin:28px 0 0}.campaign-archive a{font-size:14px;color:#514e54;text-underline-offset:4px}
+
+.project-browser-summary{flex:0 0 100%;margin:3px 0 0;color:#686a70;font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+@media(max-width:600px){.project-browser-caption{padding-inline:0}.project-browser-summary{font-size:14px}.project-browser-contact a{min-height:44px;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.project-browser-cover img{transition:none}}
