@@ -240,7 +240,8 @@ function mountProjectBrowser(frame, categoryRoute) {
       info.className = 'project-browser-caption';
       const label = document.createElement('strong'); label.textContent = title;
       const when = document.createElement('span'); when.textContent = date;
-      info.append(label,when); link.append(art,info); grid.append(link);
+      const summary = document.createElement('p'); summary.className = 'project-browser-summary'; summary.textContent = cardDescriptions[id] || project[5] || '';
+      info.append(label,when,summary); link.append(art,info); grid.append(link);
     }
     frame.querySelector('.project-browser-empty').hidden = grid.childElementCount > 0;
     frame.querySelectorAll('[data-filter]').forEach(b => {
