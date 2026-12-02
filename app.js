@@ -43,7 +43,7 @@ projects.push(...archiveProjects);
 projects.push(['channel','恒先锋｜渠道推广运营端','APP','','渠道推广 · 运营工具','面向行业从业者的智能推广与渠道运营工具。']);
 // The homepage and its gallery present the same projects in the same order.
 const homeFeaturedProjects = [
-  ["ai3", "292:2441"], ["studio", "298:6589"], ["work"], ["ezvend", "297:2604"], ["life", "297:2631"], ["merchant", "298:6570"]
+  ["ai3", "292:2441"], ["studio", "298:6589"], ["work"], ["ezvend", "297:2604"], ["life", "297:2631"], ["grabot", "297:2650"]
 ];
 const cardDescriptions = Object.fromEntries(projects.map(p=>[p[0],p[5]]));
 for(const project of projects){
