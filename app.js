@@ -150,12 +150,10 @@ function setupContactMethods() {
     const name = document.createElement('small');
     name.textContent = label;
     card.append(name);
-    if (href) {
-      const link = document.createElement('a');
-      link.href = href;
-      link.textContent = value;
-      card.append(link);
-    }
+    const detail = document.createElement(href ? 'a' : 'span');
+    if (href) detail.href = href;
+    detail.textContent = value;
+    card.append(detail);
     const copy = document.createElement('button');
     copy.type = 'button';
     copy.textContent = href ? '复制' : '复制微信号';
