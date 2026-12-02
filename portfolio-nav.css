@@ -77,76 +77,9 @@ html.custom-pointer:has(dialog[open]) .design-cursor,body.custom-pointer:has(dia
 .custom-pointer:has(.toolkit-inline:hover) .design-cursor{opacity:0!important}
 portfolio-footer .folio-social a[aria-label="小红书"] {padding:4px 10px}
 portfolio-footer .folio-social a[aria-label="小红书"] img {width:34px;height:34px}
-.play-corner[hidden]{display:none}
-.play-corner {
-  --fold:80px; --stretch:0px;
-  position:fixed; right:0; bottom:0; z-index:40;
-  width:calc(var(--fold) + var(--stretch)); height:calc(var(--fold) + var(--stretch));
-  border:0; padding:0; background:transparent; touch-action:none; cursor:grab;
-  transition:width .3s cubic-bezier(.22,1,.36,1),height .3s cubic-bezier(.22,1,.36,1);
-}
-.play-fold {
-  position:absolute; inset:0; pointer-events:none; transform:scaleY(-1);
-  background:url("assets/portfolio-media/page-peel.webp") center/100% 100% no-repeat;
-}
-.play-fold::after {
-  content:""; position:absolute; inset:0; clip-path:polygon(18% 0,100% 0,100% 81%);
-  background:linear-gradient(225deg,#9cd7ff,#ffec9e 35%,#ffd0ad 70%,#ffc7ec);
-  background-size:260% 260%; background-position:100% 0; opacity:.55; mix-blend-mode:multiply;
-  transition:background-position .5s ease;
-}
-.play-hint {
-  position:absolute; right:25px; bottom:calc(100% - 11px); width:max-content;
-  display:flex; align-items:center; gap:4px; color:#767676;
-  font:italic 500 14px/1.25 Georgia,"Kaiti SC","STKaiti",serif;
-  transform:rotate(-16deg); transform-origin:right center; text-shadow:0 1px 3px #fff;
-}
-.play-hint svg{width:26px;height:20px;flex:none}
-.play-corner:focus-visible{outline:2px solid #516386;outline-offset:-3px}
-@media(hover:hover){
-  .play-corner:hover,.play-corner:focus-visible{--fold:112px}
-  .play-corner:hover .play-fold::after{background-position:45% 60%}
-}
-.custom-pointer .play-corner,.custom-pointer .play-corner *{cursor:grab!important}
-.custom-pointer .play-corner:active,.custom-pointer .play-corner:active *{cursor:grabbing!important}
-.custom-pointer:has(.play-corner:hover) .design-cursor{opacity:0!important}
-html.gallery-open,html.gallery-open body{overflow:hidden;overscroll-behavior:none}
-dialog.play-sheet {
-  position:fixed;inset:0;margin:0;box-sizing:border-box;max-width:none;max-height:none;
-  width:100%;height:100%;height:100dvh;border:0;padding:0;color:#fafafa;background:#0b0b0d;
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-}
-.play-sheet[open]{animation:gallery-reveal .4s cubic-bezier(.22,1,.36,1)}
-.play-sheet::backdrop{background:#0b0b0d}
-.wave-gallery{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.wave-heading,.wave-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,3vw,44px)}
-.wave-heading{padding-top:max(16px,env(safe-area-inset-top))}
-.wave-heading h2{margin:0;color:#fff;line-height:1.2;font-family:inherit;font-size:clamp(19px,2vw,30px);font-weight:500;letter-spacing:-.03em}
-.wave-heading h2 span{color:#9a999e;font-variant-numeric:tabular-nums}
-.wave-heading form{margin:0}
-.wave-heading button{border:1px solid #424248;background:#151517;border-radius:32px;color:#fafafa;padding:8px 14px;min-height:38px;font:inherit;font-size:13px;cursor:pointer}
-.wave-heading button:hover{background:#2c2b2f}
-.wave-heading button:focus-visible,.wave-tile:focus-visible{outline:2px solid white;outline-offset:3px}
-.wave-stage{position:relative;min-height:0;overflow:hidden;isolation:isolate;touch-action:none;user-select:none}
-.wave-cards{position:absolute;inset:0}
-.wave-tile{position:absolute;left:50%;top:50%;width:var(--tile-width,160px);display:block;color:white;text-decoration:none;will-change:transform;-webkit-user-drag:none}
-.wave-cover{position:relative;display:block;width:100%;aspect-ratio:var(--featured-cover-ratio);overflow:hidden;background:#29292e;box-shadow:-2px 3px 8px #0005}
-.wave-cover img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.wave-tile:is(:hover,:focus-visible) .wave-cover{outline:1px solid #fff8}
-.wave-footer{min-height:40px;box-sizing:content-box;padding-bottom:max(12px,env(safe-area-inset-bottom));color:#a1a1a9;font-size:13px}
-.wave-selected{margin:0;max-width:54%;color:#ebebef;font-size:clamp(13px,1.25vw,18px)}
-.wave-guide{margin-left:auto}
-@keyframes gallery-reveal{from{clip-path:circle(0 at 100% 100%)}to{clip-path:circle(145vmax at 100% 100%)}}
 @media(max-width:640px){
   portfolio-footer .folio-rule{display:none}portfolio-footer .folio-social{gap:5px}
-  .play-corner{--fold:58px;bottom:env(safe-area-inset-bottom,0px)}
-  .play-hint{right:17px;bottom:calc(100% - 9px);font-size:12px}
-  .wave-heading,.wave-footer{gap:8px;padding-inline:14px}
-  .wave-heading button{min-height:44px;padding:7px 11px}
-  .wave-footer{display:grid;gap:3px;font-size:11px}.wave-guide{margin-left:0}.wave-selected{max-width:100%}
 }
-@media(prefers-reduced-motion:reduce){.play-sheet[open],.play-corner,.play-fold::after{animation:none;transition:none}}
-@media print{.play-corner,.play-sheet{display:none}}
 
 @media (max-width:360px) {
   portfolio-footer .folio-social {display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:8px}
