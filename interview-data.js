@@ -15,7 +15,7 @@ const portfolioInterviewData = {
   "actions": {
     "projects": {
       "label": "看精选作品",
-      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/#projects",
+      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#projects",
       "source": "作品集首页 · 精选作品"
     },
     "resume": {
@@ -25,27 +25,27 @@ const portfolioInterviewData = {
     },
     "about": {
       "label": "关于我",
-      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/#about",
+      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#about",
       "source": "作品集首页 · 关于我"
     },
     "contact": {
       "label": "联系我",
-      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/#contact",
+      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#contact",
       "source": "作品集首页 · 联系我"
     },
     "video": {
       "label": "查看恒智影 AI 案例",
-      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/#project/studio",
+      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#project/studio",
       "source": "恒智影 AI · 项目详情"
     },
     "ez": {
       "label": "查看 EZvend 案例",
-      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/#project/ezvend",
+      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#project/ezvend",
       "source": "EZvend · 项目详情"
     },
     "life": {
       "label": "查看恒生活案例",
-      "url": "https://bingyan-design-portfolio.abcgajgwhb.chatgpt.site/#project/life",
+      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#project/life",
       "source": "恒生活 · 项目详情"
     },
     "grabot": {
