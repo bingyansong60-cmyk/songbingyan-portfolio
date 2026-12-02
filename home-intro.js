@@ -103,7 +103,7 @@ function mountHomeIntro(frame, featured) {
               <div class="intro-shortcut-row">
                 <a href="#projects">精选作品 <span>↗</span></a>
                 <a href="#contact">联系我 <span>↗</span></a>
-                <a href="${portfolioInterviewData.actions.resume.url}" target="_blank" rel="noopener">简历&amp;作品集 <span>↗</span></a>
+                <a href="#resume">简历&amp;作品集 <span>↗</span></a>
                 <a href="#about">关于我 <span>↗</span></a>
               </div>
             </div>
@@ -116,7 +116,7 @@ function mountHomeIntro(frame, featured) {
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </form>
-        <p class="intro-credit">5 年设计经验 · 50 余个项目上线</p>
+        <p class="intro-credit">5 年 UI/UX 设计经验 · AI 产品 · APP / Web / 桌面端 / 智能硬件 · 0–1 独立设计</p>
         <p class="intro-chat-note" hidden>回复来自我的作品集资料。<a href="#contact">联系我 ↗</a></p>
         <span class="intro-sr" role="status" aria-atomic="true"></span>
       </div>
