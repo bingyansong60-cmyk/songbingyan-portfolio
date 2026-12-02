@@ -542,6 +542,8 @@ function render(){
     for (const [id] of homeFeaturedProjects) {
       const card=grid.querySelector('[data-featured-id="'+id+'"]');
       if (!card) continue;
+      const cover = card.querySelector('img');
+      if (cover) { cover.loading = 'lazy'; cover.decoding = 'async'; }
       addFeaturedLinks(card, id);
       grid.append(card);
     }
@@ -624,7 +626,7 @@ function renderArticle(id){
 }
 function installMotion(){
  revealObserver?.disconnect();
- if(motion.matches||!('IntersectionObserver' in window))return;
+ if(motion.matches||matchMedia("(pointer: coarse)").matches||!('IntersectionObserver' in window))return;
  const groups='[data-project],[data-node-id="297:2685"]>div,[data-node-id="288:1566"]>div,[data-node-id="288:1606"]>div,.tool-folder,.tool-sticker,.evidence-screen,.case-facts>div,.editorial-decisions>article,.strategy-list>div,.delivery-facts>div,.ai-responsibilities>div,.case-flow>li,.screen-reading,.workflow-article section';
  const blocks=[...app.querySelectorAll(groups)];
  const text=[...app.querySelectorAll('h1,h2,h3,.artboard p,.workflow-article header,.workflow-article>p,.workflow-article footer')].filter(el=>!el.closest(groups)&&!el.closest('.site-nav,.case-topline,dialog,.home-intro')&&!el.closest('[data-node-id="612:13663"],[data-node-id="612:13692"]'));
@@ -667,7 +669,7 @@ function hideDesignCursor(){
   designCursor.classList.remove('over-career','is-down');
 }
 function syncDesignCursor(){
-  document.documentElement.classList.toggle('custom-pointer',finePointer.matches);
+  document.documentElement.classList.toggle('custom-pointer',false);
   hideDesignCursor();
 }
 function updateDesignCursor(e){
@@ -684,8 +686,8 @@ function updateDesignCursor(e){
 }
 syncDesignCursor();
 finePointer.addEventListener('change',syncDesignCursor);
-window.addEventListener('pointermove',updateDesignCursor,{passive:true});
-document.addEventListener('pointerover',updateDesignCursor,{passive:true});
+// Native cursor avoids per-pointer-move layout updates.
+
 document.addEventListener('pointerleave',hideDesignCursor);
 window.addEventListener('blur',hideDesignCursor);
 window.addEventListener('hashchange',hideDesignCursor);
