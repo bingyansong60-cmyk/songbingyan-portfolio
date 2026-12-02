@@ -229,6 +229,7 @@ function mountProjectBrowser(frame, categoryRoute) {
           image.srcset = cover[0] + ' ' + cover[1] + 'w, ' + cover[2] + ' ' + cover[3] + 'w';
         }
         image.decoding = 'async'; image.alt = '';
+        image.addEventListener('error', () => { image.remove(); art.classList.add('project-type-cover'); art.textContent = title.split('｜')[0]; }, {once:true});
         image.src = src;
         art.append(image);
       } else {
