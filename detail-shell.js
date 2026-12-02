@@ -73,6 +73,16 @@
     root.classList.add('detail-shell-content');
     const header = createDetailHeader(title, backHref, 'h1');
     root.before(header);
+    const record = typeof workbookProjects !== 'undefined' ? workbookProjects[projectId] : null;
+    if(record){
+      const overview=document.createElement('section');overview.className='case-quick-overview';
+      const heading=document.createElement('h2');heading.textContent='30 秒项目速览';overview.append(heading);
+      const fields=[['项目背景',record.background],['个人职责',record.responsibility],['产品类型',record.type || record.platform],['交付状态',record.status]];
+      const grid=document.createElement('div');grid.className='case-quick-grid';
+      for(const [label,value] of fields){if(!value)continue;const item=document.createElement('div');const h=document.createElement('h3');h.textContent=label;const p=document.createElement('p');p.textContent=value;item.append(h,p);grid.append(item);}overview.append(grid);
+      const link=document.createElement('a');link.href='#contact';link.textContent='联系我 ↗';overview.append(link);
+      (root.querySelector('.portfolio-case-paper')||root).prepend(overview);
+    }
     appendStoreLink(header, window.portfolioAppStores?.[projectId]);
     window.cleanupDetailShell = () => {
       header.remove();
