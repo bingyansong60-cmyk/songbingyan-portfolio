@@ -3,7 +3,7 @@
   if (!root || typeof workbookProjects === 'undefined' || typeof projects === 'undefined') return;
   const featured = ['ai3','work','ezvend','life','studio','haieasy','merchant','charging'];
   const byId = new Map(projects.map(p => [p[0], p]));
-  const resume = 'assets/song-bingyan-resume.pdf?v=ee8ffd3db4b5';
+  const resume = 'assets/song-bingyan-resume.pdf?v=29261fe4ca64';
   const email = 'Sliu6de@163.com', wechat = 'S1570124';
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const rec = id => workbookProjects[id] || {};
