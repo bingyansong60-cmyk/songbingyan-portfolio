@@ -6,7 +6,7 @@ window.portfolio = {
   "phone": "15701242481",
   "email": "3107177196@qq.com",
   "compactPortfolioUrl": "",
-  "resumeUrl": "assets/song-bingyan-resume.pdf?v=29261fe4ca64",
+  "resumeUrl": "assets/song-bingyan-resume.pdf?v=1fc29f473a87",
   "experience": [
     {
       "company": "北京智点汇融科技有限公司",
