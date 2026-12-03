@@ -488,7 +488,7 @@ function render(){
   cleanProjectFilters = null;
   window.cleanupDetailShell?.();
   const [page,id]=(location.hash.slice(1)||'home').split('/');
-  if(page==='resume'){app.innerHTML='<section class="resume-online"><h1>简历 &amp; 作品集</h1><p>在线预览或下载 PDF</p><a href="assets/song-bingyan-resume.pdf" download>下载 PDF</a><a href="assets/song-bingyan-resume.pdf" target="_blank" rel="noopener">打开原文件 ↗</a>'+[1,2,3].map(n=>`<img loading="${n===1?'eager':'lazy'}" decoding="async" src="assets/resume-${n}.webp" alt="简历第 ${n} 页">`).join('')+'</section>'+portfolioFooterHtml;window.scrollTo(0,0);return;}
+  if(page==='resume'){app.innerHTML='<section class="resume-online"><h1>简历 &amp; 作品集</h1><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px"><p style="margin:0">在线预览或下载 PDF</p><a href="assets/song-bingyan-resume.pdf" download style="font-size:13px;padding:8px 14px;border-radius:999px;margin:0;white-space:nowrap;flex-shrink:0">下载 PDF</a></div>'+[1,2,3].map(n=>`<img loading="${n===1?'eager':'lazy'}" decoding="async" src="assets/resume-${n}.webp" alt="简历第 ${n} 页">`).join('')+'</section>'+portfolioFooterHtml;window.scrollTo(0,0);return;}
   if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':location.hash || '#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
   const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
