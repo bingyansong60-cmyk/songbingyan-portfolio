@@ -70,3 +70,22 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.board').forEach(board=>observer.observe(board));
 }
 window.mountDetailShell({root:document.querySelector('main'),projectId:'ai3',title:'恒智易 AI',backHref:'../../#projects'});
+
+function playWatch(face) {
+  face.classList.remove('play');
+  void face.offsetWidth;
+  face.classList.add('play');
+}
+document.addEventListener('click', event => {
+  const face = event.target.closest('.watch-face');
+  if (face) playWatch(face);
+});
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const watchObserver = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      if (isIntersecting) playWatch(target);
+      else target.classList.remove('play');
+    }
+  }, {threshold:.6});
+  document.querySelectorAll('main .watch-face').forEach(face=>watchObserver.observe(face));
+}
