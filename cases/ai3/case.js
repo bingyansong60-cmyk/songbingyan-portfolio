@@ -21,6 +21,12 @@ window.showCaseDemo = () => {
   const frame = document.createElement('iframe');
   frame.src = '../../demos/ai3.screen.html';
   frame.title = '恒智易 AI 可操作演示';
+  frame.addEventListener('load', () => {
+    const style = frame.contentDocument.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = new URL('type.css?v=1', document.baseURI).href;
+    frame.contentDocument.head.append(style);
+  }, {once:true});
   body.append(frame);
 };
 function showScreens(board,index) {

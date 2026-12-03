@@ -1,0 +1,2 @@
+:root{--case-font:"PingFang SC","苹方-简",sans-serif}
+html body,html body :where(*){font-family:var(--case-font)!important}
