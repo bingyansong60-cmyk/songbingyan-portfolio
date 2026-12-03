@@ -60,6 +60,15 @@
     }
   }
   customElements.define('portfolio-footer',PortfolioFooter);
+  if (isCase && document.querySelector('main.hd-plates')) {
+    const oldHeader = document.querySelector('body > header');
+    const shell = document.createElement('script');
+    shell.src = new URL('detail-shell.js', root).href;
+    shell.dataset.caseTitle = document.title.split(' · ')[0];
+    shell.dataset.backHref = new URL('#projects', root).href;
+    shell.onload = () => oldHeader?.remove();
+    document.head.append(shell);
+  }
   if(isCase) document.body.append(document.createElement('portfolio-footer'));
   document.addEventListener('click',event=>{
     const card=event.target.closest('.career-flip');

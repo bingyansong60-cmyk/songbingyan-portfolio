@@ -85,3 +85,17 @@ portfolio-footer .folio-social a[aria-label="小红书"] img {width:34px;height:
   portfolio-footer .folio-social {display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:8px}
   portfolio-footer .folio-email {grid-column:1/-1;justify-self:center}
 }
+
+/* Project detail header, Figma 290:74117. */
+html:is(.portfolio-case-document,:has(.detail-shell-page)) body header.detail-shell-header {
+ position:fixed;inset:0 0 auto;z-index:1000;width:100%;max-width:none;height:56px;min-height:56px;
+ margin:0;padding:0 clamp(16px,4.1667vw,80px);box-sizing:border-box;display:grid;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+ background:rgba(250,250,250,.8);backdrop-filter:blur(14px);border:0;border-radius:0;box-shadow:none;
+ font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;color:#191919;
+}
+html body #app:has(> .portfolio-case)>header.detail-shell-header{position:relative;inset:auto}
+html body header.detail-shell-header .detail-shell-back{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;color:inherit;text-decoration:none;font:inherit}
+html body header.detail-shell-header .detail-shell-back svg{width:20px;height:20px}
+html body header.detail-shell-header .portfolio-detail-title{grid-column:2;text-align:center;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;color:inherit;font:inherit}
+html body header.detail-shell-header :is(.detail-shell-trial,.case-reading-progress){display:none}
