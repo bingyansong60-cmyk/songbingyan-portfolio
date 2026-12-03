@@ -5,7 +5,7 @@
   const iconRoot = '../../demos/media/';
   const rows = ['邀请好友','账号信息','记忆','青少年模式','隐私政策','个人信息收集清单','第三方信息共享清单','版本更新'];
   const jump = {'邀请好友':'invite','记忆':'memory','我的积分':'points'};
-  const button = (label,action,cls='') => '<button class="'+cls+'" data-action="'+action+'">'+label+'</button>';
+  const button = (label,action,cls='') => action==='demo' ? '<button disabled>'+label+'</button>' : '<button class="'+cls+'" data-action="'+action+'">'+label+'</button>';
   const head = title => '<header>'+button('‹','back','back')+'<b>'+title+'</b></header>';
   function home() {
     const links=['个人资料','我的订单','会议签到'].map((label,i)=>button('<img alt="" src="'+iconRoot+'ai3-profile/'+['profile-info','profile-orders','profile-checkin'][i]+'@3x.png">'+label,'demo')).join('');
@@ -34,7 +34,7 @@
     phone.onchange=e=>{if(e.target.type==='checkbox')s.agreed=e.target.checked};
     phone.onclick=async e=>{
       const a=e.target.closest('[data-action]')?.dataset.action;if(!a)return;
-      if(a==='demo'){window.showCaseDemo();return}
+      
       if(a==='buy'){toast(s.agreed?'演示完成':'请先阅读并勾选协议');return}
       if(a==='code'||a==='link'){try{await navigator.clipboard.writeText(a==='code'?'Q3W4ER58':new URL('../../demos/ai3.html',location.href).href);toast('已复制')}catch{toast('请手动复制')}return}
       if(['points','memory','invite'].includes(a)){s.trail.push(s.page);s.page=a}
