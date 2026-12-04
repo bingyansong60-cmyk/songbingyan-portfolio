@@ -115,7 +115,7 @@
   `;
   document.head.append(style);
   // The transparent opening runs from (39,37) through (929,2008) in the model.
-  const screenSelector = '.viewer-phone > .viewer-display,.stage .device > .phone,.holder > .phone > .panel,.showroom .phone > .viewport';
+  const screenSelector = '.stage .bezel > .glass,.viewer-phone > .viewer-display,.stage .device > .phone,.holder > .phone > .panel,.showroom .phone > .viewport';
   const observed = new WeakSet();
   function fitScreen(screen) {
     const frame = screen.parentElement;
@@ -140,7 +140,16 @@
     for (const screen of document.querySelectorAll(screenSelector)) {
       if (observed.has(screen)) continue;
       observed.add(screen);
+      const frame = screen.parentElement;
+      const hardware = document.createElement('span');
+      hardware.setAttribute('aria-hidden','true');
+      hardware.style.cssText = 'position:absolute;display:block;inset:var(--frame-inset);background:center / 100% 100% no-repeat;pointer-events:none;z-index:2';
+      hardware.style.backgroundImage = 'url("' + media.href + 'phone-frame.webp")';
       screen.style.isolation = 'isolate';
+      if (getComputedStyle(screen).position === 'static') screen.style.position = 'relative';
+      screen.style.zIndex = '0';
+      frame.append(hardware);
+      frame.setAttribute('data-hardware-frame','');
       resize.observe(screen);
       resize.observe(screen.parentElement);
       fitScreen(screen);
@@ -185,6 +194,7 @@
     html{--note-side:204px;--note-top:54px}
     html body{box-sizing:border-box;position:fixed!important;inset:var(--note-top) var(--note-side) 0 0!important;margin:0!important;width:auto!important;height:auto!important;min-height:0!important;max-width:none!important;overflow:auto;transform:translateZ(0)}
     html body > :is(.stage,.showroom,main[data-demo],.work-desktop){width:100%!important;max-width:100%;height:calc(100dvh - var(--note-top))!important;min-height:0!important;box-sizing:border-box}
+    [data-hardware-frame][data-hardware-frame][data-hardware-frame]::after{content:none!important;display:none!important}
     .viewer-return{visibility:hidden}
     @media(max-width:760px){html{--note-side:0px;--note-top:74px}}
   `;
