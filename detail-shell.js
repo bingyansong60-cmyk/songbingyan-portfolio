@@ -68,6 +68,16 @@
 
   const {caseTitle, caseId, backHref} = document.currentScript.dataset;
   if (caseTitle) {
+    document.documentElement.classList.add('portfolio-case-document');
+    const navigationStyles = new URL('portfolio-nav.css', root);
+    const hasNavigationStyles = [...document.querySelectorAll('link[rel="stylesheet"]')]
+      .some(link => new URL(link.href).pathname === navigationStyles.pathname);
+    if (!hasNavigationStyles) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = navigationStyles.href;
+      document.head.append(link);
+    }
     const header = createDetailHeader(caseTitle, backHref || '../../#projects', 'span');
     header.classList.add('standalone-detail-header');
     appendProjectActions(header, caseId || location.pathname.match(/\/cases\/([^/]+)/)?.[1]);
