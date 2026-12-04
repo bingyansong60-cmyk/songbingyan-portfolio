@@ -200,9 +200,9 @@ function prepareLayout(key){
     const collage=node('330:47878');
     collage.className='personal-toolkit';
     collage.innerHTML=`
-      <button type="button" class="tool-folder tool-sites" data-folder="sites"><span class="tool-preview sites-preview" aria-hidden="true"><img loading="lazy" src="${workbookProjects.work.cover.src}" alt=""><img loading="lazy" src="${workbookProjects.ezvend.cover.src}" alt=""></span><span class="folder-front"></span><strong>我的作品</strong></button>
-      <button type="button" class="tool-folder tool-plugins" data-folder="plugins"><span class="tool-preview plugin-preview" aria-hidden="true"><span>PS → Figma</span><span>Figma → PS</span></span><span class="folder-front"></span><strong>我的插件</strong></button>
-      <button type="button" class="tool-folder tool-articles" data-folder="articles"><span class="tool-preview article-preview" aria-hidden="true"><img loading="lazy" src="${workbookProjects.ai3.cover.src}" alt=""></span><span class="folder-front"></span><strong>学习文章</strong></button>
+      <button type="button" class="tool-folder tool-sites" data-folder="library"><span class="tool-preview sites-preview" aria-hidden="true"><span>Figma Plugins</span></span><strong class="folder-front">插件库</strong></button>
+      <button type="button" class="tool-folder tool-plugins" data-folder="plugins"><span class="tool-preview plugin-preview" aria-hidden="true"><span>Ps → Figma</span></span><strong class="folder-front">PS 转 Figma 插件</strong></button>
+      <button type="button" class="tool-folder tool-articles" data-folder="fonts"><span class="tool-preview article-preview" aria-hidden="true"><span>Aa 字</span></span><strong class="folder-front">字体库</strong></button>
       <span class="tool-sticker sticker-ai" aria-hidden="true">✦ AI 工作流</span>
       <span class="tool-sticker sticker-ui" aria-hidden="true">六六<br>UI 设计师</span>
       <span class="tool-sticker sticker-system" aria-hidden="true">设计规范</span>
@@ -230,38 +230,11 @@ function bindToolkit(collage){
     if(detail){const note=document.createElement('small');note.textContent=detail;item.append(note)}
     parent.append(item);return item;
   };
-  function websites(){
-    const sitesLabel='设计网站';
-    const resources=document.createElement('div');resources.className='toolkit-grid';
-    entry(resources,'宋冰艳 · UI 设计作品集','#home','当前作品集');
-    entry(resources,'UI 设计资料库','https://bingyansong60-cmyk.github.io/ui-design-resource-library/','设计资源');
-    heading('作品封面');
-    const cards=grid();
-    const newest=['box','arcade','charging','ezvend','ai3','work','studio','life','grabot','merchant'];
-    const casePages={ai3:'cases/ai3/',ezvend:'cases/ezvend/',work:'cases/work/'};
-    for(const id of new Set([...newest,...workOrder])){
-      const record=workbookProjects[id];
-      if(record?.status!=='已上线'||!projects.some(project=>project[0]===id))continue;
-      const card=document.createElement('div');card.className='toolkit-project';cards.append(card);
-      entry(card,record.name,standaloneDetails.get(id)||casePages[id]||'#project/'+id,record.platform,record.cover?.src);
-    }
-    heading(sitesLabel);body.append(resources);
-  }
-  function articles(){
-    const list=document.createElement('div');list.className='toolkit-reading';body.append(list);
-    workflowArticles.forEach((article,i)=>{
-      const cover=workflowCovers[i] || '';
-      const item=entry(list,article.title,workflowArticleLinks[i],i<4?'小红书 ↗':'哔哩哔哩 ↗',cover);
-      if (!cover) item.classList.add('text-note');
-
-    });
-  }
-  function plugins(){
-    const cards=grid();
-    entry(cards,'PS 转 Figma',null,'把 Photoshop 设计稿导入 Figma');
-    entry(cards,'Figma 转 PS',null,'把 Figma 设计稿导出为 PSD');
-  }
-  const contents={sites:websites,articles,plugins};
+  const contents={
+    library:()=>entry(grid(),'拾用 · Figma 插件库','https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/','按设计任务查找插件'),
+    fonts:()=>entry(grid(),'Figma 字体库','https://bingyansong60-cmyk.github.io/font-library/','查看字体预览'),
+    plugins:()=>entry(grid(),'PS 转 Figma',null,'把 Photoshop 设计稿导入 Figma')
+  };
   const buttons=[...collage.querySelectorAll('[data-folder]')];
   for (const button of buttons) {
     button.setAttribute('aria-controls',body.id);
