@@ -1,7 +1,7 @@
 window.portfolioDemoFiles = {
   "arcade": {
     "name": "小橙游艺",
-    "screen": "hengshenghuo/channels/arcade.html",
+    "screen": "arcade/screen.html",
     "entry": "arcade/",
     "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/arcade/"
   },

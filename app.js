@@ -40,7 +40,6 @@ const archiveProjects = [
   ['saas-mini','SaaS 电商小程序','小程序','2022.10 – 2023.03','电商产品 · 品牌小程序','为商家搭建品牌电商小程序，独立负责从零到一的界面设计与视觉规范组件。','archive-mini']
 ];
 projects.push(...archiveProjects);
-projects.push(['channel','恒先锋｜渠道推广运营端','APP','','渠道推广 · 运营工具','面向行业从业者的智能推广与渠道运营工具。']);
 // The homepage and its gallery present the same projects in the same order.
 const homeFeaturedProjects = [
   ["ai3", "292:2441"], ["ezvend", "297:2604"], ["life", "297:2631"], ["work"], ["grabot", "297:2650"], ["studio", "298:6589"]
@@ -63,7 +62,7 @@ let initialized = false;
 let printResume = false;
 let platform = '全部项目';
 let topic = '所有类别';
-const workOrder = ["ai3", "work", "life", "ezvend", "merchant", "studio", "loan", "cabinet", "charging", "arcade", "box", "box-saas", "pinball", "grabot", "wine", "pos", "vertical", "charge-h5", "arcade-h5", "drama", "book", "auto", "installment", "local", "health", "work-platform", "work-enterprise", "haieasy", "ai", "ai-web", "retail", "red-coupon", "app-coupon", "newcomer-coupon", "channel"];
+const workOrder = ["ai3", "work", "life", "ezvend", "merchant", "studio", "loan", "cabinet", "charging", "arcade", "box", "box-saas", "pinball", "grabot", "wine", "pos", "vertical", "charge-h5", "arcade-h5", "drama", "book", "auto", "installment", "local", "health", "work-platform", "work-enterprise", "haieasy", "ai", "ai-web", "retail", "red-coupon", "app-coupon", "newcomer-coupon"];
 projects.push(
   ["red-coupon", "18 元券包｜红包领取活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒生活以红色红包突出 18 元券包，连接货柜弹窗、领取明细和手机号注册。"],
   ["app-coupon", "18 元货柜券｜APP 联动活动", "UI运营活动", "", "本地生活 · 货柜活动", "从货柜入口领券，再进入恒生活 APP 扫码购物。蓝绿色天空与草地贯穿弹窗、领取和下载环节。"],
@@ -307,7 +306,7 @@ function caseView(project){
     return `<article class="project-case editorial-case">
       <div class="case-topline"><a class="case-back" href="#projects">全部项目</a><span>${platform} · UI 设计作品</span></div>
       <header class="editorial-heading"><p class="case-scope">${scope}</p><h1>${title}</h1><p class="case-lead">${summary}</p><div class="case-facts"><div><span>项目日期</span><p>${date}</p></div></div></header>
-      <section class="interface-section archive-designs"><h2>设计稿展示</h2>${panels.map(({src,w,h},i)=>`<a href="${src}" target="_blank" rel="noopener" style="aspect-ratio:${w}/${h}" aria-label="查看${title}第${i+1}张原尺寸设计稿"><img ${detailImageAttributes(src,detailPaperSizes)} alt="${title}设计稿第${i+1}部分" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a>`).join('')}</section>
+      <section class="interface-section archive-designs" ${id==='saas-mini'?'style="width:min(100%,800px);margin-inline:auto"':''}><h2>设计稿展示</h2>${panels.map(({src,w,h},i)=>`<a href="${src}" target="_blank" rel="noopener" style="aspect-ratio:${w}/${h}" aria-label="查看${title}第${i+1}张原尺寸设计稿"><img ${id==='saas-mini'?'src="'+src+'" width="'+w+'" height="'+h+'"':detailImageAttributes(src,detailPaperSizes)} alt="${title}设计稿第${i+1}部分" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a>`).join('')}</section>
     </article>`;
   }
   const study=caseStudies[id];
