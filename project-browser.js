@@ -47,7 +47,7 @@ const exhibitCovers = {
 "grabot-top":["cases/grabot-top/p1.webp",1620,"cases/grabot-top/p1.webp",1620],
 "grabot-card":["cases/grabot-card/p1.svg", 800, "cases/grabot-card/p1.svg", 800],
 
-  "life-register":["cases/life-register/art.webp",375,"cases/life-register/art.webp",375],
+  "life-register":["cases/life-register/art.webp",1125,"cases/life-register/art.webp",1125],
   "activity-popups":["cases/operations/assets/monthly-popup.webp",375,"cases/operations/assets/monthly-popup-3x.webp",1125],
   "campaign-h5":["cases/campaign-h5/cover.webp",1125,"cases/campaign-h5/cover.webp",1125],
   "vending-screen":["cases/vending-screen/machine.webp",3600,"cases/vending-screen/machine.webp",3600],
@@ -229,9 +229,10 @@ function mountProjectBrowser(frame, categoryRoute) {
     platformProjects = getPortfolioCatalog(label).filter(([id,,format]) =>
       label === '全部项目' || (label === '精选项目' ? featuredIds.has(id) : formats.includes(format))
     );
-    const available = new Set(platformProjects.flatMap(([id]) => domains.get(id)));
+    const topicsFor = id => label === '官网' ? ['品牌展示官网'] : domains.get(id) || [];
+    const available = new Set(platformProjects.flatMap(([id]) => topicsFor(id)));
     if (!available.has(projectTopic)) projectTopic = '所有类别';
-    const labels = projectTopicRules.map(([name]) => name).filter(name => available.has(name));
+    const labels = label === '官网' ? Array.from(available) : projectTopicRules.map(([name]) => name).filter(name => available.has(name));
     topicGroup.replaceChildren();
     topicGroup.hidden = labels.length === 0;
     if (labels.length) addFilters('.project-topics',['所有类别',...labels],false);
@@ -242,7 +243,7 @@ function mountProjectBrowser(frame, categoryRoute) {
     grid.replaceChildren();
     for (const project of platformProjects) {
       const [id,title,,date] = project;
-      if (projectTopic !== '所有类别' && !domains.get(id).includes(projectTopic)) continue;
+      if (projectTopic !== '所有类别' && !(projectPlatform === '官网' ? ['品牌展示官网'] : domains.get(id) || []).includes(projectTopic)) continue;
       const src = getPortfolioCover(project);
       const link = document.createElement('a');
       link.href = standaloneDetails.get(id) || '#project/'+id;
@@ -257,7 +258,7 @@ function mountProjectBrowser(frame, categoryRoute) {
           image.sizes = '(max-width:600px) 94vw, (max-width:900px) 46vw, 384px';
           image.srcset = cover[0] + ' ' + cover[1] + 'w, ' + cover[2] + ' ' + cover[3] + 'w';
         }
-        if (project[2] === '平面物料') {
+        if (project[2] === '平面物料' || ['life-register','saas-mini'].includes(id)) {
           image.style.setProperty('object-fit', 'contain', 'important');
           image.style.setProperty('transform', 'none', 'important');
           art.style.backgroundColor = '#f6f6f7';
