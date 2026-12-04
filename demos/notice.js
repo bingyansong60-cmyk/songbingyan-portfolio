@@ -160,6 +160,7 @@
   const note = document.createElement('aside');
   note.dataset.demoNotice = '';
   note.lang = 'zh-CN';
+  if (['work','grabot'].includes(family)) note.setAttribute('data-wide','');
   const root = note.attachShadow({mode:'open'});
 
   const project = family === 'hengshenghuo' ? 'life' : family;
@@ -181,21 +182,56 @@
   root.innerHTML = `<style>
     :host{position:fixed;inset:0;pointer-events:none;z-index:2147483600;font:14px/1.6 "PingFang SC",system-ui,sans-serif;color:#302c20}
     a,article{position:absolute;pointer-events:auto}
-    a{top:12px;left:16px;background:#fff;color:#222;text-decoration:none;border-radius:22px;padding:6px 14px;box-shadow:0 2px 10px #0002}
-    article{right:16px;top:70px;width:174px;box-sizing:border-box;padding:16px;background:#fff3bd;border-radius:2px 2px 12px 2px;box-shadow:0 4px 14px #0002}
+    a{font:500 13px/20px "PingFang SC",system-ui,sans-serif;white-space:nowrap;top:12px;left:16px;background:#fff;color:#222;text-decoration:none;border-radius:22px;padding:6px 14px;box-shadow:0 2px 10px #0002}
+    article{touch-action:none;user-select:none;cursor:grab;left:clamp(12px,63vw,calc(100% - 190px));top:50%;transform:translateY(-50%);width:174px;box-sizing:border-box;padding:16px;background:#fff3bd;border-radius:2px 2px 12px 2px;box-shadow:0 4px 14px #0002}
+    :host([data-wide]) article{right:16px;left:auto}
     article:before{content:"";position:absolute;width:52px;height:13px;top:-6px;left:35%;background:#edda9fc9;transform:rotate(-4deg)}
     strong{font-size:14px}p{margin:5px 0 0;font-size:13px}
-    @media(max-width:760px){article{top:9px;right:10px;width:min(65vw,360px);padding:6px 10px}article:before{display:none}strong,p{display:inline;font-size:12px}strong{margin-right:6px}}
-  </style><a>← 返回作品</a><article><strong>演示说明</strong><p></p></article>`;
+    @media(max-width:760px){article{top:9px;left:auto;right:10px;transform:none;width:min(65vw,360px);padding:6px 10px}article:before{display:none}strong,p{display:inline;font-size:12px}strong{margin-right:6px}}
+  </style><a>← 返回作品</a><article tabindex="0" aria-label="演示说明，可拖动或用方向键移动"><strong>演示说明</strong><p></p></article>`;
   root.querySelector('a').href = new URL('../cases/' + project + '/',base).href;
   root.querySelector('p').textContent = channelGuides[channel] || guides[project];
+  const card = root.querySelector('article');
+  let drag;
+  let moved = false;
+  function position(x,y) {
+    const left = Math.max(4, Math.min(x, innerWidth - card.offsetWidth - 4));
+    const top = Math.max(8, Math.min(y, innerHeight - card.offsetHeight - 4));
+    Object.assign(card.style,{left:left+'px',top:top+'px',right:'auto',transform:'none'});
+    moved = true;
+  }
+  card.addEventListener('pointerdown',event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const box = card.getBoundingClientRect();
+    drag = {id:event.pointerId,x:event.clientX-box.left,y:event.clientY-box.top};
+    card.setPointerCapture(event.pointerId);
+    card.style.cursor = 'grabbing';
+  });
+  card.addEventListener('pointermove',event => {
+    if (drag?.id === event.pointerId) position(event.clientX-drag.x,event.clientY-drag.y);
+  });
+  card.addEventListener('lostpointercapture',() => {drag=null;card.style.cursor='grab'});
+  card.addEventListener('keydown',event => {
+    const delta = {ArrowUp:[0,-12],ArrowDown:[0,12],ArrowLeft:[-12,0],ArrowRight:[12,0]}[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    const box=card.getBoundingClientRect();
+    position(box.left+delta[0],box.top+delta[1]);
+  });
+  window.addEventListener('resize',() => {
+    if (moved) {const box=card.getBoundingClientRect();position(box.left,box.top)}
+  });
   const layout = document.createElement('style');
   layout.textContent = `
     html{--note-side:204px;--note-top:54px}
     html body{box-sizing:border-box;position:fixed!important;inset:var(--note-top) var(--note-side) 0 0!important;margin:0!important;width:auto!important;height:auto!important;min-height:0!important;max-width:none!important;overflow:auto;transform:translateZ(0)}
     html body > :is(.stage,.showroom,main[data-demo],.work-desktop){width:100%!important;max-width:100%;height:calc(100dvh - var(--note-top))!important;min-height:0!important;box-sizing:border-box}
     [data-hardware-frame][data-hardware-frame][data-hardware-frame]::after{content:none!important;display:none!important}
+    html body:has(> .stage),html body:has(> .showroom),html body:has(.work-desktop),html body:has(.demo-viewer),
+    html body > .stage,html body > .showroom,html body .work-desktop,html body .demo-viewer{background:transparent!important}
+    html body > .stage > .stageScene,html body > .stage::before,html body > .stage::after{display:none!important}
     .viewer-return{visibility:hidden}
+
     @media(max-width:760px){html{--note-side:0px;--note-top:74px}}
   `;
   document.head.append(layout);
