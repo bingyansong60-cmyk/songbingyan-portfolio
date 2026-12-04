@@ -153,7 +153,8 @@ function setupContactMethods() {
     card.append(detail);
     const copy = document.createElement('button');
     copy.type = 'button';
-    copy.textContent = href ? '复制' : '复制微信号';
+    copy.textContent = '复制';
+    copy.style.cssText = 'align-self:center;height:34px;min-width:52px;padding:0 12px;line-height:1;border-radius:8px';
     copy.setAttribute('aria-label', '复制' + label);
     copy.addEventListener('click', () => copyContact(label, value));
     card.append(copy);
@@ -422,7 +423,7 @@ function render(){
   cleanProjectFilters = null;
   window.cleanupDetailShell?.();
   const [page,id]=(location.hash.slice(1)||'home').split('/');
-  if(page==='resume'){app.innerHTML='<section class="resume-online"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px"><h1 style="margin:0">简历</h1><a href="assets/song-bingyan-resume.pdf?v=b460debdb958" download style="font-size:13px;padding:8px 14px;border-radius:999px;margin:0;white-space:nowrap;flex-shrink:0;background:#000;color:#fff;border-color:#000">下载 PDF</a></div>'+[1,2,3,4].map(n=>`<img loading="${n===1?'eager':'lazy'}" decoding="async" src="assets/resume-${n}.webp?v=b460debdb958" alt="简历第 ${n} 页">`).join('')+'</section>'+portfolioFooterHtml;window.scrollTo(0,0);return;}
+  if(page==='resume'){location.replace('assets/song-bingyan-resume.pdf?v=b460debdb958');return;}
   if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':location.hash || '#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
   const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
