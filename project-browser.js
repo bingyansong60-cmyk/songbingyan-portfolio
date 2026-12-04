@@ -38,6 +38,22 @@ function getPortfolioCatalog(platform) {
 }
 
 const exhibitCovers = {
+  "print-two": ["cases/equipment-decals/assets/two-installed.webp", 1280, "cases/equipment-decals/assets/two-installed-3x.webp", 5118],
+  "print-ten": ["cases/equipment-decals/assets/ten-installed.webp", 1280, "cases/equipment-decals/assets/ten-installed-3x.webp", 5638],
+  "print-twenty": ["cases/equipment-decals/assets/twenty-installed.webp", 1280, "cases/equipment-decals/assets/twenty-installed-3x.webp", 5004],
+  "print-lake": ["cases/equipment-decals/assets/lake.webp", 757, "cases/equipment-decals/assets/lake-3x.webp", 2271],
+  "print-orange": ["cases/equipment-decals/assets/orange.webp", 951, "cases/equipment-decals/assets/orange-3x.webp", 2853],
+  "print-fridge": ["cases/equipment-decals/assets/fridge.webp", 951, "cases/equipment-decals/assets/fridge-3x.webp", 2853],
+  "print-door": ["cases/equipment-decals/assets/door.webp", 997, "cases/equipment-decals/assets/door-3x.webp", 2990],
+  "print-hotel": ["cases/equipment-decals/assets/hotel.webp", 951, "cases/equipment-decals/assets/hotel-3x.webp", 2853],
+  "print-s60-hospital": ["cases/equipment-decals/assets/s60-hospital.webp", 1378, "cases/equipment-decals/assets/s60-hospital-3x.webp", 2990],
+  "print-lynk": ["cases/equipment-decals/assets/lynk-black.webp", 1450, "cases/equipment-decals/assets/lynk-black-3x.webp", 7200],
+  "print-qidian-box": ["cases/equipment-decals/assets/qidian-box.webp", 1450, "cases/equipment-decals/assets/qidian-box-3x.webp", 11742],
+  "print-fighter-jul16": ["cases/equipment-decals/assets/fighter-jul16.webp", 971, "cases/equipment-decals/assets/fighter-jul16-3x.webp", 3783],
+  "print-fighter-jul25": ["cases/equipment-decals/assets/fighter-jul25.webp", 1450, "cases/equipment-decals/assets/fighter-jul25-3x.webp", 6471],
+  "print-jld": ["cases/brochures/assets/jld-cover.webp", 1280, "cases/brochures/assets/jld-cover-3x.webp", 2545],
+  "print-grabot": ["cases/brochures/assets/grabot-cover.webp", 848, "cases/brochures/assets/grabot-cover-3x.webp", 2544],
+
   "red-coupon": [
     "cases/red-coupon/assets/red-1.webp",
     1600,
