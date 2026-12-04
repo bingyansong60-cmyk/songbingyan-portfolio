@@ -152,15 +152,43 @@
   note.dataset.demoNotice = '';
   note.lang = 'zh-CN';
   const root = note.attachShadow({mode:'open'});
+
+  const project = family === 'hengshenghuo' ? 'life' : family;
+  const guides = {
+    life:'从登录页进入首页，点选服务卡片，查看优惠券、商城和附近设备。',
+    ai3:'从登录页进入，切换对话与智能体，查看生图和个人素材。',
+    studio:'进入创作页，查看创作入口与作品展示。',
+    ezvend:'通过底部导航切换订单、库存与设置，查看设备和商品信息。',
+    charging:'切换充电场景，查看附近设备和可用端口。',
+    work:'在工作台选择对话，体验输入和查看回复的流程。',
+    grabot:'从产品导航查看机型、规格与报价入口。'
+  };
+  const channelGuides = {
+    arcade:'查看游艺设备和可选服务。',car:'选中车型，打开报价面板查看询价流程。',
+    energy:'在设备列表和地图之间切换，查看附近设备的位置。',
+    installment:'查看分期服务页面及其选项。'
+  };
+  const channel = page.match(/channels\/(\w+)\.html$/)?.[1];
   root.innerHTML = `<style>
-    :host{position:relative;display:block;height:44px;z-index:2147483600;font:13px/1.55 "PingFang SC",system-ui,sans-serif}
-    details{position:absolute;top:6px;left:clamp(10px,2vw,32px);color:#222838}
-    summary{display:flex;width:max-content;align-items:center;gap:7px;padding:6px 12px;border-radius:18px;background:#fffffff0;box-shadow:0 2px 8px #16182624;cursor:pointer;list-style:none;font-weight:550}
-    summary::-webkit-details-marker{display:none} summary::after{content:'⌄'} details[open] summary::after{transform:rotate(180deg)}
-    p{width:min(248px,calc(100vw - 60px));margin:6px 0;padding:14px 16px;background:#fff;border-radius:14px;box-shadow:0 6px 24px #1113;line-height:1.75}
-  </style><details><summary>演示说明</summary><p>这份交互演示根据设计稿制作，耗时约半小时，供体验主要流程。部分视觉与交互细节会继续完善，实际体验请以线上产品为准。</p></details>`;
-  const details = root.querySelector('details');
-  document.addEventListener('pointerdown', event => { if (!event.composedPath().includes(note)) details.open = false; });
-  root.addEventListener('keydown', event => { if (event.key === 'Escape') { details.open = false; root.querySelector('summary').focus(); } });
+    :host{position:fixed;inset:0;pointer-events:none;z-index:2147483600;font:14px/1.6 "PingFang SC",system-ui,sans-serif;color:#302c20}
+    a,article{position:absolute;pointer-events:auto}
+    a{top:12px;left:16px;background:#fff;color:#222;text-decoration:none;border-radius:22px;padding:6px 14px;box-shadow:0 2px 10px #0002}
+    article{right:16px;top:70px;width:174px;box-sizing:border-box;padding:16px;background:#fff3bd;border-radius:2px 2px 12px 2px;box-shadow:0 4px 14px #0002}
+    article:before{content:"";position:absolute;width:52px;height:13px;top:-6px;left:35%;background:#edda9fc9;transform:rotate(-4deg)}
+    strong{font-size:14px}p{margin:5px 0 0;font-size:13px}
+    @media(max-width:760px){article{top:9px;right:10px;width:min(65vw,360px);padding:6px 10px}article:before{display:none}strong,p{display:inline;font-size:12px}strong{margin-right:6px}}
+  </style><a>← 返回作品</a><article><strong>演示说明</strong><p></p></article>`;
+  root.querySelector('a').href = new URL('../cases/' + project + '/',base).href;
+  root.querySelector('p').textContent = channelGuides[channel] || guides[project];
+  const layout = document.createElement('style');
+  layout.textContent = `
+    html{--note-side:204px;--note-top:54px}
+    html body{box-sizing:border-box;position:fixed!important;inset:var(--note-top) var(--note-side) 0 0!important;margin:0!important;width:auto!important;height:auto!important;min-height:0!important;max-width:none!important;overflow:auto;transform:translateZ(0)}
+    html body > :is(.stage,.showroom,main[data-demo],.work-desktop){width:100%!important;max-width:100%;height:calc(100dvh - var(--note-top))!important;min-height:0!important;box-sizing:border-box}
+    .viewer-return{visibility:hidden}
+    @media(max-width:760px){html{--note-side:0px;--note-top:74px}}
+  `;
+  document.head.append(layout);
   document.documentElement.insertBefore(note, document.body);
+  window.dispatchEvent(new Event('resize'));
 })();
