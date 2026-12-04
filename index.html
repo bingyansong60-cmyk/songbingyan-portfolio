@@ -25,6 +25,7 @@ function caseImageSources(path) {
   return path + '-sm.webp?v=2 1440w, ' + middle + path + '.webp 4200w';
 }
 
+const artboards = {};
 const loadedPageFiles = new Map();
 function loadPageFile(src) {
   if (!loadedPageFiles.has(src)) {
@@ -68,11 +69,23 @@ function preparePageAssets(hash) {
   if (page === 'project') {
     return Promise.all(['case-evidence.js?v=open-projects-1','cases.js?v=open-projects-1','detail-images.js?v=1'].map(loadPageFile));
   }
-  return loadPageFile('artboards.js?v=resume-ee8ffd3db4b5');
+  const board = ['about','contact'].includes(page) ? page : 'home';
+  for (const src of ['board-' + board + '.js', ...(board === 'home' ? ['home-intro.js?v=ux-3'] : [])]) {
+    if (!document.querySelector('link[data-script="' + src + '"]')) {
+      const hint = document.createElement('link');
+      hint.rel = 'preload'; hint.as = 'script'; hint.href = src; hint.dataset.script = src;
+      document.head.append(hint);
+    }
+  }
+  const ready = board === 'contact' ? Promise.resolve() : loadPageFile('board-shared.js');
+  const tasks = [ready.then(() => loadPageFile('board-' + board + '.js'))];
+  if (board === 'home' || board === 'contact') tasks.push(loadPageFile('interview-data.js?v=ux-1'));
+  if (board === 'home') tasks.push(loadPageFile('interview-data.js?v=ux-1').then(() => loadPageFile('home-intro.js?v=ux-3')));
+  return Promise.all(tasks);
 }
 preparePageAssets(location.hash).catch(() => {});
 </script>
-<link rel="stylesheet" href="figma.css"><link rel="stylesheet" href="style.css?v=featured-status-8"><script defer src="project-data.js?v=featured-names-1"></script><script defer src="demos/available.js?v=featured-stores-1"></script><script defer src="detail-shell.js?v=ux-5"></script><link rel="stylesheet" href="home-intro.css?v=ux-3"><script defer src="interview-data.js?v=ux-1"></script><script defer src="home-intro.js?v=ux-3"></script><link rel="stylesheet" href="project-browser.css?v=ux-2"><script defer src="case-text.js"></script><script defer src="project-browser.js?v=ux-2"></script><script defer src="app.js?v=resume-layout-3"></script><link rel="stylesheet" href="detail-shell.css?v=ux-5">
+<link rel="stylesheet" href="figma.css"><link rel="stylesheet" href="style.css?v=featured-status-8"><script defer src="project-data.js?v=featured-names-1"></script><script defer src="demos/available.js?v=featured-stores-1"></script><script defer src="detail-shell.js?v=ux-5"></script><link rel="stylesheet" href="home-intro.css?v=ux-3"><link rel="stylesheet" href="project-browser.css?v=ux-2"><script defer src="case-text.js"></script><script defer src="project-browser.js?v=ux-2"></script><script defer src="app.js?v=resume-layout-3"></script><link rel="stylesheet" href="detail-shell.css?v=ux-5">
 <link rel="stylesheet" href="portfolio-nav.css?v=no-page-peel-1">
 <script defer src="portfolio-nav.js?v=resume-layout-1"></script>
-</head><body><main id="app"></main><noscript>此作品集需要 JavaScript 才能浏览。您也可以直接<a href="assets/song-bingyan-resume.pdf?v=1fc29f473a87">查看 PDF 简历</a>。</noscript><div id="notice" role="status"></div></body></html>
+<style>#initial-home[hidden]{display:none}</style></head><body><main id="app"><section class="home-intro" id="initial-home" hidden><div class="intro-inner"><header class="intro-heading"><h1>我是<span class="intro-selection">宋冰艳</span>，一名 UI 设计师。<br>我做 AI 产品与多端体验设计，<em>从构思到上线。</em></h1></header><a href="#projects">精选作品 ↗</a></div></section></main><script>document.getElementById("initial-home").hidden = !!location.hash && location.hash !== "#home";</script><noscript>此作品集需要 JavaScript 才能浏览。您也可以直接<a href="assets/song-bingyan-resume.pdf?v=1fc29f473a87">查看 PDF 简历</a>。</noscript><div id="notice" role="status"></div></body></html>
