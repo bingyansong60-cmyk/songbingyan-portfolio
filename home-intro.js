@@ -282,12 +282,6 @@ function mountHomeIntro(frame, featured) {
       button.dataset.question = id;
       return button;
     });
-    if (!home) {
-      const more = el('button', 'intro-more-questions', '返回热门问题');
-      more.type = 'button';
-      more.dataset.home = '';
-      buttons.push(more);
-    }
     topics.replaceChildren(...buttons);
     topics.setAttribute('aria-label', home ? '热门问题' : '继续追问');
   }
