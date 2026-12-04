@@ -82,6 +82,19 @@
     .work-desktop:not(.work-expanded) .work-titlebar {position:absolute;inset:4.5% 9.6% auto;height:var(--chrome-height);background:#151515}
     .work-desktop:not(.work-expanded) .work-display {position:absolute;inset:calc(4.5% + var(--chrome-height)) 9.6% 8.7%;width:auto;height:auto;aspect-ratio:auto;border-radius:0}
   `;
+  style.textContent += `
+    html:has(.demo-viewer),html:has(.work-desktop) {
+      background-image:linear-gradient(#090d185c,transparent 28%,transparent 66%,#090b12b8),var(--demo-wall);
+    }
+    html:has(.demo-viewer) :is(body,main[data-demo],.demo-viewer),
+    html:has(.work-desktop) :is(body,main[data-demo],.work-desktop) {background:transparent!important}
+    .demo-viewer::before,.work-desktop::before {background:none!important}
+    .viewer-phone,.stage .device:has(> .phone),.holder:has(> .phone) > .phone,
+    .bezel:has(> .glass),.showroom .phone {
+      -webkit-mask:url("${media.href}phone-silhouette.png") center / 100% 100% no-repeat;
+      mask:url("${media.href}phone-silhouette.png") center / 100% 100% no-repeat;
+    }
+  `;
   document.head.append(style);
   const note = document.createElement('aside');
   note.dataset.demoNotice = '';
