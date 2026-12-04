@@ -85,11 +85,6 @@
     html:has(.demo-viewer) :is(body,main[data-demo],.demo-viewer),
     html:has(.work-desktop) :is(body,main[data-demo],.work-desktop) {background:transparent!important}
     .demo-viewer::before,.work-desktop::before {background:none!important}
-    .viewer-phone,.stage .device:has(> .phone),.holder:has(> .phone) > .phone,
-    .bezel:has(> .glass),.showroom .phone {
-      -webkit-mask:url("${media.href}phone-silhouette.png") center / 100% 100% no-repeat;
-      mask:url("${media.href}phone-silhouette.png") center / 100% 100% no-repeat;
-    }
   `;
   style.textContent += `
     .stage .bezel:has(> .glass),.stage .device:has(> .phone),
@@ -101,8 +96,17 @@
     .viewer-phone > .viewer-display,.stage .bezel > .glass,
     .stage .device > .phone,.showroom .phone > .viewport {
       box-shadow:none!important;border:0!important;overflow:hidden;
-      border-radius:16% / 7.6%;
+      border-radius:11% / 5.1%;
     }
+    .viewer-phone,.stage .bezel:has(> .glass),.stage .device:has(> .phone),
+    .holder:has(> .phone) > .phone,.showroom .phone {
+      isolation:isolate;overflow:visible!important;
+    }
+    .viewer-phone::after,.stage .bezel:has(> .glass)::after,.stage .device:has(> .phone)::after,
+    .holder:has(> .phone) > .phone::after,.showroom .phone::after {
+      inset:-1% -2.4%;border-radius:0;z-index:-1;
+    }
+    .holder:has(> .phone) > .phone {display:grid;place-items:center}
   `;
   document.head.append(style);
   const note = document.createElement('aside');
