@@ -197,7 +197,12 @@ function prepareLayout(key){
     mountHomeIntro(frame,node('297:2783'));
   }
   if(key==='about'){
-    const collage=node('330:47878');
+    const greeting=node('330:47576')?.querySelector('p');
+    if(greeting) greeting.textContent='你好，我是宋冰艳';
+    mountToolkit(node('330:47878'));
+  }
+}
+function mountToolkit(collage){
     collage.className='personal-toolkit';
     collage.innerHTML=`
       <a class="tool-folder tool-sites" href="https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="tool-preview sites-preview" aria-hidden="true"><img src="assets/toolkit/figma-plugins.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>插件库</strong></a>
@@ -209,7 +214,6 @@ function prepareLayout(key){
       <span class="tool-sticker sticker-cross" aria-hidden="true">跨端适配</span>
       <span class="tool-sticker sticker-figma" aria-hidden="true">Figma<br>设计</span>`;
     collage.querySelector('[data-folder="plugins"]').addEventListener('click',()=>notify('插件正在Figma官方审核中'));
-  }
 }
 const workflowCovers = [null, null, null, null, "assets/portfolio-media/workflow-5.webp", "assets/portfolio-media/workflow-6.webp"];
 const caseNotes={
@@ -478,6 +482,15 @@ function render(){
       addFeaturedLinks(card, id);
       grid.append(card);
     }
+  }
+  if(key==='home'){
+    const section=document.createElement('section');
+    section.style.cssText='width:min(92%,1200px);margin:60px auto';
+    section.innerHTML='<h2>工具包</h2><div></div>';
+    const collage=section.lastElementChild;
+    mountToolkit(collage);
+    collage.style.cssText='position:relative;aspect-ratio:2.4;container-type:inline-size;isolation:isolate;overflow:hidden;border:1px solid #e4e3e8;border-radius:24px;background:linear-gradient(120deg,#edeef1,#fff 62%,#f4f3f8)';
+    app.append(section);
   }
   if(key==='work')cleanProjectFilters = mountProjectBrowser(app.querySelector('.artboard'), id);
   if (!app.querySelector("portfolio-footer")) app.insertAdjacentHTML("beforeend", portfolioFooterHtml);
