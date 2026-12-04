@@ -19,7 +19,10 @@
     icon.href = new URL(iconPath, new URL('../',base));
     document.head.append(icon);
   }
-  const wallpaper = new URL('wallpapers/4k/03-tahoe-light.webp', base);
+  const webProject = family === 'work' || family === 'grabot';
+  const landscape = webProject ? '10-sonoma-evening.webp' : '03-tahoe-light.webp';
+  const wallpaper = new URL('wallpapers/4k/' + landscape, base);
+  if (webProject) document.documentElement.dataset.webProject = family;
   const style = document.createElement('style');
   style.textContent = `
     html { --demo-wall: url("${wallpaper.href}"); background-color:#232939; background-image:linear-gradient(#0000004d,#0000004d),var(--demo-wall);background-size:cover;background-position:center;background-attachment:fixed; }
@@ -200,6 +203,18 @@
     html body:has(> .stage),html body:has(> .showroom),html body:has(.work-desktop),html body:has(.demo-viewer),
     html body > .stage,html body > .showroom,html body .work-desktop,html body .demo-viewer{background:transparent!important}
     html body > .stage > .stageScene,html body > .stage::before,html body > .stage::after{display:none!important}
+    html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-window{
+      display:grid;grid-template-rows:36px minmax(0,1fr);width:min(97cqw,calc(92cqh * 1.6),1520px);
+      aspect-ratio:16/10;background:#fff;border:1px solid #ffffffb3;border-radius:12px;
+      overflow:hidden;box-shadow:0 18px 64px #15233155;
+    }
+    html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-titlebar,
+    html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-display{position:relative;inset:auto;height:auto;width:100%}
+    html[data-web-project="work"] .work-titlebar{background:#263240}
+    html[data-web-project="grabot"] body{inset:88px var(--note-side) 18px 16px!important;border-radius:0 0 12px 12px;box-shadow:0 18px 64px #15233155}
+    html[data-web-project="grabot"]::after{content:"";position:fixed;top:56px;left:16px;right:var(--note-side);height:32px;border-radius:12px 12px 0 0;
+      background:radial-gradient(circle at 16px 50%,#f68c83 4px,transparent 5px),radial-gradient(circle at 31px 50%,#f6cd79 4px,transparent 5px),radial-gradient(circle at 46px 50%,#8dceb0 4px,transparent 5px),#263240;pointer-events:none}
+    @media(max-width:760px){html[data-web-project="grabot"] body{inset:106px 6px 6px!important}html[data-web-project="grabot"]::after{top:74px;left:6px;right:6px}}
     .viewer-return{visibility:hidden}
 
     @media(max-width:760px){html{--note-side:0px;--note-top:74px}}
