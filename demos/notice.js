@@ -146,7 +146,7 @@
     @media(max-width:760px){article{top:9px;left:auto;right:10px;transform:none;width:min(65vw,360px);padding:6px 10px}article:before{display:none}strong,p{display:inline;font-size:12px}strong{margin-right:6px}}
   </style><a>← 返回作品</a><article tabindex="0" aria-label="演示说明，可拖动或用方向键移动"><strong>演示说明</strong><p></p></article>`;
   root.querySelector('a').href = new URL('../cases/' + project + '/',base).href;
-  root.querySelector('p').textContent = '这份交互演示根据设计稿制作，耗时约半小时，供体验主要流程。部分视觉与交互细节会继续完善，实际体验请以线上产品为准。';
+  root.querySelector('p').textContent = '这份交互演示根据设计稿制作，耗时约20分钟，供体验主要流程。部分视觉与交互细节会继续完善，实际体验请以线上产品为准。';
   const card = root.querySelector('article');
   function alignNote() {
     if (moved || innerWidth <= 760) return;
