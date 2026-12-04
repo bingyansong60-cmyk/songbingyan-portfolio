@@ -200,59 +200,18 @@ function prepareLayout(key){
     const collage=node('330:47878');
     collage.className='personal-toolkit';
     collage.innerHTML=`
-      <button type="button" class="tool-folder tool-sites" data-folder="library"><span class="tool-preview sites-preview" aria-hidden="true"><img src="assets/toolkit/figma-plugins.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>插件库</strong></button>
+      <a class="tool-folder tool-sites" href="https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="tool-preview sites-preview" aria-hidden="true"><img src="assets/toolkit/figma-plugins.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>插件库</strong></a>
       <button type="button" class="tool-folder tool-plugins" data-folder="plugins"><span class="tool-preview plugin-preview" aria-hidden="true"><img src="assets/toolkit/ps-to-figma.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>PS 转 Figma 插件</strong></button>
-      <button type="button" class="tool-folder tool-articles" data-folder="fonts"><span class="tool-preview article-preview" aria-hidden="true"><img src="assets/toolkit/figma-fonts.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>字体库</strong></button>
+      <a class="tool-folder tool-articles" href="https://bingyansong60-cmyk.github.io/font-library/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="tool-preview article-preview" aria-hidden="true"><img src="assets/toolkit/figma-fonts.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>字体库</strong></a>
       <span class="tool-sticker sticker-ai" aria-hidden="true">✦ AI 工作流</span>
       <span class="tool-sticker sticker-ui" aria-hidden="true">六六<br>UI 设计师</span>
       <span class="tool-sticker sticker-system" aria-hidden="true">设计规范</span>
       <span class="tool-sticker sticker-cross" aria-hidden="true">跨端适配</span>
       <span class="tool-sticker sticker-figma" aria-hidden="true">Figma<br>设计</span>`;
-    bindToolkit(collage);
+    collage.querySelector('[data-folder="plugins"]').addEventListener('click',()=>notify('插件正在Figma官方审核中'));
   }
 }
 const workflowCovers = [null, null, null, null, "assets/portfolio-media/workflow-5.webp", "assets/portfolio-media/workflow-6.webp"];
-function bindToolkit(collage){
-  const body=document.createElement('section');
-  body.className='toolkit-inline';
-  body.id='toolkit-selection';
-  body.hidden=true;
-  collage.after(body);
-  const external=link=>{link.target='_blank';link.rel='noopener noreferrer';return link};
-  const heading=text=>{const h=document.createElement('h3');h.textContent=text;body.append(h)};
-  const grid=()=>{const g=document.createElement('div');g.className='toolkit-grid';body.append(g);return g};
-  const entry=(parent,name,href,detail='',cover='')=>{
-    const item=document.createElement(href?'a':'div');
-    item.className='toolkit-item';
-    if(href){item.href=href;if(!href.startsWith('#'))external(item)}
-    if(cover){const image=new Image();image.loading='lazy';image.alt='';image.src=cover;item.append(image)}
-    const label=document.createElement('strong');label.textContent=name;item.append(label);
-    if(detail){const note=document.createElement('small');note.textContent=detail;item.append(note)}
-    parent.append(item);return item;
-  };
-  const contents={
-    library:()=>entry(grid(),'拾用 · Figma 插件库','https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/','按设计任务查找插件'),
-    fonts:()=>entry(grid(),'Figma 字体库','https://bingyansong60-cmyk.github.io/font-library/','查看字体预览')
-  };
-  const buttons=[...collage.querySelectorAll('[data-folder]')];
-  for (const button of buttons) {
-    if(button.dataset.folder==='plugins'){
-      button.addEventListener('click',()=>notify('插件正在Figma官方审核中'));
-      continue;
-    }
-    button.setAttribute('aria-controls',body.id);
-    button.setAttribute('aria-expanded','false');
-    button.addEventListener('click',()=>{
-      const open=button.getAttribute('aria-expanded')!=='true';
-      for (const other of buttons) other.setAttribute('aria-expanded',String(open && other===button));
-      body.replaceChildren(); body.hidden=!open;
-      if (!open) return;
-      body.setAttribute('aria-label',button.querySelector('strong').textContent);
-      contents[button.dataset.folder]();
-      body.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});
-    });
-  }
-}
 const caseNotes={
   ai:['梳理对话首页、侧边栏和智能体入口，支持写作、视频和图片生成。','将侧边栏从点击图标展开改为向右滑动打开，并适配 iPad。'],
   ai3:['升级黑白蓝视觉系统，并统一手机和 iPad 的界面样式。','梳理输入、思考中和回复的交互状态。'],
