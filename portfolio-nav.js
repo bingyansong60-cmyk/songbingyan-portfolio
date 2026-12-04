@@ -31,7 +31,7 @@
     link.textContent = label;
     link.href = isCase ? new URL('#' + route, root).href : '#' + route;
     if (route === 'resume') {
-      link.href = new URL('assets/song-bingyan-resume.pdf?v=b460debdb958', root).href;
+      link.href = new URL('assets/宋冰艳_5年UI简历.pdf', root).href;
     }
     nav.append(link);
   }

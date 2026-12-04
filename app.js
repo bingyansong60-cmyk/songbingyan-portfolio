@@ -199,7 +199,11 @@ function prepareLayout(key){
   }
   if(key==='about'){
     const greeting=node('330:47576')?.querySelector('p');
-    if(greeting) greeting.textContent='你好，我是宋冰艳';
+    if(greeting){
+      const text=document.createElement('span');
+      text.textContent='你好，我是宋冰艳';
+      greeting.replaceChildren(text);
+    }
     mountToolkit(node('330:47878'));
   }
 }
@@ -423,7 +427,7 @@ function render(){
   cleanProjectFilters = null;
   window.cleanupDetailShell?.();
   const [page,id]=(location.hash.slice(1)||'home').split('/');
-  if(page==='resume'){location.replace('assets/song-bingyan-resume.pdf?v=b460debdb958');return;}
+  if(page==='resume'){location.replace('assets/宋冰艳_5年UI简历.pdf');return;}
   if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':location.hash || '#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
   const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
@@ -486,12 +490,12 @@ function render(){
   }
   if(key==='home'){
     const section=document.createElement('section');
-    section.style.cssText='width:min(92%,1200px);margin:60px auto';
+    section.style.cssText='width:100%;max-width:1200px;margin:0 auto';
     section.innerHTML='<h2>工具包</h2><div></div>';
     const collage=section.lastElementChild;
     mountToolkit(collage);
     collage.style.cssText='position:relative;aspect-ratio:2.4;container-type:inline-size;isolation:isolate;overflow:hidden;border:1px solid #e4e3e8;border-radius:24px;background:linear-gradient(120deg,#edeef1,#fff 62%,#f4f3f8)';
-    app.append(section);
+    node('614:16771').before(section);
   }
   if(key==='work')cleanProjectFilters = mountProjectBrowser(app.querySelector('.artboard'), id);
   if (!app.querySelector("portfolio-footer")) app.insertAdjacentHTML("beforeend", portfolioFooterHtml);
