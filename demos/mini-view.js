@@ -55,7 +55,25 @@
       if(current!==generation)return;
       const html=parts.join('');
       if(!/^\s*<!doctype html/i.test(html))throw Error('invalid channel');
-      frame.srcdoc=html.replace(/<head>/i,'<head><base href="'+new URL('../',channels).href+'">');
+      const channelStyle = key === 'drama'
+        ? `<style>*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}
+.rec>.sys{mix-blend-mode:screen;pointer-events:none}
+.rec>nav{background:linear-gradient(#0004,transparent)}
+.back{display:grid;place-items:center;width:44px;height:44px}
+.back img{display:none}
+.back::before{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.side{bottom:clamp(148px,24%,220px);right:10px;gap:6px}
+.side button{display:grid;place-content:center;justify-items:center;width:44px;min-height:44px;font:600 25px/1 system-ui;text-shadow:0 1px 4px #0008}
+.side button:last-child{font-size:12px;gap:4px}
+.side button:last-child::before{content:"↻";font:24px/1 system-ui}
+.hero-info{left:16px;right:16px;bottom:20px}
+.hero-info b{font-size:16px;line-height:1.45}
+.hero-info p{margin:4px 0 0;color:#ffffffe6}
+.hero-actions{margin-top:12px;gap:6px;flex-wrap:wrap}
+.hero-info .chip{background:#ffffff26;border:1px solid #ffffff30;border-radius:20px;padding:6px 12px}
+.rec .hero:before{content:"";position:absolute;inset:0 0 auto;height:115px;background:linear-gradient(#0008,transparent);pointer-events:none}</style>`
+        : '';
+      frame.srcdoc=html.replace(/<head>/i,'<head><base href="'+new URL('../',channels).href+'">'+channelStyle);
     }catch{
       if(current===generation)frame.srcdoc='<html lang="zh-CN"><p role="alert">加载失败。</p><button onclick="parent.postMessage({type:&quot;mini:retry&quot;},location.origin)">重新加载</button></html>';
     }
