@@ -107,6 +107,11 @@
       inset:-1% -2.4%;border-radius:0;z-index:-1;
     }
     .holder:has(> .phone) > .phone {display:grid;place-items:center}
+    /* Fit the model's 891 × 1972 screen opening to the 375 × 812 design. */
+    .stage .bezel:has(> .glass)::after {
+      inset:calc(-8.24px * var(--s)) calc(-9.42px * var(--s)) calc(-9.06px * var(--s));
+      z-index:10;pointer-events:none;
+    }
   `;
   document.head.append(style);
   const note = document.createElement('aside');
