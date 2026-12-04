@@ -1,17 +1,62 @@
 (() => {
-  // The viewer owns the notice when a screen runs inside its preview frame.
-  if (window.self !== window.top || document.querySelector('[data-demo-notice]')) return;
-  const bar = document.createElement('aside');
-  bar.dataset.demoNotice = '';
-  bar.lang = 'zh-CN';
-  bar.setAttribute('aria-label', '演示说明');
-  const root = bar.attachShadow({mode: 'open'});
+  if (self !== top || document.querySelector('[data-demo-notice]')) return;
+  const base = new URL('.', document.currentScript.src);
+  const themes = {
+    "AI-Work-Interactive.html": "01-san-francisco-dark.webp",
+    "Hengzhiying/index.html": "02-san-francisco-light.webp",
+    "ai3.html": "03-tahoe-light.webp",
+    "ai3.screen.html": "04-tahoe-dark.webp",
+    "charging/index.html": "05-sequoia-blue-orange.webp",
+    "ezvend.html": "06-sequoia-blue.webp",
+    "ezvend.screen.html": "07-sonoma-dark.webp",
+    "ezvend/index.html": "08-sonoma-light.webp",
+    "grabot/about.html": "09-sonoma-horizon.webp",
+    "grabot/contact.html": "10-sonoma-evening.webp",
+    "grabot/g420.html": "11-sonoma-from-above.webp",
+    "grabot/g610.html": "12-sonoma-clouds.webp",
+    "grabot/index.html": "13-sonoma-river.webp",
+    "grabot/privacy.html": "14-ipad-17-dark.webp",
+    "grabot/product.html": "15-ipad-17-light.webp",
+    "grabot/shipping.html": "16-ventura-dark.webp",
+    "grabot/terms.html": "17-ventura-semi-dark.webp",
+    "hengshenghuo/channels/arcade.html": "18-ventura.webp",
+    "hengshenghuo/channels/car.html": "01-san-francisco-dark.webp",
+    "hengshenghuo/channels/energy.html": "02-san-francisco-light.webp",
+    "hengshenghuo/channels/installment.html": "03-tahoe-light.webp",
+    "hengshenghuo/index.html": "04-tahoe-dark.webp",
+    "life/index.html": "05-sequoia-blue-orange.webp",
+    "life/screen.html": "06-sequoia-blue.webp",
+    "studio.html": "07-sonoma-dark.webp",
+    "studio.screen.html": "08-sonoma-light.webp",
+    "work.html": "09-sonoma-horizon.webp",
+    "work.screen.html": "10-sonoma-evening.webp",
+    "work/AI-Work-Interactive.html": "11-sonoma-from-above.webp",
+    "work/index.html": "12-sonoma-clouds.webp"
+};
+  let page = location.pathname.slice(base.pathname.length);
+  if (page.endsWith('/')) page += 'index.html';
+  const wallpaper = new URL('wallpapers/' + (themes[page] || themes['ai3.html']), base);
+  const style = document.createElement('style');
+  style.textContent = `
+    html { --demo-wall: url("${wallpaper.href}"); background: #232939 var(--demo-wall) center / cover fixed; }
+    .demo-viewer, body > .stage, body > .showroom {background: #232939 var(--demo-wall) center / cover fixed !important}
+    html:has(main[data-demo]) main[data-demo] {height:calc(100dvh - 44px)}
+    body[data-page] {margin-inline:clamp(4px, 2vw, 36px); background-color:white}
+  `;
+  document.head.append(style);
+  const note = document.createElement('aside');
+  note.dataset.demoNotice = '';
+  note.lang = 'zh-CN';
+  const root = note.attachShadow({mode:'open'});
   root.innerHTML = `<style>
-    :host{display:block;position:relative;z-index:2147483646;width:100%;flex:none;grid-column:1/-1}
-    aside{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 16px;background:#f4f6f9;color:#404754;border-bottom:1px solid #dfe3ea;font:13px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
-    button{border:0;background:transparent;color:inherit;cursor:pointer;font:20px/1 sans-serif;min-width:32px;min-height:32px;padding:0}
-    @media(max-width:600px){aside{align-items:flex-start;gap:4px;padding:7px 10px;font-size:12px}}
-  </style><aside><span>受时间所限，本演示根据设计稿用约半小时制作，供体验主要流程，部分样式与交互细节后续会继续完善，实际效果请以线上产品为准。</span><button type="button" aria-label="关闭演示说明">×</button></aside>`;
-  root.querySelector('button').addEventListener('click', () => bar.remove());
-  document.documentElement.insertBefore(bar, document.body);
+    :host{position:relative;display:block;height:44px;z-index:2147483600;font:13px/1.55 "PingFang SC",system-ui,sans-serif}
+    details{position:absolute;top:6px;left:clamp(10px,2vw,32px);color:#222838}
+    summary{display:flex;width:max-content;align-items:center;gap:7px;padding:6px 12px;border-radius:18px;background:#fffffff0;box-shadow:0 2px 8px #16182624;cursor:pointer;list-style:none;font-weight:550}
+    summary::-webkit-details-marker{display:none} summary::after{content:'⌄'} details[open] summary::after{transform:rotate(180deg)}
+    p{width:min(248px,calc(100vw - 60px));margin:6px 0;padding:14px 16px;background:#fff;border-radius:14px;box-shadow:0 6px 24px #1113;line-height:1.75}
+  </style><details><summary>演示说明</summary><p>这份交互演示根据设计稿制作，耗时约半小时，供体验主要流程。部分视觉与交互细节会继续完善，实际体验请以线上产品为准。</p></details>`;
+  const details = root.querySelector('details');
+  document.addEventListener('pointerdown', event => { if (!event.composedPath().includes(note)) details.open = false; });
+  root.addEventListener('keydown', event => { if (event.key === 'Escape') { details.open = false; root.querySelector('summary').focus(); } });
+  document.documentElement.insertBefore(note, document.body);
 })();
