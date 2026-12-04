@@ -38,6 +38,15 @@ function getPortfolioCatalog(platform) {
 }
 
 const exhibitCovers = {
+"meeting-kv":["cases/meeting-kv/p1.png", 800, "cases/meeting-kv/p1.png", 800],
+"grabot-manual":["cases/grabot-manual/p1.png", 800, "cases/grabot-manual/p1.png", 800],
+"haibot-ppt":["cases/haibot-ppt/p1.png", 800, "cases/haibot-ppt/p1.png", 800],
+"huicai-poster":["cases/huicai-poster/p1.png", 800, "cases/huicai-poster/p1.png", 800],
+"g620h-label":["cases/g620h-label/p1.png", 800, "cases/g620h-label/p1.png", 800],
+"m520-label":["cases/m520-label/p1.png", 800, "cases/m520-label/p1.png", 800],
+"grabot-top":["cases/grabot-top/p1.png", 800, "cases/grabot-top/p1.png", 800],
+"grabot-card":["cases/grabot-card/p1.svg", 800, "cases/grabot-card/p1.svg", 800],
+
   "life-register":["cases/life-register/art.webp",375,"cases/life-register/art.webp",375],
   "activity-popups":["cases/operations/assets/monthly-popup.webp",375,"cases/operations/assets/monthly-popup-3x.webp",1125],
   "campaign-h5":["cases/campaign-h5/signup.webp",375,"cases/campaign-h5/signup.webp",375],
