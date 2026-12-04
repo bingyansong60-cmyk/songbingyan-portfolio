@@ -200,9 +200,9 @@ function prepareLayout(key){
     const collage=node('330:47878');
     collage.className='personal-toolkit';
     collage.innerHTML=`
-      <button type="button" class="tool-folder tool-sites" data-folder="library"><span class="tool-preview sites-preview" aria-hidden="true"><span>Figma Plugins</span></span><strong class="folder-front">插件库</strong></button>
-      <button type="button" class="tool-folder tool-plugins" data-folder="plugins"><span class="tool-preview plugin-preview" aria-hidden="true"><span>Ps → Figma</span></span><strong class="folder-front">PS 转 Figma 插件</strong></button>
-      <button type="button" class="tool-folder tool-articles" data-folder="fonts"><span class="tool-preview article-preview" aria-hidden="true"><span>Aa 字</span></span><strong class="folder-front">字体库</strong></button>
+      <button type="button" class="tool-folder tool-sites" data-folder="library"><span class="tool-preview sites-preview" aria-hidden="true"><span>Figma Plugins</span></span><span class="folder-front" aria-hidden="true"></span><strong>插件库</strong></button>
+      <button type="button" class="tool-folder tool-plugins" data-folder="plugins"><span class="tool-preview plugin-preview" aria-hidden="true"><span>Ps → Figma</span></span><span class="folder-front" aria-hidden="true"></span><strong>PS 转 Figma 插件</strong></button>
+      <button type="button" class="tool-folder tool-articles" data-folder="fonts"><span class="tool-preview article-preview" aria-hidden="true"><span>Aa 字</span></span><span class="folder-front" aria-hidden="true"></span><strong>字体库</strong></button>
       <span class="tool-sticker sticker-ai" aria-hidden="true">✦ AI 工作流</span>
       <span class="tool-sticker sticker-ui" aria-hidden="true">六六<br>UI 设计师</span>
       <span class="tool-sticker sticker-system" aria-hidden="true">设计规范</span>
