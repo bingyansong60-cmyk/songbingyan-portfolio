@@ -67,12 +67,11 @@
 .home-intro :is(a,button):focus-visible,.intro-thread:focus-visible {outline:2px solid var(--intro-accent);outline-offset:3px}
 .intro-question:has(input:focus-visible) {border-color:#9caacf}
 .intro-sr {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
-.is-chatting .intro-inner {padding-top:24px;padding-bottom:24px}
+.is-chatting .intro-inner {padding-top:40px;padding-bottom:24px}
 .is-chatting .intro-heading,.is-chatting .intro-credit,.home-intro:not(.is-chatting) .intro-chat-note {display:none}
 .is-chatting .intro-chat {padding-block:16px}
-.is-chatting .intro-thread {max-height:clamp(10rem,45vh,28rem);max-height:clamp(10rem,45svh,28rem);overflow-y:auto}
+.is-chatting .intro-thread {max-height:clamp(10rem,50vh,32rem);max-height:clamp(10rem,50svh,32rem);overflow-y:auto}
 .intro-thread::-webkit-scrollbar,.intro-shortcuts::-webkit-scrollbar {display:none}
-.intro-thread.is-scrolled {mask-image:linear-gradient(transparent,#000 28px)}
 .is-chatting .intro-messages {display:flex}
 .intro-message {display:flex;gap:8px;align-items:flex-start}
 .intro-sent {justify-content:flex-end}
@@ -118,7 +117,7 @@
   .intro-question input {font-size:16px}
   .intro-question button,.intro-shortcuts :is(a,button) {min-height:44px}
   .intro-question button {min-width:44px}
-  .is-chatting .intro-inner {padding-top:12px}
+  .is-chatting .intro-inner {padding-top:20px}
   .intro-chat {scroll-margin-top:72px}
   .is-chatting .intro-chat {padding-block:8px}
   .intro-greeting .intro-bubble {padding:16px 18px}
