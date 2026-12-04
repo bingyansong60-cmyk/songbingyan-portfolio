@@ -14,24 +14,6 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.board').forEach(board=>observer.observe(board));
 }
 window.mountDetailShell({root:document.querySelector('main'),projectId:'ai3',title:'恒智易 AI',backHref:'../../#projects'});
-const actions = document.createElement('div');
-actions.className = 'ai3-header-actions';
-const demo = window.portfolioDemoFiles.ai3;
-const stores = demo.stores;
-const store = stores[window.portfolioStorePlatform()] || stores.apple;
-for (const [label, url] of [['在线演示', '../../demos/' + demo.entry], ['应用商店', store.url]]) {
-  const link = document.createElement('a');
-  link.textContent = label;
-  link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  actions.append(link);
-}
-const detailHeader = document.querySelector('header.detail-shell-header');
-detailHeader.querySelector('.detail-shell-store')?.remove();
-detailHeader.append(actions);
-
-
 function playWatch(face) {
   face.classList.remove('play');
   void face.offsetWidth;

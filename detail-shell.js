@@ -24,24 +24,53 @@
   }
   window.portfolioStorePlatform = storePlatform;
 
-  function appendStoreLink(header, stores) {
-    const store = stores?.[storePlatform()];
-    if (!store) return;
-    const link = document.createElement('a');
-    link.className = 'detail-shell-trial detail-shell-store';
-    link.textContent = store.name;
-    link.href = store.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', '在' + store.name + '查看此应用（在新标签页打开）');
-    header.append(link);
+  const root = new URL('.', document.currentScript.src);
+  let registryReady;
+  function appendProjectActions(header, id) {
+    if (!id) return;
+    if (!window.portfolioDemoFiles) {
+      if (!registryReady) registryReady = new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = new URL('demos/available.js', root);
+        script.onload = resolve;
+        document.head.append(script);
+      });
+      registryReady.then(() => { if (window.portfolioDemoFiles) appendProjectActions(header, id); });
+      return;
+    }
+    const demo = window.portfolioDemoFiles[id];
+    const stores = window.portfolioAppStores?.[id] || demo?.stores || {};
+    const store = stores[storePlatform()] || stores.apple || Object.values(stores)[0];
+    const group = document.createElement('div');
+    group.className = 'project-actions';
+    function link(url, label) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.title = label;
+      a.setAttribute('aria-label', label + '（在新标签页打开）');
+      group.append(a);
+      return a;
+    }
+    if (demo?.url || demo?.entry) {
+      link(demo.url || new URL('demos/' + demo.entry, root), '在线演示').textContent = '在线演示';
+    }
+    if (store) {
+      const a = link(store.url, '在' + store.name + '查看应用');
+      a.className = 'project-store-icon';
+      a.innerHTML = store.name === 'App Store'
+        ? '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9.6 3.8 2.4 4m2.5-4.1L6.7 17M4 15.8h11M4.8 20l1-1.7m7.8-8.4 6 10.1M17.1 15.8h3.5"/></svg>'
+        : '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9h16l-1 12H5L4 9Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+    }
+    if (group.childElementCount) header.append(group);
   }
 
   const {caseTitle, caseId, backHref} = document.currentScript.dataset;
   if (caseTitle) {
     const header = createDetailHeader(caseTitle, backHref || '../../#projects', 'span');
     header.classList.add('standalone-detail-header');
-    appendStoreLink(header, window.portfolioAppStores?.[caseId]);
+    appendProjectActions(header, caseId || location.pathname.match(/\/cases\/([^/]+)/)?.[1]);
     document.body.prepend(header);
   }
 
@@ -83,7 +112,7 @@
       const link=document.createElement('a');link.href='#contact';link.textContent='联系我 ↗';overview.append(link);
       (root.querySelector('.portfolio-case-paper')||root).prepend(overview);
     }
-    appendStoreLink(header, window.portfolioAppStores?.[projectId]);
+    appendProjectActions(header, projectId);
     const progress = document.createElement('div');
     progress.className = 'case-reading-progress';
     progress.setAttribute('aria-hidden','true');
