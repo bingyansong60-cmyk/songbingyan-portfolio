@@ -211,6 +211,25 @@
     html[data-web-project="grabot"]::after{content:"";position:fixed;top:56px;left:16px;right:var(--note-side);height:32px;border-radius:12px 12px 0 0;
       background:radial-gradient(circle at 16px 50%,#f68c83 4px,transparent 5px),radial-gradient(circle at 31px 50%,#f6cd79 4px,transparent 5px),radial-gradient(circle at 46px 50%,#8dceb0 4px,transparent 5px),#263240;pointer-events:none}
     @media(max-width:760px){html[data-web-project="grabot"] body{inset:106px 6px 6px!important}html[data-web-project="grabot"]::after{top:74px;left:6px;right:6px}}
+    html[data-web-project]{--outer-w:min(61.23vw,129.8dvh);--outer-h:calc(var(--outer-w) * .64);
+      --outer-x:26.22vw;--outer-y:13.85dvh;--bar:calc(var(--outer-w) * .0311)}
+    html[data-web-project="work"]:has(.work-window):not(:has(.work-expanded)) body,
+    html[data-web-project="grabot"] body{
+      inset:var(--outer-y) auto auto var(--outer-x)!important;width:var(--outer-w)!important;height:var(--outer-h)!important}
+    html[data-web-project="work"] .work-desktop:not(.work-expanded),
+    html[data-web-project="work"] body:has(.work-window):not(:has(.work-expanded)) main[data-demo]{height:100%!important;grid-template-rows:minmax(0,1fr)}
+    html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-window{
+      width:100%;height:100%;max-height:none;aspect-ratio:auto;box-sizing:border-box;
+      padding:0 4px 4px;border:1px solid #303030;border-radius:11px;background:#050505;grid-template-rows:var(--bar) minmax(0,1fr)}
+    html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-desktop-footer{display:none}
+    html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-area{margin:0}
+    html[data-web-project="work"] .work-titlebar{background:#050505}
+    html[data-web-project="work"] .work-titlebar h2{visibility:hidden}
+    html[data-web-project="work"] .work-titlebar .viewer-return{visibility:visible}
+    html[data-web-project="grabot"] body{top:calc(var(--outer-y) + var(--bar))!important;height:calc(var(--outer-h) - var(--bar))!important;border:4px solid #050505;border-top:0;border-radius:0 0 11px 11px}
+    html[data-web-project="grabot"]::after{inset:var(--outer-y) auto auto var(--outer-x);width:var(--outer-w);height:var(--bar);border-radius:11px 11px 0 0;
+      background:radial-gradient(circle at 20px 50%,#f14545 5.5px,transparent 6.5px),radial-gradient(circle at 40px 50%,#f0c711 5.5px,transparent 6.5px),radial-gradient(circle at 60px 50%,#46dc28 5.5px,transparent 6.5px),#050505}
+    @media(max-width:760px){html[data-web-project]{--outer-x:6px;--outer-y:78px;--outer-w:calc(100vw - 12px);--outer-h:calc(100dvh - 88px);--bar:32px}}
     .viewer-return{visibility:hidden}
 
     @media(max-width:760px){html{--note-side:0px;--note-top:74px}}
