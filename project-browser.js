@@ -38,13 +38,13 @@ function getPortfolioCatalog(platform) {
 }
 
 const exhibitCovers = {
-"meeting-kv":["cases/meeting-kv/p1.png", 800, "cases/meeting-kv/p1.png", 800],
-"grabot-manual":["cases/grabot-manual/p1.png", 800, "cases/grabot-manual/p1.png", 800],
-"haibot-ppt":["cases/haibot-ppt/p1.png", 800, "cases/haibot-ppt/p1.png", 800],
-"huicai-poster":["cases/huicai-poster/p1.png", 800, "cases/huicai-poster/p1.png", 800],
-"g620h-label":["cases/g620h-label/p1.png", 800, "cases/g620h-label/p1.png", 800],
-"m520-label":["cases/m520-label/p1.png", 800, "cases/m520-label/p1.png", 800],
-"grabot-top":["cases/grabot-top/p1.png", 800, "cases/grabot-top/p1.png", 800],
+"meeting-kv":["cases/meeting-kv/p1.webp",5760,"cases/meeting-kv/p1.webp",5760],
+"grabot-manual":["cases/grabot-manual/p1.webp",1005,"cases/grabot-manual/p1.webp",1005],
+"haibot-ppt":["cases/haibot-ppt/p1.webp",4320,"cases/haibot-ppt/p1.webp",4320],
+"huicai-poster":["cases/huicai-poster/p1.webp",1125,"cases/huicai-poster/p1.webp",1125],
+"g620h-label":["cases/g620h-label/p1.svg",600,"cases/g620h-label/p1.svg",600],
+"m520-label":["cases/m520-label/p1.svg",600,"cases/m520-label/p1.svg",600],
+"grabot-top":["cases/grabot-top/p1.webp",1620,"cases/grabot-top/p1.webp",1620],
 "grabot-card":["cases/grabot-card/p1.svg", 800, "cases/grabot-card/p1.svg", 800],
 
   "life-register":["cases/life-register/art.webp",375,"cases/life-register/art.webp",375],
@@ -253,9 +253,14 @@ function mountProjectBrowser(frame, categoryRoute) {
         const image = new Image();
         image.loading = grid.childElementCount < 3 ? 'eager' : 'lazy';
         const cover = exhibitCovers[id];
-        if (cover) {
+        if (cover && cover[0] !== cover[2]) {
           image.sizes = '(max-width:600px) 94vw, (max-width:900px) 46vw, 384px';
           image.srcset = cover[0] + ' ' + cover[1] + 'w, ' + cover[2] + ' ' + cover[3] + 'w';
+        }
+        if (project[2] === '平面物料') {
+          image.style.setProperty('object-fit', 'contain', 'important');
+          image.style.setProperty('transform', 'none', 'important');
+          art.style.backgroundColor = '#f6f6f7';
         }
         image.decoding = 'async'; image.alt = '';
         image.addEventListener('error', () => { image.remove(); art.classList.add('project-type-cover'); art.textContent = title.split('｜')[0]; }, {once:true});
