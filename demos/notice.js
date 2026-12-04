@@ -104,7 +104,7 @@
     }
     .viewer-phone::after,.stage .bezel:has(> .glass)::after,.stage .device:has(> .phone)::after,
     .holder:has(> .phone) > .phone::after,.showroom .phone::after {
-      inset:-1% -2.4%;border-radius:0;z-index:-1;
+      inset:var(--frame-inset,-1% -2.4%);border-radius:0;z-index:10;pointer-events:none;
     }
     .holder:has(> .phone) > .phone {display:grid;place-items:center}
     /* Fit the model's 891 × 1972 screen opening to the 375 × 812 design. */
@@ -114,6 +114,40 @@
     }
   `;
   document.head.append(style);
+  // The transparent opening runs from (39,37) through (929,2008) in the model.
+  const screenSelector = '.viewer-phone > .viewer-display,.stage .device > .phone,.holder > .phone > .panel,.showroom .phone > .viewport';
+  const observed = new WeakSet();
+  function fitScreen(screen) {
+    const frame = screen.parentElement;
+    const bounds = frame.getBoundingClientRect(), display = screen.getBoundingClientRect();
+    if (!bounds.width || !bounds.height || !display.width || !display.height) return;
+    const horizontal = display.width * 39 / 891;
+    const inset = [
+      (display.top - bounds.top - display.height * 37 / 1972) / bounds.height,
+      (bounds.right - display.right - horizontal) / bounds.width,
+      (bounds.bottom - display.bottom - display.height * 39 / 1972) / bounds.height,
+      (display.left - bounds.left - horizontal) / bounds.width
+    ];
+    frame.style.setProperty('--frame-inset', inset.map(value => value * 100 + '%').join(' '));
+  }
+  const resize = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+      const screen = target.matches(screenSelector) ? target : target.querySelector(screenSelector);
+      if (screen) fitScreen(screen);
+    }
+  });
+  function registerScreens() {
+    for (const screen of document.querySelectorAll(screenSelector)) {
+      if (observed.has(screen)) continue;
+      observed.add(screen);
+      screen.style.isolation = 'isolate';
+      resize.observe(screen);
+      resize.observe(screen.parentElement);
+      fitScreen(screen);
+    }
+  }
+  registerScreens();
+  new MutationObserver(registerScreens).observe(document.body,{childList:true,subtree:true});
   const note = document.createElement('aside');
   note.dataset.demoNotice = '';
   note.lang = 'zh-CN';
