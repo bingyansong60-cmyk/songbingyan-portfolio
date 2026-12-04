@@ -50,7 +50,7 @@ const exhibitCovers = {
   "life-register":["cases/life-register/art.webp",375,"cases/life-register/art.webp",375],
   "activity-popups":["cases/operations/assets/monthly-popup.webp",375,"cases/operations/assets/monthly-popup-3x.webp",1125],
   "campaign-h5":["cases/campaign-h5/signup.webp",375,"cases/campaign-h5/signup.webp",375],
-  "vending-screen":["cases/operations/assets/screen-10.webp",375,"cases/operations/assets/screen-10-3x.webp",1125],
+  "vending-screen":["cases/vending-screen/machine.webp",3600,"cases/vending-screen/machine.webp",3600],
   "print-two": ["cases/equipment-decals/assets/two-installed.webp", 1280, "cases/equipment-decals/assets/two-installed-3x.webp", 5118],
   "print-ten": ["cases/equipment-decals/assets/ten-installed.webp", 1280, "cases/equipment-decals/assets/ten-installed-3x.webp", 5638],
   "print-twenty": ["cases/equipment-decals/assets/twenty-installed.webp", 1280, "cases/equipment-decals/assets/twenty-installed-3x.webp", 5004],
