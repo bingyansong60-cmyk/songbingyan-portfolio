@@ -13,7 +13,7 @@
 .creative-poster{position:relative;aspect-ratio:3 / 4;overflow:hidden;border-radius:8px}
 .creative-poster>img:first-child{display:block;width:100%;height:100%;object-fit:cover}
 .creative-poster .play-mark{position:absolute;width:17px;height:17px;top:6px;right:6px}
-.creative-create{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:136px;height:50px;border-radius:25px;box-shadow:0 4px 16px #0003;background:#fff;color:#3473ed;display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:500}
+.creative-create{position:absolute;bottom:20px;inset-inline:0;margin-inline:auto;width:136px;height:50px;border-radius:25px;box-shadow:0 4px 16px #0003;background:#fff;color:#3473ed;display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:500}
 .creative-create img{width:14px;height:14px}
 .creative-create:focus-visible{outline:2px solid #1783ff;outline-offset:2px}
 body:has(.phone:not([data-page="chat"]))>.replay{display:none}
