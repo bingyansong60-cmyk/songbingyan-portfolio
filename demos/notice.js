@@ -51,20 +51,16 @@
     icon.href = new URL(iconPath, new URL('../',base));
     document.head.append(icon);
   }
-  const wallpaper = new URL('wallpapers/' + (themes[page] || themes['ai3.html']), base);
+  const wallpaper = new URL('wallpapers/4k/' + (themes[page] || themes['ai3.html']), base);
   const style = document.createElement('style');
   style.textContent = `
-    html { --demo-wall: url("${wallpaper.href}"); background: #232939 var(--demo-wall) center / cover fixed; }
-    .demo-viewer, body > .stage, body > .showroom {background: #232939 var(--demo-wall) center / cover fixed !important}
+    html { --demo-wall: url("${wallpaper.href}"); background-color:#232939; background-image:linear-gradient(#0000004d,#0000004d),var(--demo-wall);background-size:cover;background-position:center;background-attachment:fixed; }
+    .demo-viewer, body > .stage, body > .showroom {background-color:#232939; background-image:linear-gradient(#0000004d,#0000004d),var(--demo-wall);background-size:cover;background-position:center;background-attachment:fixed !important}
     html:has(main[data-demo]) main[data-demo] {height:calc(100dvh - 44px)}
     body[data-page] {margin-inline:clamp(4px, 2vw, 36px); background-color:white}
   `;
-  const ultra = new URL('wallpapers/4k/' + (themes[page] || themes['ai3.html']), base);
   const media = new URL('media/', base);
   style.textContent += `
-    @media (min-width:1921px), (min-width:1100px) and (min-resolution:1.5dppx) {
-      html { --demo-wall: url("${ultra.href}"); }
-    }
     .work-desktop::before {background:var(--demo-wall) center / cover}
     .viewer-phone {border:0;box-shadow:none;background:transparent;padding:9px}
     .viewer-phone::before {display:none}
@@ -84,7 +80,7 @@
   `;
   style.textContent += `
     html:has(.demo-viewer),html:has(.work-desktop) {
-      background-image:linear-gradient(#090d185c,transparent 28%,transparent 66%,#090b12b8),var(--demo-wall);
+      background-image:linear-gradient(#0000004d,#0000004d),var(--demo-wall);
     }
     html:has(.demo-viewer) :is(body,main[data-demo],.demo-viewer),
     html:has(.work-desktop) :is(body,main[data-demo],.work-desktop) {background:transparent!important}
