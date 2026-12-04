@@ -74,6 +74,45 @@
     document.body.prepend(header);
   }
 
+  const chapterProjects = new Set(['installment','auto','arcade-h5','charge-h5','local','pos','vertical','wine','retail','oppo-powerbank','smartwatch','work-enterprise','work-platform']);
+  if (chapterProjects.has(caseId)) {
+    const main = document.querySelector('main');
+    if (main) {
+      if (!document.querySelector('link[href$="project-chapters.css"]')) {
+        const sheet = document.createElement('link');
+        sheet.rel = 'stylesheet';
+        sheet.href = new URL('project-chapters.css', root);
+        document.head.append(sheet);
+      }
+      const compactHardware = ['oppo-powerbank','smartwatch'].includes(caseId);
+      const targets = [...main.querySelectorAll(compactHardware ? 'h1,img[data-art]' : 'h1,h2')];
+      const layout = document.createElement('div');
+      layout.className = 'chapter-layout';
+      const nav = document.createElement('nav');
+      nav.className = 'chapter-rail';
+      nav.setAttribute('aria-label','案例章节');
+      main.before(layout);
+      layout.append(nav,main);
+      const links = targets.map((target,index) => {
+        target.id ||= 'chapter-' + (index+1);
+        const link = document.createElement('a');
+        link.href = '#' + target.id;
+        link.textContent = target.matches('h1') ? '项目介绍' : target.alt || target.textContent.trim();
+        nav.append(link);
+        return link;
+      });
+      function markChapter() {
+        let active = 0;
+        targets.forEach((el,index) => { if (el.getBoundingClientRect().top <= 145) active = index; });
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = targets.length - 1;
+        links.forEach((link,index) => { if(index===active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
+      }
+      window.addEventListener('scroll',markChapter,{passive:true});
+      window.addEventListener('resize',markChapter);
+      markChapter();
+    }
+  }
+
   const grabotBack = document.querySelector('[data-grabot-back]')
     || (caseId === 'grabot' && document.querySelector('.standalone-detail-header .detail-shell-back'));
   if (grabotBack) {

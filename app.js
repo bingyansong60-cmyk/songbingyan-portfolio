@@ -76,8 +76,6 @@ projects.push(
   ["collectible-posters", "奇点 BOX｜潮玩海报", "平面物料", "", "娱乐潮玩 · 零售设备", "以 T48 盲盒机为主角的九张系列海报，依次展示三款配色、潮玩 IP、预售与门店应用。"],
   ["charging-posters", "出行充电推广海报", "平面物料", "", "新能源出行 · 充电服务", "围绕免费充电和电子充电卡两项服务，把优惠内容与参与方式放在首要阅读位置。"],
   ["retail-posters", "零售与新品推广海报", "平面物料", "", "智能零售 · 新品推广", "面向商家的服务展架与开店邀约、面向用户的货柜券海报，以及恒智易 AI 录音卡预售物料。"],
-  ["figma-plugins", "拾用｜Figma 插件库官网", "官网", "", "设计工具 · 插件导航", "按设计任务和使用场景筛选 Figma 插件，查看插件信息与使用入口。"],
-  ["figma-fonts", "Figma 字体库官网", "官网", "", "设计工具 · 字体查询", "查找适合设计稿的字体，通过字样预览对比字体。"],
   ["oppo-powerbank", "OPPO 充电宝｜屏幕 UI 设计", "硬件大屏", "", "充电设备 · 嵌入式屏幕", "在充电宝的小屏上呈现电量、功率、充放电状态和保护提示。"],
   ["smartwatch", "恒小芯智能手表｜屏幕 UI", "硬件大屏", "", "可穿戴设备 · 智能硬件", "手表端的表盘与小屏信息展示。"]
 );
@@ -236,8 +234,6 @@ function bindToolkit(collage){
     const sitesLabel='设计网站';
     const resources=document.createElement('div');resources.className='toolkit-grid';
     entry(resources,'宋冰艳 · UI 设计作品集','#home','当前作品集');
-    entry(resources,'拾用 · Figma 插件导航','#project/figma-plugins','插件库');
-    entry(resources,'Figma 字体快速查询','#project/figma-fonts','字体库');
     entry(resources,'UI 设计资料库','https://bingyansong60-cmyk.github.io/ui-design-resource-library/','设计资源');
     heading('作品封面');
     const cards=grid();
