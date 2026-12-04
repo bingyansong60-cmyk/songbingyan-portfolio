@@ -43,6 +43,29 @@
     html:has(main[data-demo]) main[data-demo] {height:calc(100dvh - 44px)}
     body[data-page] {margin-inline:clamp(4px, 2vw, 36px); background-color:white}
   `;
+  const ultra = new URL('wallpapers/4k/' + (themes[page] || themes['ai3.html']), base);
+  const media = new URL('media/', base);
+  style.textContent += `
+    @media (min-width:1921px), (min-width:1100px) and (min-resolution:1.5dppx) {
+      html { --demo-wall: url("${ultra.href}"); }
+    }
+    .work-desktop::before {background:var(--demo-wall) center / cover}
+    .viewer-phone {border:0;box-shadow:none;background:transparent;padding:9px}
+    .viewer-phone::before {display:none}
+    .viewer-phone::after, .stage .device:has(> .phone)::after,
+    .holder:has(> .phone) > .phone::after, .bezel:has(> .glass)::after, .showroom .phone::after {
+      content:"";position:absolute;inset:0;width:auto;height:auto;z-index:10;
+      background: url("${media.href}phone-frame.webp") center / 100% 100% no-repeat;
+      box-shadow:none;pointer-events:none;border:0;
+    }
+    .work-desktop:not(.work-expanded) .work-window {
+      position:relative;display:block;width:min(100cqw,calc(100cqh * 1.677),1520px);
+      aspect-ratio:2048/1221;background:url("${media.href}laptop-frame.webp") center / contain no-repeat;
+      border:0;border-radius:0;padding:0;box-shadow:none;
+    }
+    .work-desktop:not(.work-expanded) .work-titlebar {position:absolute;inset:4.5% 9.6% auto;height:var(--chrome-height);background:#151515}
+    .work-desktop:not(.work-expanded) .work-display {position:absolute;inset:calc(4.5% + var(--chrome-height)) 9.6% 8.7%;width:auto;height:auto;aspect-ratio:auto;border-radius:0}
+  `;
   document.head.append(style);
   const note = document.createElement('aside');
   note.dataset.demoNotice = '';
