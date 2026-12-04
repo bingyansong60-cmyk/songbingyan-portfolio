@@ -433,7 +433,7 @@
       $$('[data-calc-model]').forEach(button => button.addEventListener('click', () => setModel(button.dataset.calcModel, true)));
       const requested = new URLSearchParams(location.search).get('model');
       if (keys.includes(requested)) setModel(requested, false);
-      else setModel(selected, false, 'g420');
+      else setModel(selected, false);
     }
   }
   $$('[data-preview-form]').forEach(form => {
