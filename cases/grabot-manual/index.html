@@ -1,1 +1,40 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRABOT 海外售货机说明书 · 宋冰艳作品集</title><link rel="stylesheet" href="../../detail-shell.css"><link rel="stylesheet" href="../../portfolio-nav.css"><link rel="stylesheet" href="../exhibit.css"><style>.plates{display:grid;gap:32px}.plates figure{margin:0}.plates img{display:block;width:100%;max-height:86vh;object-fit:contain;background:#f7f7f8;border-radius:12px}.plates figcaption{text-align:center;padding:10px;color:#666}</style><main class="exhibit"><header class="coupon-intro"><p class="category">平面物料</p><h1>GRABOT 海外售货机说明书</h1><p class="intro-text">英文说明书涵盖安全警告、操作、保养与保修。</p></header><div class="plates"><figure><img src="p1.webp" loading="eager" alt="GRABOT 海外售货机说明书"><figcaption>第 1 页</figcaption></figure><figure><img src="p2.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 2 页</figcaption></figure><figure><img src="p3.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 3 页</figcaption></figure><figure><img src="p4.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 4 页</figcaption></figure><figure><img src="p5.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 5 页</figcaption></figure><figure><img src="p6.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 6 页</figcaption></figure><figure><img src="p7.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 7 页</figcaption></figure><figure><img src="p8.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 8 页</figcaption></figure><figure><img src="p9.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 9 页</figcaption></figure><figure><img src="p10.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 10 页</figcaption></figure><figure><img src="p11.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 11 页</figcaption></figure><figure><img src="p12.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 12 页</figcaption></figure><figure><img src="p13.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 13 页</figcaption></figure><figure><img src="p14.webp" loading="lazy" alt="GRABOT 海外售货机说明书"><figcaption>第 14 页</figcaption></figure></div></main><script src="../../detail-shell.js" data-case-title="GRABOT 海外售货机说明书" data-case-id="grabot-manual" data-back-href="../../#projects/print"></script><script src="../../portfolio-nav.js" data-case></script></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRABOT 海外售货机说明书 · 宋冰艳作品集</title><link rel="stylesheet" href="../../detail-shell.css"><link rel="stylesheet" href="../../portfolio-nav.css"><style>
+*{box-sizing:border-box}body{margin:0;color:#20211f;font:15px/1.5 -apple-system,"PingFang SC",sans-serif}.reader{min-height:85svh;display:grid;place-content:center;justify-items:center;gap:22px;background:radial-gradient(ellipse at 50% 40%,#fafaf8,#e9e8e5);padding:32px 0;overflow:hidden;touch-action:pan-y}.book{--width:min(44vw,47svh,500px);position:relative;width:calc(var(--width)*2);aspect-ratio:2010/1421;perspective:2200px;transition:transform .76s cubic-bezier(.3,.02,.18,1)}.book.first{transform:translateX(-25%)}.book.last{transform:translateX(25%)}.leaf{position:absolute;inset:0 0 0 50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .76s cubic-bezier(.32,.02,.19,1)}.leaf.turned{transform:rotateY(-180deg)}.face{position:absolute;inset:0;background:white;backface-visibility:hidden;border-radius:1px 4px 4px 1px;box-shadow:1px 2px 4px #28262325;overflow:hidden}.back{transform:rotateY(180deg);border-radius:4px 1px 1px 4px}.face img{height:100%;width:100%;object-fit:contain;display:block}.face:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3930211c,transparent 4%,transparent 99%,#8d87781c);pointer-events:none}.back:after{transform:scaleX(-1)}.controls{display:flex;align-items:center;gap:16px}.controls button{background:#fff;border:1px solid #ccc;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}.controls button:disabled{opacity:.35;cursor:default}.controls output{min-width:72px;text-align:center;font-variant-numeric:tabular-nums}.hint{margin:0;color:#676863;font-size:13px}@media(max-width:650px){.book{--width:min(47vw,47svh)}.reader{min-height:72svh}}@media(prefers-reduced-motion:reduce){.leaf,.book{transition:none}}
+</style><main class="reader" aria-label="GRABOT 说明书翻页阅读器" tabindex="0"><div class="book first"></div><div class="controls"><button id="prev" aria-label="上一页">←</button><output aria-live="polite"></output><button id="next" aria-label="下一页">→</button></div><p class="hint">滚动鼠标、左右滑动或使用方向键翻页</p></main>
+<script>
+const reader=document.querySelector('.reader'),book=document.querySelector('.book');
+const previous=document.querySelector('#prev'),next=document.querySelector('#next');
+const sheets=7,leaves=[];let spread=0,blocked=false;
+for(let i=0;i<sheets;i++){
+  const leaf=document.createElement('div');leaf.className='leaf';
+  for(let side=0;side<2;side++){
+    const page=i*2+1+side,face=document.createElement('div'),img=new Image();
+    face.className='face '+(side?'back':'front');img.alt='说明书第 '+page+' 页';img.src='p'+page+'.webp';
+    face.append(img);leaf.append(face);
+  }
+  book.append(leaf);leaves.push(leaf);
+}
+function update(){
+  leaves.forEach((leaf,i)=>{leaf.style.zIndex=i<spread?i+1:sheets-i;leaf.classList.toggle('turned',i<spread);
+    Array.from(leaf.children).forEach((face,side)=>face.setAttribute('aria-hidden',String(side?i!==spread-1:i!==spread)));});
+  book.classList.toggle('first',spread===0);book.classList.toggle('last',spread===sheets);
+  previous.disabled=spread===0;next.disabled=spread===sheets;
+  document.querySelector('output').textContent=(spread===0?'1':spread===sheets?'14':(spread*2)+'–'+(spread*2+1))+' / 14';
+}
+function turn(direction){
+  const to=spread+direction;if(blocked||to<0||to>sheets)return;
+  const moving=leaves[direction>0?spread:to];spread=to;blocked=true;update();moving.style.zIndex=20;
+  setTimeout(()=>{blocked=false;update()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:770);
+}
+previous.onclick=()=>turn(-1);next.onclick=()=>turn(1);
+let lastWheel=0,latched=false,distance=0;
+reader.addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;const delta=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+  if(!delta)return;const now=performance.now();if(now-lastWheel>140){latched=false;distance=0}lastWheel=now;
+  const dir=Math.sign(delta);if(!blocked&&!latched&&((dir<0&&!spread)||(dir>0&&spread===sheets)))return;
+  e.preventDefault();distance+=delta*(e.deltaMode===1?16:e.deltaMode===2?500:1);
+  if(!latched&&!blocked&&Math.abs(distance)>=18){turn(Math.sign(distance));latched=true}
+},{passive:false});
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}});
+let start;book.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});book.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))turn(dx<0?1:-1);start=null},{passive:true});update();
+</script><script src="../../detail-shell.js" data-case-title="GRABOT 海外售货机说明书" data-case-id="grabot-manual" data-back-href="../../#projects/print"></script><script src="../../portfolio-nav.js" data-case></script></html>
