@@ -4,6 +4,20 @@
   const isCase = script.hasAttribute('data-case');
   if (isCase) document.documentElement.classList.add('portfolio-case-document');
 
+  const projectIcons = {
+    "ai3": "demos/media/ai3-login/app-icon.png",
+    "ezvend": "cases/ezvend/assets/app-icon.webp",
+    "studio": "assets/case-intro/studio-imgZhiYingLogoColor1.svg",
+    "grabot": "assets/tabs/grabot.svg",
+    "work": "assets/tabs/work.png"
+};
+  const iconPath = projectIcons[location.pathname.split('/cases/')[1]?.split('/')[0]];
+  if (iconPath) {
+    const icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.href = new URL(iconPath, root);
+    document.head.append(icon);
+  }
   const nav = document.createElement('nav');
   nav.className = 'site-nav portfolio-main-nav';
   nav.setAttribute('aria-label', '主导航');

@@ -35,6 +35,22 @@
 };
   let page = location.pathname.slice(base.pathname.length);
   if (page.endsWith('/')) page += 'index.html';
+  const demoName = page.split(/[/.]/)[0].toLowerCase();
+  const family = {hengzhiying:'studio', 'ai-work-interactive':'work'}[demoName] || demoName;
+  const projectIcons = {
+    "ai3": "demos/media/ai3-login/app-icon.png",
+    "ezvend": "cases/ezvend/assets/app-icon.webp",
+    "studio": "assets/case-intro/studio-imgZhiYingLogoColor1.svg",
+    "grabot": "assets/tabs/grabot.svg",
+    "work": "assets/tabs/work.png"
+};
+  const iconPath = projectIcons[family];
+  if (iconPath) {
+    const icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.href = new URL(iconPath, new URL('../',base));
+    document.head.append(icon);
+  }
   const wallpaper = new URL('wallpapers/' + (themes[page] || themes['ai3.html']), base);
   const style = document.createElement('style');
   style.textContent = `
