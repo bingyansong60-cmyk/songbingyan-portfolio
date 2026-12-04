@@ -211,8 +211,8 @@
     html[data-web-project="grabot"]::after{content:"";position:fixed;top:56px;left:16px;right:var(--note-side);height:32px;border-radius:12px 12px 0 0;
       background:radial-gradient(circle at 16px 50%,#f68c83 4px,transparent 5px),radial-gradient(circle at 31px 50%,#f6cd79 4px,transparent 5px),radial-gradient(circle at 46px 50%,#8dceb0 4px,transparent 5px),#263240;pointer-events:none}
     @media(max-width:760px){html[data-web-project="grabot"] body{inset:106px 6px 6px!important}html[data-web-project="grabot"]::after{top:74px;left:6px;right:6px}}
-    html[data-web-project]{--outer-w:min(61.23vw,129.8dvh);--outer-h:calc(var(--outer-w) * .64);
-      --outer-x:26.22vw;--outer-y:13.85dvh;--bar:calc(var(--outer-w) * .0311)}
+    html[data-web-project]{--outer-w:min(76.2vw,128dvh,calc(100vw - var(--note-side) - 42px));--outer-h:calc(var(--outer-w) * .64);
+      --outer-x:min(14.9vw,calc(100vw - var(--outer-w) - var(--note-side) - 12px));--outer-y:10.7dvh;--bar:calc(var(--outer-w) * .0311)}
     html[data-web-project="work"]:has(.work-window):not(:has(.work-expanded)) body,
     html[data-web-project="grabot"] body{
       inset:var(--outer-y) auto auto var(--outer-x)!important;width:var(--outer-w)!important;height:var(--outer-h)!important}
@@ -220,10 +220,15 @@
     html[data-web-project="work"] body:has(.work-window):not(:has(.work-expanded)) main[data-demo]{height:100%!important;grid-template-rows:minmax(0,1fr)}
     html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-window{
       width:100%;height:100%;max-height:none;aspect-ratio:auto;box-sizing:border-box;
-      padding:0 4px 4px;border:1px solid #303030;border-radius:11px;background:#050505;grid-template-rows:var(--bar) minmax(0,1fr)}
+      padding:0 calc(var(--outer-w) * .0032) calc(var(--outer-w) * .0032);border:1px solid #303030;border-radius:clamp(10px,.78vw,16px);background:#000;grid-template-rows:var(--bar) minmax(0,1fr)}
     html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-desktop-footer{display:none}
     html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-area{margin:0}
-    html[data-web-project="work"] .work-titlebar{background:#050505}
+    html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-titlebar{background:#000}
+    html[data-web-project="work"] .work-desktop:not(.work-expanded) .work-display{min-width:0;min-height:0;overflow:hidden;aspect-ratio:auto;border-radius:5px}
+    html[data-web-project="work"] .work-controls{left:calc(var(--outer-w)*.005)}
+    html[data-web-project="work"] .work-control{width:clamp(17px,calc(var(--outer-w)*.016),25px)}
+    html[data-web-project="work"] .work-control::before{width:clamp(10px,calc(var(--outer-w)*.01),16px);height:clamp(10px,calc(var(--outer-w)*.01),16px)}
+    html[data-web-project="work"] .work-desktop:has(.work-window[hidden]) .work-desktop-footer{display:block}
     html[data-web-project="work"] .work-titlebar h2{visibility:hidden}
     html[data-web-project="work"] .work-titlebar .viewer-return{visibility:visible}
     html[data-web-project="grabot"] body{top:calc(var(--outer-y) + var(--bar))!important;height:calc(var(--outer-h) - var(--bar))!important;border:4px solid #050505;border-top:0;border-radius:0 0 11px 11px}
