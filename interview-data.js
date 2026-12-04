@@ -20,7 +20,7 @@ const portfolioInterviewData = {
     },
     "resume": {
       "label": "查看简历",
-      "url": "assets/song-bingyan-resume.pdf?v=1fc29f473a87",
+      "url": "assets/song-bingyan-resume.pdf?v=6ea0d9fae621",
       "source": "作品集首页 · 简历&作品集"
     },
     "about": {
