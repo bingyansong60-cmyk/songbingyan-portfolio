@@ -66,7 +66,11 @@
     shell.src = new URL('detail-shell.js', root).href;
     shell.dataset.caseTitle = document.title.split(' · ')[0];
     shell.dataset.backHref = new URL('#projects', root).href;
-    shell.onload = () => oldHeader?.remove();
+    shell.onload = () => {
+      const demo = oldHeader?.querySelector('.grabot-demo');
+      if (demo) document.querySelector('.standalone-detail-header')?.append(demo);
+      oldHeader?.remove();
+    };
     document.head.append(shell);
   }
   if(isCase) document.body.append(document.createElement('portfolio-footer'));
