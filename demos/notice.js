@@ -135,21 +135,6 @@
   const root = note.attachShadow({mode:'open'});
 
   const project = family === 'hengshenghuo' ? 'life' : family;
-  const guides = {
-    life:'从登录页进入首页，点选服务卡片，查看优惠券、商城和附近设备。',
-    ai3:'从登录页进入，切换对话与智能体，查看生图和个人素材。',
-    studio:'进入创作页，查看创作入口与作品展示。',
-    ezvend:'通过底部导航切换订单、库存与设置，查看设备和商品信息。',
-    charging:'切换充电场景，查看附近设备和可用端口。',
-    work:'在工作台选择对话，体验输入和查看回复的流程。',
-    grabot:'从产品导航查看机型、规格与报价入口。'
-  };
-  const channelGuides = {
-    arcade:'查看游艺设备和可选服务。',car:'选中车型，打开报价面板查看询价流程。',
-    energy:'在设备列表和地图之间切换，查看附近设备的位置。',
-    installment:'查看分期服务页面及其选项。'
-  };
-  const channel = page.match(/channels\/(\w+)\.html$/)?.[1];
   root.innerHTML = `<style>
     :host{position:fixed;inset:0;pointer-events:none;z-index:2147483600;font:14px/1.6 "PingFang SC",system-ui,sans-serif;color:#302c20}
     a,article{position:absolute;pointer-events:auto;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ffffff80}
@@ -161,8 +146,19 @@
     @media(max-width:760px){article{top:9px;left:auto;right:10px;transform:none;width:min(65vw,360px);padding:6px 10px}article:before{display:none}strong,p{display:inline;font-size:12px}strong{margin-right:6px}}
   </style><a>← 返回作品</a><article tabindex="0" aria-label="演示说明，可拖动或用方向键移动"><strong>演示说明</strong><p></p></article>`;
   root.querySelector('a').href = new URL('../cases/' + project + '/',base).href;
-  root.querySelector('p').textContent = channelGuides[channel] || guides[project];
+  root.querySelector('p').textContent = '这份交互演示根据设计稿制作，耗时约半小时，供体验主要流程。部分视觉与交互细节会继续完善，实际体验请以线上产品为准。';
   const card = root.querySelector('article');
+  function alignNote() {
+    if (moved || innerWidth <= 760) return;
+    const device = document.querySelector('[data-hardware-frame],.work-window') ||
+      (family === 'grabot' ? document.body : null);
+    if (!device) return;
+    const box = device.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const left = Math.min(innerWidth-card.offsetWidth-12,box.right+32);
+    const top = Math.max(12,Math.min(innerHeight-card.offsetHeight-12,box.top+(box.height-card.offsetHeight)/2));
+    Object.assign(card.style,{left:left+'px',right:'auto',top:top+'px',transform:'none'});
+  }
   let drag;
   let moved = false;
   function position(x,y) {
@@ -221,5 +217,13 @@
   `;
   document.head.append(layout);
   document.documentElement.insertBefore(note, document.body);
+  function updateNote() {
+    if (moved) return;
+    card.removeAttribute('style');
+    alignNote();
+  }
+  window.addEventListener('resize',updateNote);
+  window.addEventListener('load',updateNote,{once:true});
+  requestAnimationFrame(updateNote);
   window.dispatchEvent(new Event('resize'));
 })();
