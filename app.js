@@ -200,9 +200,9 @@ function prepareLayout(key){
     const collage=node('330:47878');
     collage.className='personal-toolkit';
     collage.innerHTML=`
-      <button type="button" class="tool-folder tool-sites" data-folder="library"><span class="tool-preview sites-preview" aria-hidden="true"><span>Figma Plugins</span></span><span class="folder-front" aria-hidden="true"></span><strong>插件库</strong></button>
-      <button type="button" class="tool-folder tool-plugins" data-folder="plugins"><span class="tool-preview plugin-preview" aria-hidden="true"><span>Ps → Figma</span></span><span class="folder-front" aria-hidden="true"></span><strong>PS 转 Figma 插件</strong></button>
-      <button type="button" class="tool-folder tool-articles" data-folder="fonts"><span class="tool-preview article-preview" aria-hidden="true"><span>Aa 字</span></span><span class="folder-front" aria-hidden="true"></span><strong>字体库</strong></button>
+      <button type="button" class="tool-folder tool-sites" data-folder="library"><span class="tool-preview sites-preview" aria-hidden="true"><img src="assets/toolkit/figma-plugins.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>插件库</strong></button>
+      <button type="button" class="tool-folder tool-plugins" data-folder="plugins"><span class="tool-preview plugin-preview" aria-hidden="true"><img src="assets/toolkit/ps-to-figma.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>PS 转 Figma 插件</strong></button>
+      <button type="button" class="tool-folder tool-articles" data-folder="fonts"><span class="tool-preview article-preview" aria-hidden="true"><img src="assets/toolkit/figma-fonts.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>字体库</strong></button>
       <span class="tool-sticker sticker-ai" aria-hidden="true">✦ AI 工作流</span>
       <span class="tool-sticker sticker-ui" aria-hidden="true">六六<br>UI 设计师</span>
       <span class="tool-sticker sticker-system" aria-hidden="true">设计规范</span>
@@ -232,11 +232,14 @@ function bindToolkit(collage){
   };
   const contents={
     library:()=>entry(grid(),'拾用 · Figma 插件库','https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/','按设计任务查找插件'),
-    fonts:()=>entry(grid(),'Figma 字体库','https://bingyansong60-cmyk.github.io/font-library/','查看字体预览'),
-    plugins:()=>entry(grid(),'PS 转 Figma',null,'把 Photoshop 设计稿导入 Figma')
+    fonts:()=>entry(grid(),'Figma 字体库','https://bingyansong60-cmyk.github.io/font-library/','查看字体预览')
   };
   const buttons=[...collage.querySelectorAll('[data-folder]')];
   for (const button of buttons) {
+    if(button.dataset.folder==='plugins'){
+      button.addEventListener('click',()=>notify('插件正在Figma官方审核中'));
+      continue;
+    }
     button.setAttribute('aria-controls',body.id);
     button.setAttribute('aria-expanded','false');
     button.addEventListener('click',()=>{

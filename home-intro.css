@@ -229,3 +229,8 @@
 .personal-toolkit .tool-preview{display:flex;align-items:flex-start;justify-content:center;padding:5% 2%;box-sizing:border-box;font-size:clamp(9px,1.5cqw,17px);font-weight:600}
 .personal-toolkit .sites-preview{background:#e1e0fa;color:#403980}
 .personal-toolkit .article-preview{background:#daecff;color:#244e7b}
+
+.personal-toolkit .tool-folder .tool-preview{padding:0;overflow:hidden;display:block}
+.personal-toolkit .tool-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;border:0;transform:none}
+.personal-toolkit .plugin-preview{background:#c6ff00}
+.personal-toolkit .plugin-preview img{object-fit:contain;object-position:center}
