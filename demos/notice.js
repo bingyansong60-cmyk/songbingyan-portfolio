@@ -19,6 +19,8 @@
     icon.href = new URL(iconPath, new URL('../',base));
     document.head.append(icon);
   }
+  if (family === 'grabot') return;
+
   const webProject = family === 'work' || family === 'grabot';
   const landscape = webProject ? '10-sonoma-evening.webp' : '03-tahoe-light.webp';
   const wallpaper = new URL('wallpapers/4k/' + landscape, base);
