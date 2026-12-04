@@ -91,6 +91,19 @@
       mask:url("${media.href}phone-silhouette.png") center / 100% 100% no-repeat;
     }
   `;
+  style.textContent += `
+    .stage .bezel:has(> .glass),.stage .device:has(> .phone),
+    .holder:has(> .phone) > .phone,.showroom .phone,.viewer-phone {
+      border:0!important;box-shadow:none!important;background:transparent!important;
+    }
+    .stage .bezel::before,.stage .bezel > .glass::after,
+    .stage .device:has(> .phone)::before,.viewer-phone::before {content:none!important}
+    .viewer-phone > .viewer-display,.stage .bezel > .glass,
+    .stage .device > .phone,.showroom .phone > .viewport {
+      box-shadow:none!important;border:0!important;overflow:hidden;
+      border-radius:16% / 7.6%;
+    }
+  `;
   document.head.append(style);
   const note = document.createElement('aside');
   note.dataset.demoNotice = '';
