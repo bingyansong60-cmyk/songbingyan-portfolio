@@ -239,6 +239,19 @@
 
     @media(max-width:760px){html{--note-side:0px;--note-top:74px}}
   `;
+  if (family === 'work') {
+    // Match the embedded 1440 × 900 design after accounting for the title bar and bezel.
+    layout.textContent += '@media(min-width:761px){html[data-web-project="work"]{--outer-h:calc((var(--outer-w) - 2px - var(--outer-w)*.0064)*.625 + var(--bar) + 2px + var(--outer-w)*.0032)}}';
+  }
+  if (family === 'grabot') {
+    // Give the product site its own viewport for sticky navigation, dialogs and scrolling.
+    const viewport = document.createElement('iframe');
+    viewport.title = 'Grabot 官网交互演示';
+    viewport.src = location.href;
+    viewport.style.cssText = 'display:block;width:100%;height:100%;border:0;background:white';
+    document.body.replaceChildren(viewport);
+    layout.textContent += 'html[data-web-project="grabot"] body{padding:0!important;overflow:hidden!important}';
+  }
   document.head.append(layout);
   document.documentElement.insertBefore(note, document.body);
   function updateNote() {
