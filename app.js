@@ -490,7 +490,7 @@ function render(){
   }
   if(key==='home'){
     const section=document.createElement('section');
-    section.style.cssText='width:100%;max-width:1200px;margin:0 auto';
+    section.className='home-toolkit';
     section.innerHTML='<h2>工具包</h2><div></div>';
     const collage=section.lastElementChild;
     mountToolkit(collage);
