@@ -84,9 +84,57 @@ async function generateWorkImage(state){
 }
 ;(()=>{
 const screen=document.querySelector('#screen'),home='493:15415',data='493:17488';
-let engine=null;let threads=[],current=null,files=[],draft='',busy=false,active=false;
+let threads=[],current=null,files=[],draft='',busy=false,active=false;
 try{threads=JSON.parse(localStorage.getItem('work-dialogs-v1')||'[]')}catch{}
+const examples=[
+ ['整理周五的陈列检查记录','明天下午检查书店陈列，帮我拟一份现场记录。','按进店顺序记录三项：入口的新书能否一眼看见、书架分类是否容易寻找、收银台附近是否留出通道。每项留出「位置、观察、照片、调整建议」四栏。'],
+ ['为读书会写一条邀请','周日下午三点有一场社区读书会，写条简短邀请。','周日下午三点，一起带本喜欢的书来聊聊吧。可以分享最喜欢的一段，也可以安静听听别人的故事。你准备带哪一本？'],
+ ['整理两种试点方案','社区集市想在室内和室外各试一场，该怎么对比？','两场尽量使用相同的摊位数和开放时长。分别记录到场人数、停留时间和摊主反馈，另外标注天气与场地租金。这样复盘时能看出场地差异。'],
+ ['演示文稿怎么开场','我要介绍共享书架试点，给我一个开场。','从一个现场问题开始：“如果把一本读完的书留在楼下，下一位读者多久会把它带走？”随后用一页讲清试点地点、借阅方法和观察周期。'],
+ ['复盘报名流程','体验课报名表填到一半就退出，下一步先查什么？','先按步骤统计打开表单、填写联系方式、选择场次和提交成功的数量。找到流失最多的一步，再检查它的必填项、报错提示和手机端布局。'],
+ ['雨天的海报配色','给雨天主题的活动海报配一组颜色。','背景用浅灰蓝，正文用深墨蓝；时间和地点可用一处暖黄强调。主图保留湿润街面的反光，让主题通过画面自然呈现。']
+];
+if(!threads.length)threads=examples.map(([title,q,a])=>({title,messages:[{role:'user',text:q},{role:'assistant',text:a}]}));
+const selectedKey='work-selected-thread';
+let failNext=new URLSearchParams(location.search).get('demo')==='error';
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+for(const th of threads){
+ th.id ||= crypto.randomUUID();
+ for(const m of th.messages)if(['thinking','streaming'].includes(m.state))m.state='stopped';
+}
+function meetingReply(thread,q){
+ if(thread.tasks && /按负责人|负责人分组/.test(q)){
+  const groups=new Map();
+  for(const {owner,task} of thread.tasks){
+   if(!groups.has(owner))groups.set(owner,[]);
+   groups.get(owner).push('• '+task);
+  }
+  return groups.size ? [...groups].map(([name,items])=>name+'\n'+items.join('\n')).join('\n\n') : '这份记录未注明负责人。';
+ }
+ if(!/评审|会议|纪要|负责/.test(q))return '';
+ const tasks=[],conclusions=[];
+ for(const line of q.split(/[。；;\n]/).map(v=>v.trim()).filter(Boolean)){
+  const match=line.match(/(?:^|[：:，,、]|由)([\u4e00-\u9fff]{2,4})\s*(?:负责|跟进)\s*[：:]?(.+)/);
+  if(match){tasks.push({owner:match[1],task:match[2].trim()});continue}
+  const decision=line.match(/(?:决定|结论|一致同意|确认)[：:，,\s]*(.+)/);
+  if(decision)conclusions.push(decision[1]);
+ }
+ thread.tasks=tasks;
+ return '产品需求评审会议纪要\n\n会议结论\n'+(conclusions.join('；')||'记录中未明确最终决定。')+'\n\n待办事项\n'+(tasks.map(({owner,task},i)=>(i+1)+'. '+owner+' · '+task).join('\n')||'请补充任务及负责人。');
+}
+function exampleReply(thread){
+ const last=thread.messages.at(-1),q=last.text.trim(),previous=thread.messages.slice(0,-1).reverse().find(m=>m.role==='assistant');
+ const minutes=meetingReply(thread,q);if(minutes)return minutes;
+ if(last.files?.length)return '收到「'+last.files.map(f=>f.name).join('、')+'」。'+(q?'这次的要求是“'+q+'”。':'')+'可以继续指定要整理的字段，或在数据分析中查看表格汇总。';
+ if(previous&&/简短|精简|短一点|一句话/.test(q))return previous.text.split(/[。！？]/)[0]+'。';
+ if(previous&&/继续|展开|具体|下一步/.test(q))return '接着「'+thread.title+'」，可以先完成一项小任务：把刚才提到的第一步写成一条待办，注明负责人和完成时间。完成后记录实际结果，再决定下一步。';
+ if(/你好|您好|哈哈/.test(q))return '你好！今天想先做哪件事？可以写一份活动邀请、整理检查记录，或者一起梳理试点方案。';
+ const rules=[/记录|检查|周报/,/邀请|活动文案|朋友圈/,/对比|比较|试点方案/,/开场|演讲|PPT/i,/分析|数据|复盘/,/配色|海报|插画/];
+ const idx=rules.findIndex(r=>r.test(q));if(idx>=0)return '关于「'+q.slice(0,55)+'」，这里是一份示例思路。\n\n'+examples[idx][2];
+ return '你提到「'+q.slice(0,65)+'」。这次希望得到一段可以直接使用的文字，还是一份执行清单？补充使用场景，我可以沿着这个话题继续演示。'
+}
 const save=()=>{try{localStorage.setItem('work-dialogs-v1',JSON.stringify(threads))}catch{}};
+save();
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 const style=el('style');style.textContent=`
 .work-thread{position:absolute;inset:0 0 0 338px;background:white;z-index:12;display:flex;flex-direction:column;color:#0d0d0d}
@@ -103,48 +151,58 @@ const style=el('style');style.textContent=`
 .work-side-list{position:absolute;top:108px;left:82px;width:252px;bottom:0;background:#f6f6f6;z-index:13;padding:8px;overflow:auto}.work-side-list small{color:#888}.work-side-list button{display:block;text-align:left;padding:12px;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:10px}.work-side-list .selected{background:white}
 .work-home-files{position:absolute;left:16px;right:16px;top:5px;z-index:5}.work-home-files:not(:empty)~*{ }
 [data-work-ready="yes"]>[data-name="Text"]{background:#101010!important}.work-thread [hidden]{display:none}
-`;document.head.append(style);
+`;style.textContent+='.work-stopped{display:block;color:#777}.work-msg button{color:#1269cd;cursor:pointer}.work-submit{cursor:pointer}';document.head.append(style);
 function card(f,remove){const n=el('div','work-attachment'),icon=f.thumb?el('img'):el('strong','',(f.name.split('.').pop()||'F')[0].toUpperCase());if(f.thumb)icon.src=f.thumb;const label=el('span','',f.name);label.append(el('small','',Math.max(1,Math.round(f.size/1024))+' KB · '+(f.name.split('.').pop()||'文件').toUpperCase()));n.append(icon,label);if(remove){const b=el('button','','×');b.type='button';b.ariaLabel='移除 '+f.name;b.onclick=remove;n.append(b)}return n}
 function drawFiles(box){box.replaceChildren(...files.map(f=>card(f,()=>{files=files.filter(v=>v!==f);refresh()})))}
-function refresh(){const t=screen.querySelector('.work-thread textarea,.demo-input'),send=screen.querySelector('.work-submit,[data-action="发送"]');if(send){const ready=!!(t?.value.trim()||files.length);send.dataset.workReady=ready?'yes':'no';if(send.matches('button'))send.disabled=!ready||busy}const box=screen.querySelector('.work-files');if(box)drawFiles(box);if(t?.classList.contains('demo-input')){t.style.transform=files.length?'translateY(34px)':'';t.style.height=files.length?'24px':''}}
+function refresh(){const t=screen.querySelector('.work-thread textarea')||screen.querySelector('.demo-input'),send=screen.querySelector('.work-submit')||screen.querySelector('[data-action="发送"]');if(send){const ready=!!(t?.value.trim()||files.length);send.dataset.workReady=ready?'yes':'no';if(send.matches('button'))send.disabled=!ready&&!current?.job}const box=screen.querySelector('.work-files');if(box)drawFiles(box);if(t?.classList.contains('demo-input')){t.style.transform=files.length?'translateY(34px)':'';t.style.height=files.length?'24px':''}}
 async function pick(image){const p=el('input');p.type='file';p.multiple=true;if(image)p.accept='image/*';p.onchange=async()=>{for(const f of p.files){if(files.length>=5||f.size>30*1024*1024){alert('最多添加 5 个附件，每个不超过 30 MB');break}const item={name:f.name,size:f.size};if(f.type.startsWith('image/')){try{const bmp=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=100;const side=Math.min(bmp.width,bmp.height);c.getContext('2d').drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,100,100);item.thumb=c.toDataURL('image/jpeg',.8);bmp.close()}catch{}}else if(/\.(txt|md|csv|json)$/i.test(f.name))item.content=(await f.slice(0,30000).text());files.push(item)}refresh()};p.click()}
-function side(){screen.querySelector('.work-side-list')?.remove();const list=el('aside','work-side-list');list.append(el('small','','历史对话'));threads.forEach(th=>{const b=el('button',th===current?'selected':'',th.title);b.onclick=()=>{current=th;files=[];draft='';show()};list.append(b)});screen.append(list)}
-function show(){active=true;screen.querySelector('.work-thread')?.remove();const panel=el('section','work-thread'),log=el('div','work-log');log.setAttribute('role','log');panel.append(el('header','',current.title),log);
-for(const m of current.messages){const n=el('div','work-msg '+m.role,m.text);(m.files||[]).forEach(f=>n.append(card(f)));log.append(n)}
+function side(){screen.querySelector('.work-side-list')?.remove();const list=el('aside','work-side-list');list.append(el('small','','最近一周'));threads.forEach((th,index)=>{if(index===3)list.append(el('small','','历史对话'));const b=el('button',th===current?'selected':'',th.title);b.onclick=()=>{current=th;files=[];draft='';show()};list.append(b)});screen.append(list)}
+function show(){localStorage.setItem(selectedKey,current.id);active=true;screen.querySelector('.work-thread')?.remove();const panel=el('section','work-thread'),log=el('div','work-log');log.setAttribute('role','log');panel.append(el('header','',current.title),log);
+for(const m of current.messages){const n=el('div','work-msg '+m.role,m.state==='thinking'?'思考中…':m.text);
+if(m.state==='failed'){n.textContent='生成失败。 ';const retry=el('button','','重试');retry.onclick=()=>generate(current,m);n.append(retry)}
+if(m.state==='stopped')n.append(el('small','work-stopped','已停止'));
+(m.files||[]).forEach(f=>n.append(card(f)));log.append(n)}
 const form=el('form'),box=el('div','work-files'),t=el('textarea'),actions=el('div','work-actions');t.placeholder='描述你想完成的工作';t.ariaLabel='对话内容';t.value=draft;t.oninput=()=>{draft=t.value;refresh()};for(const [label,id] of [['上传图片','108956'],['添加附件','108957']]){const b=el('button');b.type='button';b.ariaLabel=label;b.title=label;const src=screen.querySelector('[data-node-id$=";132:'+id+'"] img');if(src){const img=el('img');img.src=src.src;img.width=img.height=28;b.append(img)}else b.textContent=label;b.onclick=()=>pick(id==='108956');actions.append(b)}
-const send=el('button','work-submit','↑');send.ariaLabel='发送';actions.append(send);form.append(box,t,actions);panel.append(form);screen.append(panel);form.onsubmit=e=>{e.preventDefault();submit(t.value)};side();refresh();log.scrollTop=log.scrollHeight;t.focus()}
-async function submit(value){if(busy||(!value.trim()&&!files.length))return;
-if(!current){current={title:(value.trim()||files[0].name).slice(0,36),messages:[]};threads.unshift(current)}
-const thread=current;thread.messages.push({role:'user',text:value.trim(),files});files=[];draft='';busy=true;save();show();
-let session;try{
-const context=thread.messages.filter(m=>m.role!=='status').slice(-10).map(m=>({role:m.role,content:[m.text,...(m.files||[]).map(f=>f.content?.slice(0,2200)||('附件：'+f.name+'（仅文件信息）'))].join('\n')}));
-const update=text=>{if(active&&current===thread){let n=screen.querySelector('.work-log .pending');if(!n){n=el('div','work-msg status pending');screen.querySelector('.work-log')?.append(n)}n.textContent=text}};
-update('正在准备回复…');let reply;
-const latest=thread.messages.at(-1),sheet=latest.files?.find(f=>/\.csv$/i.test(f.name)&&f.content);
+const send=el('button','work-submit','↑');send.ariaLabel='发送';if(current.job){send.type='button';send.textContent='■';send.ariaLabel='停止生成';send.onclick=()=>{const m=current.job;delete current.job;m.state='stopped';save();show()}}actions.append(send);form.append(box,t,actions);panel.append(form);screen.append(panel);form.onsubmit=e=>{e.preventDefault();submit(t.value)};side();refresh();log.scrollTop=log.scrollHeight;t.focus()}
+async function submit(value){if(current?.job||(!value.trim()&&!files.length))return;
+if(!current){current={id:crypto.randomUUID(),title:(value.trim()||files[0].name).slice(0,36),messages:[]};threads.unshift(current)}
+const thread=current;thread.messages.push({role:'user',text:value.trim(),files});files=[];draft='';const m={role:'assistant',text:'',state:'thinking'};thread.messages.push(m);await generate(thread,m)}
+async function generate(thread,m){
+ const source={...thread,messages:thread.messages.slice(0,thread.messages.indexOf(m))};
+ Object.defineProperty(thread,'job',{configurable:true,writable:true,enumerable:false,value:m});
+ m.state='thinking';m.text='';const fail=failNext;failNext=false;
+ const visible=()=>active&&current===thread;
+ save();if(current===thread)show();await delay(500);if(thread.job!==m)return;
+ try{if(fail)throw Error();let reply;const value=source.messages.at(-1).text;
+const latest=source.messages.at(-1),sheet=latest.files?.find(f=>/\.csv$/i.test(f.name)&&f.content);
 if(sheet && sheet.size<=30000 && (!value.trim()||/分析|统计|概览|多少行/.test(value))){
  const rows=parseWorkCsv(sheet.content);const headers=rows.shift()||[];
  reply=sheet.name+' 共 '+rows.length+' 行数据、'+headers.length+' 列。\n列名：'+headers.join('、');
  for(let i=0;i<headers.length;i++){const cells=rows.map(r=>(r[i]||'').trim()).filter(Boolean);if(cells.length&&cells.every(v=>/^-?\d+(\.\d+)?$/.test(v))){const nums=cells.map(Number);reply+='\n'+headers[i]+'：最小 '+Math.min(...nums)+'，最大 '+Math.max(...nums)+'，合计 '+Number(nums.reduce((a,b)=>a+b,0).toFixed(4))}}
-}else if(globalThis.LanguageModel && await LanguageModel.availability()==='available'){session=await LanguageModel.create();reply=await session.prompt(context)}
-else{
-if(!navigator.gpu||!await navigator.gpu.requestAdapter())throw Error('当前设备未启用 WebGPU。可在支持 WebGPU 的桌面浏览器中打开此对话。');
-if(!engine){if(!confirm('首次使用需要下载本地对话模型（数百 MB）。下载后在本机生成回复，是否继续？'))throw Error('已取消下载，本次消息已保存。');
-const {CreateMLCEngine}=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.80/lib/index.js');
-engine=await CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f32_1-MLC',{initProgressCallback:p=>update(p.text)});
+}else {reply=exampleReply(source);if(source.tasks)thread.tasks=source.tasks}
+ m.state='streaming';
+ for(const char of reply){if(thread.job!==m)return;m.text+=char;
+ if(visible()){const log=screen.querySelector('.work-log'),last=log?.lastElementChild;if(last){const follow=log.scrollHeight-log.clientHeight-log.scrollTop<48;last.textContent=m.text;if(follow)log.scrollTop=log.scrollHeight}}
+ if(m.text.length%8===0)save();await delay(12)}
+ m.state='done';
+ }catch{m.state='failed'}
+ delete thread.job;save();if(visible())show()
 }
-const result=await engine.chat.completions.create({messages:context,max_tokens:384});reply=result.choices[0].message.content
+function replaceSampleSidebar(){
+ const root=screen.firstElementChild,nav=root&&[...root.children].find(n=>n.className?.includes?.('left-[78px]'));
+ if(!nav||enabled())return;
+ const items=[...nav.querySelectorAll('p')].filter(n=>/^(帮我写|对比这两份|根据这份|哈哈哈哈)/.test(n.textContent.trim()));
+ items.forEach((n,i)=>{const row=n.closest('[data-action]')||n,th=threads[i];if(!th){row.style.visibility='hidden';return}n.textContent=th.title;row.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();current=th;files=[];draft='';show()};row.addEventListener('click',row.onclick,true)});
 }
-thread.messages.push({role:'assistant',text:reply})
-}catch(e){thread.messages.push({role:'status',text:/^(当前设备|已取消下载)/.test(e.message)?e.message:'模型加载或回复失败，请检查网络和设备显存后重新发送。'})}finally{session?.destroy();busy=false;save();if(active&&current===thread)show()}}
 function enabled(){return [home,data].includes(screen.firstElementChild?.getAttribute('data-node-id'))}
-function mount(){if(!enabled()){screen.querySelector('.work-side-list')?.remove();screen.querySelector('.work-thread')?.remove();active=false;return}if(!active){const upload=screen.querySelector('[data-node-id$=";132:108956"]');const parent=upload?.parentElement?.parentElement;if(parent&&!parent.querySelector('.work-home-files')){const b=el('div','work-files work-home-files');parent.append(b)}const more=screen.querySelector('[data-action="更多功能"]');if(more&&screen.firstElementChild.dataset.nodeId===home)(more.closest('a')||more).style.display='none';side();refresh()}}
-new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.hasAttribute('data-node-id')))){active=false;current=null;files=[];draft='';mount()}}).observe(screen,{childList:true});
+function mount(){if(!enabled()){screen.querySelector('.work-side-list')?.remove();screen.querySelector('.work-thread')?.remove();active=false;return}if(!active){const upload=screen.querySelector('[data-node-id$=";132:108956"]');const parent=upload?.parentElement?.parentElement;if(parent&&!parent.querySelector('.work-home-files')){const b=el('div','work-files work-home-files');parent.append(b)}side();refresh()}}
+new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.hasAttribute('data-node-id')))){active=false;current=null;files=[];draft='';mount();replaceSampleSidebar();if(enabled()){const restored=threads.find(th=>th.id===localStorage.getItem(selectedKey));if(restored){current=restored;show()}}}}).observe(screen,{childList:true});
 screen.addEventListener('input',e=>{if(enabled()&&e.target.matches('.demo-input'))refresh()});
-screen.addEventListener('click',e=>{if(!enabled())return;const a=e.target.closest('[data-action]'),name=a?.dataset.action;if(name==='新对话'||name==='首页'){screen.querySelector('.work-thread')?.remove();active=false;current=null;draft='';files=[];return}if(active||!a)return;const id=a.dataset.nodeId||'';if(name==='发送'||/;132:10895[67]$/.test(id)){e.preventDefault();e.stopImmediatePropagation();if(name==='发送')submit(screen.querySelector('.demo-input')?.value||'');else pick(id.endsWith('6'))}},true);
-screen.addEventListener('keydown',e=>{if(enabled()&&e.target.matches('.demo-input,.work-thread textarea')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();e.stopImmediatePropagation();submit(e.target.value)}},true);
+screen.addEventListener('click',e=>{if(!enabled()&&!active)return;const a=e.target.closest('[data-action]'),name=a?.dataset.action;if(name==='新对话'||name==='首页'){screen.querySelector('.work-thread')?.remove();active=false;current=null;localStorage.removeItem(selectedKey);draft='';files=[];return}if(active||!a)return;const id=a.dataset.nodeId||'';if(name==='发送'||/;132:10895[67]$/.test(id)){e.preventDefault();e.stopImmediatePropagation();if(name==='发送')submit(screen.querySelector('.demo-input')?.value||'');else pick(id.endsWith('6'))}},true);
+screen.addEventListener('keydown',e=>{if((active||enabled())&&e.target.matches('.demo-input,.work-thread textarea')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();e.stopImmediatePropagation();submit(e.target.value)}},true);
 })();
 
-workImageStyle.textContent+='[data-node-id="67:4854"]>*{visibility:hidden!important}[data-node-id="67:4854"]::after{content:"";position:absolute;inset:0;background:center/18px 18px no-repeat url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABDCAIAAACwSNTTAAADoklEQVR4nO2aTW6rMBDHp09v6+xrDoDz9qQHyAHqtN2myrocoEhZV4J1JdYVXVfxBZIDwAHqHAC6xwfIW1iyrJC22HykVPxXDjaDf4yxx+NcHA4H+I36c+4OdKURbGgawYamEWxoGsGGphFsaBrBhqYRrEcJIZob+dvcBABwzrMsy/NcCJHnebWB4zhBECCEvjCSZVkcx5zzsiwBwPM8Siml1K5LFw03mrI3aZp+2/Lx8fH+/v5klRBivV5vt9tqFaX02zdyUo08FkVRkiQ1G08mk5PXhRCr1YpzfrKWMVaW5fPzs2nf7MFub2+rvUEISQCMsX7ddd35fF41UqXyPM/zPM75breTV3a7XZqms9nMqHuWYFEUHfXG931CiNGYqVI9PT2pj4oxtl6vZTmOY1MwOJhrs9n805QkiYWRsixvbm50O5vN5qjNarWSVVdXV6b2bab7OI5VOQiC5XJpauFrXyl5nqfam64BxmCcczWhU0q7o5LPUmXTidEYTJ/Zr6+vTW+vT8UYUwuAcl19GYN9fHyo8nQ6NbrXiErNHABgsUwbg6lxiBBqcQ7UVaXqA0x9xP1QEUKCIDDtJPQTBDehenl5sYinoAmY4zh1mp2FCrr22LmooFOwM1JBp2Byc6V+9kkF3YExxvQdTc9U0B3YUTzZMxV0BLbdbr+NJzulgrZyHkdSe0QAeHh4qDaoSSWEYIwhhObzuSlzJ2D7/V4WXNetLnf1fRWGIWMMADjnpvFHJ0NRjcMmVABQFIUsfJYR+ULte0wIIfNnAEAIUdf3+32SJNIDqrbd70pX+2D62y2KIgxDIYTMOurNOqWCLsB0AN0/uqyzhfXVPpj6ME4KY+z7vnV+t77swU6msqGSUQQAhJDjOK7rLhYLo03+Z4+oo/Y9Jr2R5znGeDqdSqrWn/KtjMFUL7/Ih7U10ux261LG65h6hkWuz0j6smHhc2Owy8tLVX5/fze9vb70ZaMPMD2HrofwrUtfKvrIKxJCFFuWZa+vr6YW6kiPUTDGegRTUzaxoh6wh2HYOluSJFEUqZ++71sYsTzRPOKhlC4WC9d1mwQTQgjO+dH56HK5tMsr2h/V3t3dVSePyWQi2arL9GeSkYo+ByoRQt7e3uy61+gMuotxqGTtK6mmh+uMsTiOm8Q+VcnzUYuZUFdTMCnOeZqmeZ4XRWG3amOMZfA1m80s5sCq2gH7gfqJ/8xpRSPY0DSCDU0j2NA0gg1NvxbsP1xY6yX7fTSbAAAAAElFTkSuQmCC);pointer-events:none}[data-node-id="I89:15995;122:9462"]>*{visibility:hidden!important}[data-node-id="I89:15995;122:9462"]::after{content:"";position:absolute;inset:0;background:center/18px 18px no-repeat url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD4AAABDCAIAAABLHyEMAAADCklEQVR4nO2a3bGqMBSF451bQKzghArADmIF2gF2AB0QO8AKohWAFWAHaAVgBYkVcB+cyWT4SQKJl+MM68mRmP25s0hCNqumacB36s/cANO1oM+hBX0OLehzaEGfQ1+M/vejvXPOOecAAAghhNBx780HxBhLkgQhJAcKgoBS6jCKe/QsyxQJRggVReEkkGN0QojJUCdJYh/LGTpjbLfbyXwY4zRNi6IoioJS+vPzI1+N45gxZhPRDXpVVS2yNE27zVpjghCq63pyUAfoRVHI5la7Ocsy+U/aWN8WvZVI3/e1iewO0TTrT0dnjIVhKBNEUWRoX8bY4XCwtP5EdENzq2Vp/SnoLXNDCCf7tWv9LMsMfzsafYK51Zps/RHoXXOHYWg5N4ue4ziWez4cDtqeTdGrqvJ939Lcao21vhG6Q3NrA5lbX4+eZZlbc6vVtf4QvQa91ZErc6vVsj6EsDeoBl2+L51s98wlW783tAZd3JoY448AKoUxFqbvXtU8mz4ej/eH/X6vbvkJiTGv67p7VYUu/6A1M/4GffGJwII+hxb0ObSgz6EFfQ4t6HNoQZdECPE8bzUgz/MIIe96ga0U2+WqqkQzw4dRscNWCyFk8rRFKVVwusz68Xi83W4mLeu6Ph6PluFc1pJEkhBCSZL0tiGEPJ9PAMD5fE6SxKbA5Aydc/5mAgAQQlqHTUIIoe12K9rboDszjHzntU4jZMm1McaYTURT9NfrZRPmE1KhyxlyM505lSbrYujLsvw8TFtivmqVYN/SoIt5+nK5/OfE13Ut0HuXCw26KJtwzu1n4lFK01RMWf2nQKMWSEXFx3DpNWnGGIuiSDTrPfpqmkY/r1NKN5vN2y1pmuZ5HoZhdwTzPBef1+u1tlsAwPV6bX3DOb/f76fTSZgTQji4Qmuz3jRNWZbma8dQkoQM9zlv7vv9PtTPiKqGYqGRlee5k0RgjB1UNYQopYqcBUFguMGsqioIgqFMY4xN6nirZtI7vb1Hr72zr0LiRZ9pnUxE/w1aHvDm0II+h74Y/R/yaLo2C+oYgQAAAABJRU5ErkJggg==);pointer-events:none}[data-node-id="I493:15427;132:107543"]>*{visibility:hidden!important}[data-node-id="I493:15427;132:107543"]::after{content:"";position:absolute;inset:0;background:center/14px 14px no-repeat url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADkAAAA5CAIAAAADehTSAAAFvElEQVR4nO1Zz08bRxQeqp6Z5pBbPUJKb+xAm9zwAvGteA34ViApR2ChcIrtJW1vUWITeokU7ORUqbIdTknRrt1TpMg2t0jRjvkDvOYP8NA/YHvYZDzeX7OUWC2SP/kwnn0z/th5733vDWO2bYNrgi/+awKXwIjrcDDiOhyMuA4H14nrl9FNKb0g7bZh1CmlzgxCMVmOY0mCcDzickLahLSdGQihLM8oyYWoDOxoOCq+RBO34I2bvh9lMV2uVH0X9npUN+pKKh20HE/fDlrrwlgUjc0XDvOFA6EZQjF1a1NJJhH62nmRxdLLYqlE6YVwrZbLarkH4TZirpXq8fbOrvDHeMZaLkPp3/lCIQpLhiePH6lbGyEGYq5T03esbtcZy/KMls1gLEEIKaWEnBm1ulEzLOtcSEWWZ+R4XI7P8MuLpRdGre4YQAjND+/DXD/cRXSjzhxr7f56kJlpEnV7N8ib1Z3dRqMZtFZJLTPLRqMVQkaQswghbKxubgaZYSxpuQyWJP9H2awsx4PWalqWjdk79oWAq2VZ3K9OBpkRcpZaTJN22+9RO7W0TMhZ0Fos9belF/Tfc+UBIfSdr1SPU0vLzKcBAKq6wUeJZXVn5xOVyqtLbevF5bTA6/iudAbh+NHzZ0oyCQDAWNp/+AtLBds/7Vndc29iYsoihOC9YozZmOlNEFGEYo13bx2iAIC11ZXGu7dOrv1kf5AvHLo2Ie2+e6BY7Cpc++HSbLVCiGI8qZ+8RgjxNggh/eQN7+heuoZRY2M5HhiCAIhyVq/XY9qoLKbZfLnyis9K8tzdXq8Xsok8d5e3L5f7ooqnbrP5kE1s2xbXA978Z5rt6ER96aKJb0yz7dqKfxe+EOcBVe2n1Ur12LK69+6vDx79G2EsQwh5Z6CU3vtx3bLOi6UXzGZt9YfwTcQaSymd+vYOC2csSSyPIhTz+ij4FC584mRbzc4nmCBjLLF4RShmfngfziRSTfgkf+BVTjRxq9PpuCw7HYv5H56+3el0PQYd3+LwqFQS0ojElY+wfnz4FZ18oDh0vTa6UfOWsN4/24tIugUh1HIZfkZVN9ZWV9xHT8549QIAWFbXq65KcsFV+2m5jNeRvIiqsRB+NfDdHvMx8psDwDceBkyjlrlRfID3QvbR9ZqPD0x/J/QBV252UlivRz+PDxi1uutwgaPvnhJbP3nDRNXJEi4Dy+ruP/zZNUkp5ZNXECL1W3xrgPEkc0GEYvrJn7ziO3AyEa/PjGhqMe27lbgpABF8gD8ydWe30+nwBy3PJaIcn23bvR6VZxOu2Oe7Cd3wcSoel9NY0yS2bZuE8CksCl0XUXjjpmmatm03mq3oGiuuXXwDpVypDpYEYXS9RPnczN6FMMJE/RZXXCpK/4JkbXWFz7iEtFNLad9ultILV3ujaQ/43MxaMUqpt0TmIeDabPZrVmUhyT/SchkP3WUXXcvqzs4lXES1bJa34dtG0iYgGFfqDV10P/ZV1Y99lVGrz84n+GTnJQoGSxz+GL24RL/lW/hpuQxCse2dPecrpXR7Z8/JRHzKhHD8yeNHXlkO2vaqXH17QwDA2uoKxtK9++vMAVyJHaFY+Y/f+dZtcNvP1Bvyf3SI42NJcvVV/Ud4Uj95HUQUDJ57uBYIuCpKP57yB0+DzJqt03zh0PfCgpCzfOG3EEcsFl+ycXhvKNBYV1OgJJOquuFcDjt3v83mabPZcrW4vkAopiSTirLAL8/nn7K1wtZAXA8USy/2H/4qpMIA4biWy0AI84WDKPeHDEfPn/kGH4M4ttStTUov8oVAB+BZqlub6taG4+VyfMao/VUslaIwdgmEP8I1lhdVV23KN17K4rKu14I673KlyhcV3uVHRXGzZUe8g2cwjHqzdcqyDMYSliadu1/hWudyuNlqWdZHdYAQKsnvIy4HEevX/wmu0/+3RlyHgxHX4WDEdTgYcR0O/gE6U0iEXzD52QAAAABJRU5ErkJggg==);pointer-events:none}[data-node-id="375:35309"]>*{visibility:hidden!important}[data-node-id="375:35309"]::after{content:"";position:absolute;inset:0;background:center/24px 24px no-repeat url(data:image/png;base64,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);pointer-events:none}';
+
 
 function parseWorkCsv(text){
  const rows=[];let row=[],cell='',quoted=false;
