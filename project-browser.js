@@ -236,6 +236,9 @@ function mountProjectBrowser(frame, categoryRoute) {
     platformProjects = getPortfolioCatalog(label).filter(([id,,format]) =>
       label === 'Web &桌面端' ? Boolean(desktopTypes[id]) : label === '小程序 & H5' ? ['小程序','H5'].includes(format) : label === '全部项目' || (label === '精选项目' ? featuredIds.has(id) : formats.includes(format))
     );
+    if (label === '小程序 & H5') {
+      platformProjects.sort((a, b) => Number(a[2] === 'H5') - Number(b[2] === 'H5'));
+    }
     const available = new Set(platformProjects.flatMap(([id,,format]) => topicsFor(id,format)));
     if (!available.has(projectTopic)) projectTopic = '所有类别';
     const labels = label === 'Web &桌面端' ? ['后台管理系统','品牌官网','桌面工作台'].filter(t=>available.has(t)) : label === '小程序 & H5' ? ['小程序','H5'].filter(t=>available.has(t)) : projectTopicRules.map(([name]) => name).filter(name => available.has(name));
