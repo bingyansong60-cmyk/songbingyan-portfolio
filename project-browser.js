@@ -271,7 +271,17 @@ function mountProjectBrowser(frame, categoryRoute) {
         image.decoding = 'async'; image.alt = '';
         image.addEventListener('error', () => { image.remove(); art.classList.add('project-type-cover'); art.textContent = title.split('｜')[0]; }, {once:true});
         image.src = src;
-        art.append(image);
+        if (id === 'haieasy') {
+          // Both layers share the photograph's coordinates at every card size.
+          art.innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="手持手机上的 Haieasy 英文首页" style="display:block;width:100%;height:100%">
+            <image href="assets/project-list/imgRectangle2.webp" width="400" height="300"/>
+            <foreignObject width="400" height="300" style="pointer-events:none">
+              <div style="width:100px;height:216.72px;border-radius:12px;overflow:hidden;transform-origin:0 0;transform:matrix3d(1.17865,-.23857,0,.00014323,.42576,1.09494,0,-.00009504,0,0,1,0,85,34,0,1);background:url('assets/project-list/haieasy-en-home.webp') center/100% 100% no-repeat"></div>
+            </foreignObject>
+          </svg>`;
+        } else {
+          art.append(image);
+        }
       } else {
         art.classList.add('project-type-cover');
         art.textContent = title.split('｜')[0];
