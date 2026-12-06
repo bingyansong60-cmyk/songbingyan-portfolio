@@ -29,4 +29,54 @@
  new MutationObserver(sync).observe(screen,{childList:true});sync();
 })();
 </script>
+<style>
+.work-side-list button,.work-rail-item{transition:background-color .14s;cursor:pointer}
+.work-side-list button:hover,.work-rail-item:hover,[data-node-id="123:12835"]:hover{background:#eaeaea!important}
+.work-side-list button.selected,.work-rail-item[aria-current="page"]{background:#fff!important}
+.work-side-list button.selected:hover,.work-rail-item[aria-current="page"]:hover{background:#f0f0f0!important}
+.work-side-list button:focus-visible,.work-rail-item:focus-visible{outline:2px solid #1783ff;outline-offset:-2px}
+#screen.lobster-mode [data-node-id="67:5079"]{margin-left:0}
+#screen.lobster-mode [data-action="龙虾模式"]{color:#111;font-weight:500}
+#screen.lobster-mode [data-action="对话"]{color:#666;font-weight:400}
+</style>
+<script>
+(()=>{
+ const screen=document.getElementById('screen'),home='493:15415';
+ let nav='首页';
+ const items=['首页','素材','录音','智能体','消息','设置'];
+ function bindRail(){
+  const root=screen.firstElementChild;
+  if(!root)return;
+  if(root.dataset.nodeId===home)nav='首页';
+  for(const action of root.querySelectorAll('[data-action]')){
+   if(!items.includes(action.dataset.action))continue;
+   const row=action.closest('[class*="w-[54px]"]');if(!row)continue;
+   row.classList.add('work-rail-item');row.dataset.nav=action.dataset.action;
+   if(nav===row.dataset.nav)row.setAttribute('aria-current','page');
+   else{row.removeAttribute('aria-current');row.style.backgroundColor='transparent'}
+   if(action!==row&&!row.dataset.railBound){row.dataset.railBound='1';row.addEventListener('click',e=>{if(!action.contains(e.target)){e.stopPropagation();action.click()}})}
+  }
+ }
+ function mode(value){
+  screen.classList.toggle('lobster-mode',value);
+  const title=screen.querySelector('[data-node-id="132:109649"] p');
+  if(title)title.style.lineHeight='40px';
+  if(title)title.textContent=value?'龙虾模式':'Hi，我们要做什么？';
+  const input=screen.querySelector('.demo-input');
+  if(input)input.placeholder=value?'描述你想完成的任务':'使用智易Work，描述你想完成的工作';
+  screen.querySelectorAll('[data-action="龙虾模式"],[data-action="对话"]').forEach(n=>n.setAttribute('aria-pressed',String((n.dataset.action==='龙虾模式')===value)));
+ }
+ function activate(e){
+  if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
+  const row=e.target.closest('.work-rail-item');if(row){nav=row.dataset.nav;return}
+  const sw=e.target.closest('[data-node-id="67:5087"]');if(!sw)return;
+  const label=e.target.closest('[data-action]')?.dataset.action;
+  const choice=label?label==='龙虾模式':e.clientX>sw.getBoundingClientRect().left+sw.getBoundingClientRect().width/2;
+  e.preventDefault();e.stopImmediatePropagation();mode(choice);
+ }
+ document.addEventListener('click',activate,true);document.addEventListener('keydown',activate,true);
+ new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].includes(screen.firstElementChild))){mode(false);bindRail()}}).observe(screen,{childList:true});
+ bindRail();
+})();
+</script>
 </body></html>
