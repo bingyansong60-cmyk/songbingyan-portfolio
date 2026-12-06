@@ -6,7 +6,7 @@ const featuredCovers = [
   ['cabinet',24], ['pos',null], ['vertical',null], ['wine',null], ['arcade-h5',null],
   ['work-enterprise',29], ['work-platform',30]
 ];
-const projectPlatformLabels = ['精选项目','全部项目','APP','小程序','H5','终端硬件','后台管理','官网','UI运营活动','平面物料'];
+const projectPlatformLabels = ['精选项目','全部项目','APP','小程序 & H5','终端硬件','Web &桌面端','UI运营活动','平面物料'];
 // Match business domains from each project's structured type, independent of its platform.
 const projectTopicRules = [
   ['AI 产品', /\bAI(?:GC)?\b|人工智能|智能体/i],
@@ -162,14 +162,14 @@ function getPortfolioCover(project) {
 }
 
 const portfolioCategoryRoutes = {
-  featured:'精选项目', all:'全部项目', app:'APP', mini:'小程序', h5:'H5',
-  hardware:'终端硬件', admin:'后台管理', web:'官网', campaigns:'UI运营活动', print:'平面物料'
+  featured:'精选项目', all:'全部项目', app:'APP', mobile:'小程序 & H5', mini:'小程序 & H5', h5:'小程序 & H5',
+  hardware:'终端硬件', desktop:'Web &桌面端', admin:'Web &桌面端', web:'Web &桌面端', campaigns:'UI运营活动', print:'平面物料'
 };
 
 function mountProjectBrowser(frame, categoryRoute) {
   if (!categoryRoute || Object.hasOwn(portfolioCategoryRoutes, categoryRoute)) {
     projectPlatform = portfolioCategoryRoutes[categoryRoute] || '精选项目';
-    projectTopic = '所有类别';
+    projectTopic = ({mini:'小程序',h5:'H5',admin:'后台管理系统',web:'品牌官网'})[categoryRoute] || '所有类别';
   }
   const base = 'assets/project-list/';
   frame.innerHTML = `<section class="project-browser">
@@ -222,17 +222,22 @@ function mountProjectBrowser(frame, categoryRoute) {
     if (item.left >= left - 1 && item.right <= right + 1) return;
     row.scrollBy({left:(item.left + item.right - left - right) / 2, behavior});
   }
+  const desktopTypes = {'work-enterprise':'后台管理系统','work-platform':'后台管理系统','saas-admin':'后台管理系统',grabot:'品牌官网',work:'桌面工作台'};
+  function topicsFor(id,format) {
+    if(projectPlatform==='Web &桌面端')return desktopTypes[id]?[desktopTypes[id]]:[];
+    if(projectPlatform==='小程序 & H5')return ['小程序','H5'].includes(format)?[format]:[];
+    return domains.get(id)||[];
+  }
   function changePlatform(label) {
     projectPlatform = label;
     frame.querySelector('.campaign-archive').hidden = label !== 'UI运营活动';
     const formats = categories[label] || [label];
     platformProjects = getPortfolioCatalog(label).filter(([id,,format]) =>
-      label === '全部项目' || (label === '精选项目' ? featuredIds.has(id) : formats.includes(format))
+      label === 'Web &桌面端' ? Boolean(desktopTypes[id]) : label === '小程序 & H5' ? ['小程序','H5'].includes(format) : label === '全部项目' || (label === '精选项目' ? featuredIds.has(id) : formats.includes(format))
     );
-    const topicsFor = id => label === '官网' ? ['品牌展示官网'] : domains.get(id) || [];
-    const available = new Set(platformProjects.flatMap(([id]) => topicsFor(id)));
+    const available = new Set(platformProjects.flatMap(([id,,format]) => topicsFor(id,format)));
     if (!available.has(projectTopic)) projectTopic = '所有类别';
-    const labels = label === '官网' ? Array.from(available) : projectTopicRules.map(([name]) => name).filter(name => available.has(name));
+    const labels = label === 'Web &桌面端' ? ['后台管理系统','品牌官网','桌面工作台'].filter(t=>available.has(t)) : label === '小程序 & H5' ? ['小程序','H5'].filter(t=>available.has(t)) : projectTopicRules.map(([name]) => name).filter(name => available.has(name));
     topicGroup.replaceChildren();
     topicGroup.hidden = labels.length === 0;
     if (labels.length) addFilters('.project-topics',['所有类别',...labels],false);
@@ -243,7 +248,7 @@ function mountProjectBrowser(frame, categoryRoute) {
     grid.replaceChildren();
     for (const project of platformProjects) {
       const [id,title,,date] = project;
-      if (projectTopic !== '所有类别' && !(projectPlatform === '官网' ? ['品牌展示官网'] : domains.get(id) || []).includes(projectTopic)) continue;
+      if (projectTopic !== '所有类别' && !topicsFor(id,project[2]).includes(projectTopic)) continue;
       const src = getPortfolioCover(project);
       const link = document.createElement('a');
       link.href = standaloneDetails.get(id) || '#project/'+id;
@@ -291,7 +296,7 @@ function mountProjectBrowser(frame, categoryRoute) {
       const name = document.createElement('span'); name.textContent=label;
       b.append(name);
       if (isPlatform) {
-        const background = index===9 ? 'print-category' : 'imgImage634659'+(index+1);
+        const background = label==='平面物料' ? 'print-category' : 'imgImage634659'+[1,2,3,4,6,7,9][index];
         b.style.backgroundImage='url('+base+background+'.webp)';
       }
       b.addEventListener('click',() => {
