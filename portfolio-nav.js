@@ -18,6 +18,44 @@
     icon.href = new URL(iconPath, root);
     document.head.append(icon);
   }
+  const nav = document.createElement('nav');
+  nav.className = 'site-nav portfolio-main-nav';
+  nav.setAttribute('aria-label', '主导航');
+  const links = [
+    ['首页', 'home'], ['项目', 'projects'], ['关于我', 'about'],
+    ['简历', 'resume'], ['联系我', 'contact']
+  ];
+  for (const [label, route] of links) {
+    const link = document.createElement('a');
+    link.dataset.route = route;
+    link.textContent = label;
+    link.href = isCase ? new URL('#' + route, root).href : '#' + route;
+    if (route === 'resume') {
+      link.href = new URL('assets/song-bingyan-resume.pdf', root).href;
+    }
+    nav.append(link);
+  }
+  function syncBackground() {
+    nav.classList.toggle('is-scrolled', window.scrollY > 1);
+  }
+  if (!isCase) {
+    window.addEventListener('scroll', syncBackground, {passive:true});
+    window.addEventListener('pageshow', syncBackground);
+  }
+  function selectPage() {
+    const [page,id]=(location.hash.slice(1)||'home').split('/');
+    const detail=isCase || (page==='project' && projects.some(p=>p[0]===id));
+    document.documentElement.classList.toggle('portfolio-home-page', !detail && page === 'home');
+    document.documentElement.classList.toggle('portfolio-nav-page', !detail);
+    syncBackground();
+    if(detail){nav.remove();return;}
+    if(!nav.isConnected) document.body.prepend(nav);
+    const active=page==='project' || page==='work'?'projects':page;
+    for (const link of nav.children) {
+      if (link.dataset.route === active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
   class PortfolioFooter extends HTMLElement {
     connectedCallback() {
       if (this.childElementCount) return;
@@ -57,4 +95,6 @@
     back.setAttribute('aria-hidden',String(!flipped));
     card.setAttribute('aria-label',flipped?back.textContent+'，点击翻回':card.dataset.frontLabel);
   });
+  selectPage();
+  window.addEventListener('hashchange', selectPage);
 })();

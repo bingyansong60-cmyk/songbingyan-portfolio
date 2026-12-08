@@ -29,7 +29,7 @@ const categoryOrder = {
   '小程序': ['cabinet','charging','arcade','box','box-saas','pinball']
 };
 function getPortfolioCatalog(platform) {
-  const rows = new Map(projects.map(project => [project[0], project]));
+  const rows = new Map(projects.filter(project => featuredIds.has(project[0])).map(project => [project[0], project]));
   const homeIds = homeFeaturedProjects.map(([id]) => id);
   const showHomeFirst = platform === '精选项目' || platform === '全部项目';
   const priority = showHomeFirst ? homeIds : categoryOrder[platform] || [];
@@ -231,7 +231,7 @@ function mountProjectBrowser(frame, categoryRoute) {
   }
   function changePlatform(label) {
     projectPlatform = label;
-    frame.querySelector('.campaign-archive').hidden = label !== 'UI运营活动';
+    frame.querySelector('.campaign-archive').hidden = true;
     const formats = categories[label] || [label];
     platformProjects = getPortfolioCatalog(label).filter(([id,,format]) =>
       label === 'Web &桌面端' ? Boolean(desktopTypes[id]) : label === '小程序 & H5' ? ['小程序','H5'].includes(format) : label === '全部项目' || (label === '精选项目' ? featuredIds.has(id) : formats.includes(format))

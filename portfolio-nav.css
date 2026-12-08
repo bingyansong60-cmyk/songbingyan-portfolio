@@ -1,3 +1,4 @@
+@import url("editorial.css?v=1");
 :root { --portfolio-nav-height:70px; --portfolio-detail-height:56px; }
 nav.portfolio-main-nav {
   box-sizing:border-box; width:100%; height:var(--portfolio-nav-height);

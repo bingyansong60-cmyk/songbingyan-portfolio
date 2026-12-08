@@ -1,0 +1,88 @@
+:root {
+  --folio-paper: #f6f5f2;
+  --folio-card: #fcfbf8;
+  --folio-rule-color: #dedbd3;
+  --folio-ink: #292724;
+  --folio-accent: #744d49;
+}
+html:root, html body {
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+}
+body {font-family: "PingFang SC", "Microsoft YaHei", sans-serif;}
+html.portfolio-nav-page #app {background: transparent;}
+.home-intro, .home-intro + .artboard[data-page="home"] > div,
+html.portfolio-nav-page .artboard[data-page="about"] > div,
+html.portfolio-nav-page .artboard[data-page="contact"] > div {
+  background: transparent;
+}
+.home-intro .intro-inner {max-width: 1050px;}
+.home-intro .intro-heading h1 {letter-spacing: -.055em;color: var(--folio-ink);}
+.home-intro .intro-selection {color: var(--folio-accent);}
+.home-intro .intro-heading em {color: var(--folio-accent);}
+html body nav.portfolio-main-nav,
+html body nav.portfolio-main-nav.is-scrolled {
+  background: color-mix(in srgb, var(--folio-card) 94%, transparent);
+  border: 1px solid var(--folio-rule-color);
+  box-shadow: 0 6px 24px #2927240c;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+}
+html body nav.portfolio-main-nav > a {
+  color: var(--folio-ink);
+  border-radius: 9px;
+}
+html body nav.portfolio-main-nav > a[aria-current],
+html body nav.portfolio-main-nav > a:hover {
+  background: #efe8e2;
+  color: var(--folio-accent);
+}
+@media (min-width: 1180px) {
+  html body nav.portfolio-main-nav,
+  html body nav.portfolio-main-nav.is-scrolled {
+    inset: 50% auto auto 20px;
+    transform: translateY(-50%);
+    width: 78px;
+    height: auto;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+  }
+  html body nav.portfolio-main-nav > a {width: 100%;box-sizing: border-box;}
+  html.portfolio-nav-page #app { margin-left: 98px; }
+}
+@media (max-width: 1179px) {
+  html body nav.portfolio-main-nav, html body nav.portfolio-main-nav.is-scrolled {
+    top: 8px;
+    width: min(420px, calc(100% - 20px));
+    height: 48px;
+    margin: auto;
+    gap: 4px;
+  }
+}
+html body .project-browser,
+html body .workflow-article {color: var(--folio-ink);}
+html body :is(.project-browser-cover, [data-featured-id] > div:first-child) {
+  border-radius: 16px;
+  background: var(--folio-card);
+}
+html body :is(.project-browser-intro, .intro-inner) {
+  border-color: var(--folio-rule-color);
+}
+html body .detail-shell-header {
+  background: var(--folio-paper);
+  border-bottom-color: var(--folio-rule-color);
+}
+html body .chapter-links {
+  border-color: var(--folio-rule-color);
+}
+html body .case-directory-layout > .chapter-links {
+  padding: 8px;
+  border: 1px solid var(--folio-rule-color);
+  border-radius: 12px;
+  background: var(--folio-card);
+}
+html body .case-directory-layout > .chapter-links a:is(:hover,:focus-visible) {
+  background: #efe8e2;
+  color: var(--folio-accent);
+}
