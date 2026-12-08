@@ -552,8 +552,9 @@ function render(){
 let routeVersion = 0;
 async function route(event){
   const version = ++routeVersion;
-  if (/^#project\/grabot(?:\/|$)/.test(location.hash)) {
-    const detail = new URL('cases/grabot/', location.href);
+  const caseRoute = /^#project\/(ai3|studio|ezvend|work|life|merchant|grabot)(?:\/|$)/.exec(location.hash);
+  if (caseRoute) {
+    const detail = new URL(standaloneDetails.get(caseRoute[1]), location.href);
     if (event?.oldURL) {
       const previous = new URL(event.oldURL);
       detail.searchParams.set('from', previous.hash.slice(1) || 'home');
