@@ -255,7 +255,7 @@ function caseView(project){
   const theme={ai:'#1783ff',ai3:'#1783ff',work:'#1783ff','ai-web':'#1783ff',life:'#ff6b00',merchant:'#ff6b00',cabinet:'#ff6b00',ezvend:'#0865fe',grabot:'#0865fe',studio:'#8653df',charging:'#ff8a00','charge-h5':'#ff8a00',health:'#ff6b00','work-platform':'#222222','work-enterprise':'#222222',pos:'#0865fe',wine:'#9b6639',box:'#7251c7',arcade:'#7251c7'}[id]||'#252835';
   return `<article class="project-case editorial-case" style="--project-accent:${theme}" data-project-id="${id}" data-kind="${platform==='后台管理'?'admin':platform==='硬件大屏'?'hardware':'product'}">
     <div class="case-topline"><a class="case-back" href="#home/featured">返回精选作品</a><span>${platform} · UI 设计作品</span></div>
-    <header class="editorial-heading"><p class="case-scope">${scope}</p><h1>${title}</h1><p class="case-lead">${study.angle}</p><div class="case-facts"><div><span>服务人群</span><p>${study.audience}</p></div><div><span>设计范围</span><p>${study.scope}</p></div>${date?`<div><span>项目日期</span><p>${date}</p></div>`:''}${record?.status?'<div><span>上线状态</span><p>'+record.status+'</p></div>':''}</div></header>
+    <header class="editorial-heading"><p class="case-scope">${scope}</p><h1>${title}</h1><p class="case-lead">${study.angle}</p><div class="case-facts"><div><span>服务人群</span><p>${study.audience}</p></div><div><span>设计范围</span><p>${study.scope}</p></div>${date?`<div><span>项目日期</span><p>${date}</p></div>`:''}</div></header>
     ${hero?`<figure class="editorial-hero"><button type="button" class="case-enlarge" data-image="${hero}" aria-label="放大项目主图"><img ${detailImageAttributes(hero,detailPaperSizes)} fetchpriority="high" decoding="async" alt="${title}项目展示"></button></figure>`:''}
     <section id="overview" class="editorial-section"><div class="section-title"><p>项目背景</p><h2>业务是什么，<br>设计负责什么。</h2></div><div class="section-body"><p class="large-copy">${summary}</p>${study.problem!==summary?'<p>'+study.problem+'</p>':''}</div></section>
     <section class="flow-band"><h2>核心任务路径</h2><ol class="case-flow">${study.flow.map(step=>`<li>${step}</li>`).join('')}</ol></section>
@@ -263,7 +263,7 @@ function caseView(project){
     <section id="strategy" class="editorial-section strategy-section"><div class="section-title"><p>设计策略</p><h2>${study.angle}</h2></div><div class="section-body"><p class="large-copy">围绕${study.audience}的核心任务，组织 ${platform} 端的操作体验。</p><div class="strategy-list"><div><h3>任务优先</h3><p>${study.flow.join(' → ')}。围绕这条路径安排入口、内容层级和反馈。</p></div><div><h3>保留产品辨识度</h3><p>沿用本项目现有界面的视觉语言，在实际业务页面中落实一致的颜色、文字、组件和操作状态。</p></div><div><h3>设计落到具体范围</h3><p>${study.scope}。</p></div></div></div></section>
     <section id="decisions" class="decision-section"><p class="section-kicker">关键设计决策</p><h2>每一个方案，都回应具体的任务。</h2><div class="editorial-decisions">${study.decisions.map((d,i)=>`<article><span class="decision-label">${['信息与任务','操作与反馈','一致性与延展'][i%3]}</span><h3>${d.title}</h3><div class="decision-detail"><span>方案与思考</span><p>${d.body}</p></div></article>`).join('')}</div></section>
     <section id="ai-method" class="editorial-section ai-section"><div class="section-title"><p>${study.aiStatus}</p><h2>让 AI 加速整理，<br>让设计判断落地。</h2></div><div class="section-body"><p>${study.ai}</p><div class="ai-responsibilities"><div><h3>工具辅助</h3><p>内容归纳、场景扩展、样本生成与规范整理。</p></div><div><h3>设计师负责</h3><p>业务边界、操作优先级、视觉表达和最终交付核验。</p></div></div></div></section>
-    <section id="delivery" class="editorial-section delivery-section"><div class="section-title"><p>设计交付</p><h2>从视觉表达，<br>走向产品落地。</h2></div><div class="section-body"><p class="large-copy">${study.scope}</p><div class="delivery-facts"><div><span>项目进度</span><strong>${record?.status||'以项目资料为准'}</strong></div><div><span>产品形态</span><strong>${platform}</strong></div>${date?`<div><span>项目周期</span><strong>${date}</strong></div>`:''}</div><p>以上以现有项目资料与设计稿为依据。具体界面及细节统一收录在页面末尾，可点击放大查看。</p></div></section>
+    <section id="delivery" class="editorial-section delivery-section"><div class="section-title"><p>设计交付</p><h2>从视觉表达，<br>走向产品落地。</h2></div><div class="section-body"><p class="large-copy">${study.scope}</p><div class="delivery-facts"><div><span>产品形态</span><strong>${platform}</strong></div>${date?`<div><span>项目周期</span><strong>${date}</strong></div>`:''}</div><p>以上以现有项目资料与设计稿为依据。具体界面及细节统一收录在页面末尾，可点击放大查看。</p></div></section>
     <section id="review" class="editorial-section review-section"><div class="section-title"><p>复盘与验证</p><h2>用可检查的标准，<br>继续验证设计。</h2></div><div class="section-body"><h3>本项目的检查重点</h3><p>${study.verify}</p><h3>面向交付继续核对</h3><p>依据关键任务检查页面入口、状态反馈、返回路径和组件一致性，结合开发走查与使用反馈持续修正。</p><p class="case-source">案例资料 · ${study.evidence}。</p></div></section>
     ${screens.length?`<section id="interfaces" class="interface-section"><div class="interface-heading"><div><p class="section-kicker">设计稿展示</p><h2>项目界面与设计细节</h2></div></div>${study.screenNote?`<div class="screen-reading"><h3>${study.screenNote.title}</h3><p>${study.screenNote.body}</p></div>`:`<div class="screen-reading"><h3>页面范围与信息组织</h3><p>${study.scope}。以下设计分析结合现有项目说明与已读取的画板结构整理。</p></div>`}<div class="screen-gallery">${gallery}</div></section>`:''}
     <dialog class="image-dialog" aria-label="设计稿大图"><div class="editorial-image-tools"><a class="editorial-original" target="_blank" rel="noopener">查看原图 ↗</a><button class="dialog-close" aria-label="关闭大图">关闭</button></div><img alt="设计稿大图"></dialog>
@@ -384,7 +384,7 @@ function renderProjectLongform([id,title]) {
   window.scrollTo(0,0);
 }
 
-function addFeaturedLinks(card, id) {
+function addFeaturedProjectLink(card, id) {
   const title = workbookProjects[id].name;
   const projectLink = document.createElement('a');
   projectLink.className = 'featured-project-link';
@@ -395,23 +395,6 @@ function addFeaturedLinks(card, id) {
 
   const tags = card.lastElementChild.lastElementChild;
   tags.classList.add('featured-tags');
-  const stores = window.portfolioAppStores?.[id];
-  const platform = window.portfolioStorePlatform();
-  const store = stores?.[platform] || (platform === 'harmony' && stores?.android) || stores?.apple;
-  const officialWebsite = id === 'grabot';
-  const url = officialWebsite ? 'https://www.grabot.com/' : store?.url;
-  const badge = document.createElement(url ? 'a' : 'span');
-  badge.className = 'featured-release-badge';
-  badge.textContent = '已上线';
-  if (url) {
-    const destination = officialWebsite ? '访问 GRABOT 官网' : '在' + store.name + '查看' + title;
-    badge.classList.add(officialWebsite ? 'featured-website-link' : 'featured-store-link');
-    badge.href = url;
-    badge.target = '_blank';
-    badge.rel = 'noopener noreferrer';
-    badge.setAttribute('aria-label', '已上线，' + destination + '（在新标签页打开）');
-  }
-  tags.append(badge);
 }
 
 function render(){
@@ -470,7 +453,7 @@ function render(){
     for (const [id] of homeFeaturedProjects) {
       const card=grid.querySelector('[data-featured-id="'+id+'"]');
       if (!card) continue;
-      addFeaturedLinks(card, id);
+      addFeaturedProjectLink(card, id);
       grid.append(card);
     }
   }
