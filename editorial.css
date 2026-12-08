@@ -86,3 +86,30 @@ html body .case-directory-layout > .chapter-links a:is(:hover,:focus-visible) {
   background: #efe8e2;
   color: var(--folio-accent);
 }
+html.portfolio-nav-page .artboard[data-page="about"] > div {
+  background-color: var(--folio-paper);
+}
+.artboard[data-page="about"] [data-node-id="330:47672"] {
+  box-sizing: border-box;
+  width: min(1080px, calc(100% - 48px));
+  gap: clamp(24px, 4vw, 58px);
+  padding: clamp(20px, 4vw, 54px);
+  border: 1px solid var(--folio-rule-color);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fcfbf8, #f0ede7);
+}
+.artboard[data-page="about"] [data-node-id="330:47672"] > * {min-width: 0;}
+.home-intro {--intro-accent: var(--folio-accent);}
+html body .project-browser-card {
+  box-sizing: border-box;
+  border: 1px solid var(--folio-rule-color);
+  border-radius: 18px;
+  background: var(--folio-card);
+  padding: 12px;
+}
+@media (max-width: 620px) {
+  .artboard[data-page="about"] [data-node-id="330:47672"] {
+    width: calc(100% - 32px);
+    border-radius: 18px;
+  }
+}
