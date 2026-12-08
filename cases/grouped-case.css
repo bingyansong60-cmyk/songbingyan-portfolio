@@ -1,0 +1,42 @@
+.case-directory-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 192px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.case-directory-layout > .chapter-links {
+  display: grid;
+  gap: 2px;
+  position: sticky;
+  top: 80px;
+  border: 0;
+  padding: 8px 0;
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+}
+.case-directory-layout > .chapter-links a {
+  border-radius: 8px;
+  padding: 10px 12px;
+  line-height: 1.4;
+}
+.case-directory-layout > .chapter-links a:is(:hover, :focus-visible) {
+  background: #f1f2f4;
+}
+.case-directory-content > .chapter:first-child { padding-top: 8px; }
+.case-directory-content > .chapter { scroll-margin-top: 88px; }
+.hardware-cover { display: block; }
+.hardware-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.hardware-open { display: inline-block; margin-top: 14px; }
+@media (max-width: 730px) {
+  .case-directory-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .case-directory-layout > .chapter-links {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+  }
+}

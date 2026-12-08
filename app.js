@@ -67,9 +67,18 @@ const archiveProjects = [
 ];
 projects.push(...archiveProjects);
 // The homepage and its gallery present the same projects in the same order.
+Object.assign(workbookProjects, {
+  operations: {name:'UI 运营活动', platform:'小程序 / H5 / 货柜屏', cover:{src:'assets/portfolio-media/campaign-cover.webp'}},
+  hardware: {name:'智能硬件', platform:'硬件大屏', cover:workbookProjects.pos.cover}
+});
+projects.push(
+  ['operations', 'UI 运营活动', '运营活动', '', '跨端运营设计', '从货柜广告到移动端领券，展示注册、领取和使用优惠的十组活动。'],
+  ['hardware', '智能硬件', '硬件大屏', '', '设备界面设计', '汇集 POS、盲盒机、售货机、酒柜、充电宝和手表的终端界面。']
+);
 const homeFeaturedProjects = [
-  ["ai3", "292:2441"], ["ezvend", "297:2604"], ["life", "297:2631"], ["work"], ["grabot", "297:2650"], ["studio", "298:6589"]
+  ["ai3", "292:2441"], ["ezvend", "297:2604"], ["life", "297:2631"], ["work"], ["grabot", "297:2650"], ["studio", "298:6589"], ["operations"], ["hardware"]
 ];
+const featuredIds = new Set(homeFeaturedProjects.map(([id]) => id));
 const cardDescriptions = Object.fromEntries(projects.map(p=>[p[0],p[5]]));
 for(const project of projects){
   const record=workbookProjects[project[0]];
@@ -88,7 +97,7 @@ let initialized = false;
 let printResume = false;
 let platform = '全部项目';
 let topic = '所有类别';
-const workOrder = ["ai3", "work", "life", "ezvend", "merchant", "studio", "loan", "cabinet", "charging", "arcade", "box", "box-saas", "pinball", "grabot", "wine", "pos", "vertical", "charge-h5", "arcade-h5", "drama", "book", "auto", "installment", "local", "health", "work-platform", "work-enterprise", "haieasy", "ai", "ai-web", "retail", "red-coupon", "app-coupon", "newcomer-coupon"];
+const workOrder = [...featuredIds];
 projects.push(
   ["red-coupon", "18 元券包｜红包领取活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒生活以红色红包突出 18 元券包，连接货柜弹窗、领取明细和手机号注册。"],
   ["app-coupon", "18 元货柜券｜APP 联动活动", "UI运营活动", "", "本地生活 · 货柜活动", "从货柜入口领券，再进入恒生活 APP 扫码购物。蓝绿色天空与草地贯穿弹窗、领取和下载环节。"],
@@ -422,6 +431,8 @@ function addFeaturedLinks(card, id) {
   card.dataset.action = '';
   card.firstElementChild.after(projectLink);
 
+  if (id === 'hardware' || id === 'operations') return;
+
   const tags = card.lastElementChild.lastElementChild;
   tags.classList.add('featured-tags');
   const stores = window.portfolioAppStores?.[id];
@@ -448,7 +459,8 @@ function render(){
   cleanProjectFilters?.();
   cleanProjectFilters = null;
   window.cleanupDetailShell?.();
-  const [page,id]=(location.hash.slice(1)||'home').split('/');
+  const [routeName,id]=location.hash.slice(1).split('/');
+  const page=routeName==='project' && featuredIds.has(id) ? 'project' : 'home';
   if(page==='resume'){location.replace('assets/宋冰艳_5年UI简历.pdf');return;}
   if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':location.hash || '#projects';
   const project=page==='project'&&projects.find(p=>p[0]===id);
@@ -458,8 +470,7 @@ function render(){
   if(page==='article'){renderArticle(id);return;}
   const content = project ? caseView(project) : key === 'work' ? '' : (artboards[key] || artboards.home).html;
   app.innerHTML='<div class="artboard">'+content+'</div>';
-  prepareLayout(key);
-  bindNavigation(page);
+  app.querySelector('.artboard').dataset.page=key;
   if (key === "about") {
     const greeting=node("330:47576")?.querySelector("p");
     if(greeting) greeting.classList.add('about-hello');
@@ -497,7 +508,7 @@ function render(){
       titleGroup.firstElementChild.querySelector('p').textContent=project[1];
       const summary=card.querySelector('.project-card-summary');if(summary)summary.textContent=cardDescriptions[id]||project[5];
       const image=card.querySelector('img');image.src=workbookProjects[id].cover.src;image.alt=project[1]+'项目封面';image.loading='lazy';
-      const tag=card.lastElementChild.lastElementChild.querySelector('p');if(tag)tag.textContent={work:'AI 办公',pos:'终端硬件',haieasy:'AI 录音'}[id];
+      const tag=card.lastElementChild.lastElementChild.querySelector('p');if(tag)tag.textContent={work:'AI 办公',operations:'运营活动',hardware:'智能硬件',haieasy:'AI 录音'}[id];
       card.dataset.featuredId=id;
       grid.append(card);
     });
@@ -511,17 +522,17 @@ function render(){
     }
   }
   if(key==='home'){
-    const section=document.createElement('section');
-    section.className='home-toolkit';
-    section.innerHTML='<h2>工具包</h2><div></div>';
-    const collage=section.lastElementChild;
-    mountToolkit(collage);
-    collage.style.cssText='position:relative;aspect-ratio:2.4;container-type:inline-size;isolation:isolate;overflow:hidden;border:1px solid #e4e3e8;border-radius:24px;background:linear-gradient(120deg,#edeef1,#fff 62%,#f4f3f8)';
-    node('614:16771').before(section);
+    const section=node('297:2686');
+    node('292:1861').remove();
+    const title=node('288:1552');
+    const heading=document.createElement('h1');
+    heading.className=title.className;
+    heading.textContent='精选项目';
+    title.replaceWith(heading);
+    const frame=app.querySelector('.artboard');
+    frame.classList.add('featured-only');
+    frame.replaceChildren(section);
   }
-  if(key==='work')cleanProjectFilters = mountProjectBrowser(app.querySelector('.artboard'), id);
-  if (!app.querySelector("portfolio-footer")) app.insertAdjacentHTML("beforeend", portfolioFooterHtml);
-  bindArticles();
   if(project){bindCase();window.mountDetailShell({root:app.querySelector('.project-case'),projectId:id,title:project[1],backHref:projectListReturn});}
   if(key==='resume'&&printResume){
     printResume=false;
@@ -549,7 +560,8 @@ async function route(event){
     return;
   }
   try {
-    await preparePageAssets(location.hash);
+    const [,id]=location.hash.slice(1).split('/');
+    await preparePageAssets(location.hash.startsWith('#project/') && featuredIds.has(id) ? location.hash : '');
   } catch {
     if (version !== routeVersion) return;
     window.cleanupDetailShell?.();
