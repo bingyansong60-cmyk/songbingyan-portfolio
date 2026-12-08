@@ -1,4 +1,3 @@
-const portfolioContact = { wechat: 'S1570124', email: 'Sliu6de@163.com' };
 const portfolioInterviewData = {
   "title": "宋冰艳 · 作品集面试问答",
   "schema_version": 1,
@@ -15,37 +14,37 @@ const portfolioInterviewData = {
   "actions": {
     "projects": {
       "label": "看精选作品",
-      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#projects",
+      "url": "#home/featured",
       "source": "作品集首页 · 精选作品"
     },
     "resume": {
       "label": "查看简历",
-      "url": "assets/song-bingyan-resume.pdf?v=b460debdb958",
-      "source": "作品集首页 · 简历&作品集"
+      "url": "assets/song-bingyan-resume.pdf?v=8321cfaa94cb",
+      "source": "作品集首页 · 简历"
     },
     "about": {
       "label": "关于我",
-      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#about",
+      "url": "#about",
       "source": "作品集首页 · 关于我"
     },
     "contact": {
       "label": "联系我",
-      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#contact",
+      "url": "#contact",
       "source": "作品集首页 · 联系我"
     },
     "video": {
       "label": "查看恒智影 AI 案例",
-      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#project/studio",
+      "url": "#project/studio",
       "source": "恒智影 AI · 项目详情"
     },
     "ez": {
       "label": "查看 EZvend 案例",
-      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#project/ezvend",
+      "url": "#project/ezvend",
       "source": "EZvend · 项目详情"
     },
     "life": {
       "label": "查看恒生活案例",
-      "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/#project/life",
+      "url": "#project/life",
       "source": "恒生活 · 项目详情"
     },
     "grabot": {
@@ -562,7 +561,7 @@ const portfolioInterviewData = {
         "个人资料"
       ],
       "question": "能发一份简历吗？",
-      "answer": "可以，点「查看简历&作品集」就能看到我的工作经历和精选项目。如果你想结合项目看，可以先读最近一段经历，再对照恒智易和 EZvend 这两个案例。",
+      "answer": "可以，点「查看简历」就能看到我的工作经历和精选项目。如果你想结合项目看，可以先读最近一段经历，再对照恒智易和 EZvend 这两个案例。",
       "aliases": [
         "简历下载",
         "有 PDF 简历吗",
@@ -590,7 +589,7 @@ const portfolioInterviewData = {
         "个人资料"
       ],
       "question": "怎么联系你约面试？",
-      "answer": `可以加我的微信 ${portfolioContact.wechat}，或发邮件到 ${portfolioContact.email}。约面试时，可以告诉我岗位方向和想细聊的项目。`,
+      "answer": "可以通过作品集里的「联系我」联系我。告诉我岗位方向，以及你想细聊的项目，比如 AI 对话、海外商户工具或硬件小程序，我可以围绕相关案例准备。",
       "aliases": [
         "联系我",
         "约个面试",

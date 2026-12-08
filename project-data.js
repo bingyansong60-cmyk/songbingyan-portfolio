@@ -289,7 +289,7 @@ const workbookProjects = {
   },
   "retail": {
     "row": 21,
-    "name": "零售弹簧机｜售货机大屏 UI 设计",
+    "name": "智能零售终端｜售货与互动设备 UI",
     "platform": "硬件大屏",
     "date": "2025年01月",
     "type": "智能零售 / 嵌入式设备UI / 触控大屏 / 自助交易",
@@ -297,7 +297,7 @@ const workbookProjects = {
     "responsibility": "负责弹簧售货机大屏UI及相关适配，覆盖待机与广告展示、商品列表、扫码引导、出货中、成功及失败提示；调整交易过程中的信息优先级，统一设备编号、求助方式和状态反馈的呈现。",
     "status": "已上线",
     "team": "本人负责 UI 设计；协作产品经理、研发工程师、测试及运营人员",
-    "cover": {"src": "assets/projects/web/spring-home.webp"}
+    "cover": null
   },
   "wine": {
     "row": 16,

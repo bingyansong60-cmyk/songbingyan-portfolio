@@ -4,25 +4,11 @@
   const isCase = script.hasAttribute('data-case');
   if (isCase) document.documentElement.classList.add('portfolio-case-document');
 
-  const projectIcons = {
-    "ai3": "demos/media/ai3-login/app-icon.png",
-    "ezvend": "cases/ezvend/assets/app-icon.webp",
-    "studio": "assets/case-intro/studio-imgZhiYingLogoColor1.svg",
-    "grabot": "assets/tabs/grabot.svg",
-    "work": "assets/tabs/work.png"
-};
-  const iconPath = projectIcons[location.pathname.split('/cases/')[1]?.split('/')[0]];
-  if (iconPath) {
-    const icon = document.createElement("link");
-    icon.rel = "icon";
-    icon.href = new URL(iconPath, root);
-    document.head.append(icon);
-  }
   const nav = document.createElement('nav');
   nav.className = 'site-nav portfolio-main-nav';
   nav.setAttribute('aria-label', '主导航');
   const links = [
-    ['首页', 'home'], ['项目', 'projects'], ['关于我', 'about'],
+    ['首页', 'home'], ['关于我', 'about'],
     ['简历', 'resume'], ['联系我', 'contact']
   ];
   for (const [label, route] of links) {
@@ -31,7 +17,9 @@
     link.textContent = label;
     link.href = isCase ? new URL('#' + route, root).href : '#' + route;
     if (route === 'resume') {
-      link.href = new URL('assets/song-bingyan-resume.pdf', root).href;
+      if (!isCase) link.href = portfolioInterviewData.actions.resume.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
     }
     nav.append(link);
   }
@@ -50,7 +38,7 @@
     syncBackground();
     if(detail){nav.remove();return;}
     if(!nav.isConnected) document.body.prepend(nav);
-    const active=page==='project' || page==='work'?'projects':page;
+    const active=page;
     for (const link of nav.children) {
       if (link.dataset.route === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -74,15 +62,6 @@
     }
   }
   customElements.define('portfolio-footer',PortfolioFooter);
-  if (isCase && document.querySelector('main.hd-plates')) {
-    const oldHeader = document.querySelector('body > header');
-    const shell = document.createElement('script');
-    shell.src = new URL('detail-shell.js?v=project-actions', root).href;
-    shell.dataset.caseTitle = document.title.split(' · ')[0];
-    shell.dataset.backHref = new URL('#projects', root).href;
-    shell.onload = () => oldHeader?.remove();
-    document.head.append(shell);
-  }
   if(isCase) document.body.append(document.createElement('portfolio-footer'));
   document.addEventListener('click',event=>{
     const card=event.target.closest('.career-flip');

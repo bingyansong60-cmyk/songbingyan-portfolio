@@ -16,7 +16,7 @@ const projects = [
   ['pinball','恒生活 · 弹珠机','小程序','','线下游艺 · 会员服务','连接实体设备与会员账户，覆盖买珠、储珠和积分兑换。','work-imgRectangle11'],
   ['grabot','GRABOT｜海外智能零售品牌官网','官网','','海外品牌 · 智能零售 · B 端营销','呈现智能售货设备与解决方案，帮助访客了解产品和发起咨询。','home-imgContainer2'],
   ['ai-web','恒智易 AI｜网页创作工作台','Web','','AIGC 创作工具 · Web 工作台','面向网页端的 AI 内容创作工作台。'],
-  ['retail','零售弹簧机｜售货机大屏 UI 设计','硬件大屏','','智能零售 · 嵌入式设备 · 自助交易','承接待机宣传、操作引导、商品选购与出货反馈。'],
+  ['retail','智能零售终端｜售货与互动设备 UI','硬件大屏','','智能零售 · 嵌入式设备 · 自助交易','承接待机宣传、操作引导、商品选购与出货反馈。'],
   ['wine','智能酒柜｜零售终端 UI','硬件大屏','','酒类零售 · 自助购买与取货','在同一触控大屏支持商品浏览、购买与凭取货码领取。'],
   ['pos','海外智能售货 POS｜运营终端 UI','硬件大屏','','消费者支付终端 · 英文交互','覆盖刷卡授权、开门购物、支付，以及欠款补缴和设备异常。','pos-cover'],
   ['vertical','盲盒竖屏','硬件大屏','','潮玩零售 · 多尺寸适配','覆盖商品展示、购物车、扫码支付和出货状态。'],
@@ -30,32 +30,6 @@ const projects = [
   ['health','医疗商城 H5','H5','','医疗健康 · 健康商城','整合药品、陪诊、海外医疗与个人服务入口。']
 ];
 projects.push(
-["meeting-kv", "月会主 KV", "平面物料", "", "品牌视觉", "5 至 8 月月会主视觉。"],
-["grabot-manual", "GRABOT 海外售货机说明书", "平面物料", "", "海外产品", "英文说明书涵盖安全警告、操作、保养与保修。"],
-["haibot-ppt", "Haibot AIoT 智能零售解决方案｜PPT", "平面物料", "", "海外产品", "16 页智能零售解决方案演示文稿。"],
-["huicai-poster", "汇财专场直播邀请海报", "平面物料", "", "品牌视觉", "专场直播活动的邀请海报。"],
-["g620h-label", "GRABOT 售货机机身铭牌", "平面物料", "", "海外产品", "G620H 与 M520L 两款机型的 100 × 70 mm 铭牌设计。"],
-["grabot-top", "GRABOT 售货机顶部贴纸", "平面物料", "", "海外产品", "机顶品牌识别与整机安装位置。"],
-["grabot-card", "GRABOT 海外名片", "平面物料", "", "海外产品", "英文商务名片，展示信息均为虚拟示例。"],
-  ["life-register","恒生活新人注册｜H5","UI运营活动","2024年12月","智能零售 · 注册","输入手机号与验证码，阅读使用规则并体验注册。"],
-  ["activity-popups","UI 运营弹窗设计","UI运营活动","","本地生活 · 会员权益","在月付、保险权益和积分抵扣三个场景中预览活动弹窗。"],
-  ["campaign-h5","劲来电 30 元充电金｜H5 运营活动","UI运营活动","","本地生活 · 充电服务","输入手机号、获取验证码并模拟领取充电金，体验 App 下载引导。"],
-  ["vending-screen","售货机电子屏广告设计","UI运营活动","2024年","智能零售 · 运营广告","售货机顶部电子屏轮播四款活动广告，支持暂停和切换。"],
-  ["print-two", "劲来电双孔智能充电插座", "平面物料", "", "新能源出行", "展示劲来电双孔智能充电插座的整机效果、面贴与使用标注。"],
-  ["print-ten", "劲来电十路充电设备", "平面物料", "", "新能源出行", "展示劲来电十路充电设备的整机效果、面贴与使用标注。"],
-  ["print-twenty", "劲来电二十路充电站", "平面物料", "", "新能源出行", "展示劲来电二十路充电站的整机效果、面贴与使用标注。"],
-  ["print-lake", "赛里木湖智能售货柜", "平面物料", "", "智能零售", "以湖蓝色贯穿顶贴与侧贴。顶部门楣标明设备与开门方式，柜身侧面以景区名称和风景延展品牌。"],
-  ["print-orange", "小橙柜 439", "平面物料", "", "智能零售", "左右侧贴承载品牌插画，顶部与底部分别布置柜体识别及购物提示。图上标出每一件的宽高与安装位置。"],
-  ["print-fridge", "恒小芯 C4K 冷藏柜", "平面物料", "", "智能零售", "用红白两色区分品牌识别、设备名称与 App 入口，让同一组贴纸适应不同安装面。"],
-  ["print-door", "碰一下｜柜门购物提示贴", "平面物料", "", "智能零售", "橙色窄条沿柜门布置，手机示意和竖排文案共同提示感应入口。"],
-  ["print-hotel", "云怀酒店便民柜", "平面物料", "", "智能零售", "左右两张 800 × 1910 mm 侧贴分别使用场景插画和商品图形，统一酒店标识。"],
-  ["print-s60-hospital", "S60 医院便民柜", "平面物料", "", "智能零售", "左右侧贴以青绿色突出「便民自助便利购」，底部单独标出取物口。图中保留了装机示意和各贴面尺寸。"],
-  ["print-lynk", "领克 LYNK & CO 定制售货柜", "平面物料", "", "智能零售", "黑色柜身搭配斜纹侧贴，一侧使用小标识，另一侧沿竖向展开品牌字标。"],
-  ["print-qidian-box", "奇点 BOX 盲盒售货机", "平面物料", "", "娱乐潮玩", "青绿色从门头延伸到两侧柜身。中央保留陈列视窗，取货口和设备标识分别落在对应部件上。"],
-  ["print-fighter-jul16", "奇点 BOX 格斗机｜第一款", "平面物料", "", "娱乐潮玩", "左右异形侧贴沿机身轮廓排布，搭配奇点 BOX 标识条与顶部提示贴。"],
-  ["print-fighter-jul25", "奇点 BOX 格斗机｜第二款", "平面物料", "", "娱乐潮玩", "左右侧板分别放置格斗人物，正面窄条与下方面板呼应侧面的橙色图案。"],
-  ["print-jld", "劲来电充电解决方案画册", "平面物料", "", "新能源出行", "以设备、站点和小程序介绍充电解决方案。"],
-  ["print-grabot", "GRABOT A5 品牌画册", "平面物料", "", "海外产品", "通过英文跨页展示智能冷柜、运营平台与应用案例。"],
   ['work-platform','智易 Work｜平台管理端','后台管理','','企业 AI 服务 · 多租户运营','连接企业租户、AI 服务审核与平台日常运营。'],
   ['work-enterprise','智易 Work｜企业后台','后台管理','','组织管理 · AI 应用与资源','围绕部门、成员、知识库与额度组织企业 AI 管理任务。']
 );
@@ -66,19 +40,11 @@ const archiveProjects = [
   ['saas-mini','SaaS 电商小程序','小程序','2022.10 – 2023.03','电商产品 · 品牌小程序','为商家搭建品牌电商小程序，独立负责从零到一的界面设计与视觉规范组件。','archive-mini']
 ];
 projects.push(...archiveProjects);
+projects.push(['channel','恒先锋｜渠道推广运营端','APP','','渠道推广 · 运营工具','面向行业从业者的智能推广与渠道运营工具。']);
 // The homepage and its gallery present the same projects in the same order.
-Object.assign(workbookProjects, {
-  operations: {name:'UI 运营活动', platform:'UI运营活动', cover:{src:'assets/portfolio-media/campaign-cover.webp'}},
-  hardware: {name:'智能硬件', platform:'硬件大屏', cover:workbookProjects.pos.cover}
-});
-projects.push(
-  ['operations', 'UI 运营活动', '运营活动', '', '跨端运营设计', '从货柜广告到移动端领券，展示注册、领取和使用优惠的十组活动。'],
-  ['hardware', '智能硬件', '硬件大屏', '', '设备界面设计', '汇集 POS、盲盒机、售货机、酒柜、充电宝和手表的终端界面。']
-);
 const homeFeaturedProjects = [
-  ["ai3", "292:2441"], ["ezvend", "297:2604"], ["life", "297:2631"], ["work"], ["grabot", "297:2650"], ["studio", "298:6589"], ["operations"], ["hardware"]
+  ["ai3", "292:2441"], ["ezvend", "297:2604"], ["life", "297:2631"], ["merchant", "298:6570"], ["studio", "298:6589"], ["grabot", "297:2650"], ["work"], ["pos"]
 ];
-const featuredIds = new Set(homeFeaturedProjects.map(([id]) => id));
 const cardDescriptions = Object.fromEntries(projects.map(p=>[p[0],p[5]]));
 for(const project of projects){
   const record=workbookProjects[project[0]];
@@ -92,28 +58,28 @@ for(const project of projects){
 }
 const app = document.querySelector('#app');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const paths = {首页:'home',项目:'projects',全部项目:'projects',关于我:'about',简历:'resume',联系我:'contact'};
+const paths = {首页:'home',关于我:'about',简历:'resume',联系我:'contact'};
 let initialized = false;
 let printResume = false;
-let platform = '全部项目';
-let topic = '所有类别';
-const workOrder = [...featuredIds];
+const workOrder = ["ai3", "work", "life", "ezvend", "merchant", "studio", "loan", "cabinet", "charging", "arcade", "box", "box-saas", "pinball", "grabot", "wine", "pos", "vertical", "charge-h5", "arcade-h5", "drama", "book", "auto", "installment", "local", "health", "work-platform", "work-enterprise", "haieasy", "ai", "ai-web", "retail", "red-coupon", "app-coupon", "newcomer-coupon", "channel"];
 projects.push(
   ["red-coupon", "18 元券包｜红包领取活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒生活以红色红包突出 18 元券包，连接货柜弹窗、领取明细和手机号注册。"],
   ["app-coupon", "18 元货柜券｜APP 联动活动", "UI运营活动", "", "本地生活 · 货柜活动", "从货柜入口领券，再进入恒生活 APP 扫码购物。蓝绿色天空与草地贯穿弹窗、领取和下载环节。"],
   ["newcomer-coupon", "30 元新人券｜货柜拉新活动", "UI运营活动", "", "本地生活 · 货柜活动", "恒小花 APP 的新人货柜券活动。小程序展示 30 元券包，下载页说明使用入口，H5 承接用户注册。"],
+  ["mobility-decals", "出行设备贴纸", "平面物料", "", "新能源出行 · 充电设备", "双孔插座、十路和二十路充电站的机身面贴，以及扫码充电和现场使用指引。"],
+  ["vending-decals", "售货机贴纸", "平面物料", "", "智能零售 · 售货柜", "从柜门上的购物提示到整机的品牌识别，贴纸跟随机身分件落位，适配景区、酒店、医院和品牌定制货柜。"],
+  ["arcade-decals", "潮玩设备贴纸", "平面物料", "", "娱乐潮玩 · 游艺设备", "奇点 BOX 的蓝绿色盲盒机与两款橙色格斗机，分别通过机身侧贴、顶部标识和操作区贴纸组织整机视觉。"],
   ['company-profile','GRABOT｜公司简介设计','平面物料','','海外 · 智能零售','面向海外客户的英文公司介绍。','portfolio-media/company-profile'],
+  ['brochures','画册设计','平面物料','','新能源出行 · 海外零售','劲来电画册与 GRABOT A5 画册。','portfolio-media/brochures'],
   ["overseas-posters", "GRABOT｜海外品牌海报", "平面物料", "", "海外品牌 · 智能零售", "GRABOT 面向海外市场的两张英文海报，分别用于 G610 产品预售和圣诞节品牌传播。"],
   ["collectible-posters", "奇点 BOX｜潮玩海报", "平面物料", "", "娱乐潮玩 · 零售设备", "以 T48 盲盒机为主角的九张系列海报，依次展示三款配色、潮玩 IP、预售与门店应用。"],
   ["charging-posters", "出行充电推广海报", "平面物料", "", "新能源出行 · 充电服务", "围绕免费充电和电子充电卡两项服务，把优惠内容与参与方式放在首要阅读位置。"],
   ["retail-posters", "零售与新品推广海报", "平面物料", "", "智能零售 · 新品推广", "面向商家的服务展架与开店邀约、面向用户的货柜券海报，以及恒智易 AI 录音卡预售物料。"],
+  ["figma-plugins", "拾用｜Figma 插件库官网", "官网", "", "设计工具 · 插件导航", "按设计任务和使用场景筛选 Figma 插件，查看插件信息与使用入口。"],
+  ["figma-fonts", "Figma 字体库官网", "官网", "", "设计工具 · 字体查询", "查找适合设计稿的字体，通过字样预览对比字体。"],
   ["oppo-powerbank", "OPPO 充电宝｜屏幕 UI 设计", "硬件大屏", "", "充电设备 · 嵌入式屏幕", "在充电宝的小屏上呈现电量、功率、充放电状态和保护提示。"],
   ["smartwatch", "恒小芯智能手表｜屏幕 UI", "硬件大屏", "", "可穿戴设备 · 智能硬件", "手表端的表盘与小屏信息展示。"]
 );
-const categories = {
-  '终端硬件':['硬件大屏'],
-  '后台管理':['后台管理','Web']
-};
 function node(id){return app.querySelector('[data-node-id="'+id+'"]');}
 function action(el,fn){
   if(!el)return;
@@ -123,7 +89,7 @@ function action(el,fn){
   el.addEventListener('click',fn);
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});
 }
-function go(el,key){action(el,()=>{if(key==='resume'){location.hash='resume';}else location.hash=key;});}
+function go(el,key){action(el,()=>{if(key==='resume'){window.open(portfolioInterviewData.actions.resume.url,'_blank','noopener');}else location.hash=key;});}
 function notify(text){
   const notice=document.querySelector('#notice');
   notice.textContent=text;
@@ -184,8 +150,7 @@ function setupContactMethods() {
     card.append(detail);
     const copy = document.createElement('button');
     copy.type = 'button';
-    copy.textContent = '复制';
-    copy.style.cssText = 'align-self:center;height:34px;min-width:52px;padding:0 12px;line-height:1;border-radius:8px';
+    copy.textContent = href ? '复制' : '复制微信号';
     copy.setAttribute('aria-label', '复制' + label);
     copy.addEventListener('click', () => copyContact(label, value));
     card.append(copy);
@@ -201,7 +166,7 @@ function bindNavigation(page){
       else go(el,key);
     }
   });
-  const ids={'292:1854':'contact','612:13649':'resume','292:1861':'projects','614:16774':'contact','614:16782':'contact','614:16789':'contact','644:13607':'projects'};
+  const ids={'292:1854':'contact','612:13649':'resume','614:16774':'contact','614:16782':'contact','614:16789':'contact','644:13607':'home/featured'};
   Object.entries(ids).forEach(([id,key])=>go(node(id),key));
   for (const [id, label, value] of [
     ['692:14830', '邮箱', 'Sliu6de@163.com'],
@@ -214,7 +179,7 @@ function bindNavigation(page){
     button.setAttribute('aria-label', '复制' + label);
     action(button, () => copyContact(label, value));
   }
-  if(page==='about'||page==='home'||page==='projects'){
+  if(page==='about'||page==='home'){
     app.querySelectorAll('p').forEach(el=>{
       if(el.textContent.trim()==='联系我'&&!el.closest('[data-action]'))go(el.parentElement,'contact');
     });
@@ -229,29 +194,29 @@ function prepareLayout(key){
     mountHomeIntro(frame,node('297:2783'));
   }
   if(key==='about'){
-    const greeting=node('330:47576')?.querySelector('p');
-    if(greeting){
-      const text=document.createElement('span');
-      text.textContent='你好，我是宋冰艳';
-      greeting.replaceChildren(text);
-    }
-    mountToolkit(node('330:47878'));
-  }
-}
-function mountToolkit(collage){
-    collage.className='personal-toolkit';
-    collage.innerHTML=`
-      <a class="tool-folder tool-sites" href="https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="tool-preview sites-preview" aria-hidden="true"><img src="assets/toolkit/figma-plugins.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>插件库</strong></a>
-      <button type="button" class="tool-folder tool-plugins" data-folder="plugins"><span class="tool-preview plugin-preview" aria-hidden="true"><img src="assets/toolkit/ps-to-figma.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>PS 转 Figma 插件</strong></button>
-      <a class="tool-folder tool-articles" href="https://bingyansong60-cmyk.github.io/font-library/" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="tool-preview article-preview" aria-hidden="true"><img src="assets/toolkit/figma-fonts.webp" alt="" decoding="async"></span><span class="folder-front" aria-hidden="true"></span><strong>字体库</strong></a>
+    const collage = node('330:47878');
+    collage.className = 'personal-toolkit';
+    collage.innerHTML = `
+      <a class="tool-folder tool-sites" href="https://bingyansong60-cmyk.github.io/shiyong-figma-plugins/" target="_blank" rel="noopener noreferrer">
+        <span class="tool-preview sites-preview" aria-hidden="true"><img src="assets/toolkit/figma-plugins.webp" loading="lazy" decoding="async" alt=""></span>
+        <span class="folder-front" aria-hidden="true"></span><strong>插件库</strong>
+      </a>
+      <a class="tool-folder tool-fonts" href="https://bingyansong60-cmyk.github.io/font-library/" target="_blank" rel="noopener noreferrer">
+        <span class="tool-preview fonts-preview" aria-hidden="true"><img src="assets/toolkit/figma-fonts.webp" loading="lazy" decoding="async" alt=""></span>
+        <span class="folder-front" aria-hidden="true"></span><strong>字体库</strong>
+      </a>
+      <button type="button" class="tool-folder tool-plugins">
+        <span class="tool-preview plugin-preview" aria-hidden="true"><img src="assets/toolkit/ps-to-figma.webp" loading="lazy" decoding="async" alt=""></span>
+        <span class="folder-front" aria-hidden="true"></span><strong>PS 转 Figma 插件</strong>
+      </button>
       <span class="tool-sticker sticker-ai" aria-hidden="true">✦ AI 工作流</span>
       <span class="tool-sticker sticker-ui" aria-hidden="true">六六<br>UI 设计师</span>
       <span class="tool-sticker sticker-system" aria-hidden="true">设计规范</span>
       <span class="tool-sticker sticker-cross" aria-hidden="true">跨端适配</span>
       <span class="tool-sticker sticker-figma" aria-hidden="true">Figma<br>设计</span>`;
-    collage.querySelector('[data-folder="plugins"]').addEventListener('click',()=>notify('插件正在Figma官方审核中'));
+    collage.querySelector('.tool-plugins').addEventListener('click', () => notify('插件正在 Figma 官方审核中'));
+  }
 }
-const workflowCovers = [null, null, null, null, "assets/portfolio-media/workflow-5.webp", "assets/portfolio-media/workflow-6.webp"];
 const caseNotes={
   ai:['梳理对话首页、侧边栏和智能体入口，支持写作、视频和图片生成。','将侧边栏从点击图标展开改为向右滑动打开，并适配 iPad。'],
   ai3:['升级黑白蓝视觉系统，并统一手机和 iPad 的界面样式。','梳理输入、思考中和回复的交互状态。'],
@@ -275,9 +240,9 @@ function caseView(project){
   if(archiveProjects.includes(project)){
     const panels=caseEvidence.screens[id];
     return `<article class="project-case editorial-case">
-      <div class="case-topline"><a class="case-back" href="#projects">全部项目</a><span>${platform} · UI 设计作品</span></div>
+      <div class="case-topline"><a class="case-back" href="#home/featured">返回精选作品</a><span>${platform} · UI 设计作品</span></div>
       <header class="editorial-heading"><p class="case-scope">${scope}</p><h1>${title}</h1><p class="case-lead">${summary}</p><div class="case-facts"><div><span>项目日期</span><p>${date}</p></div></div></header>
-      <section class="interface-section archive-designs" ${id==='saas-mini'?'style="width:min(100%,800px);margin-inline:auto"':''}><h2>设计稿展示</h2>${panels.map(({src,w,h},i)=>`<a href="${src}" target="_blank" rel="noopener" style="aspect-ratio:${w}/${h}" aria-label="查看${title}第${i+1}张原尺寸设计稿"><img ${id==='saas-mini'?'src="'+src+'" width="'+w+'" height="'+h+'"':detailImageAttributes(src,detailPaperSizes)} alt="${title}设计稿第${i+1}部分" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a>`).join('')}</section>
+      <section class="interface-section archive-designs"><h2>设计稿展示</h2>${panels.map(({src,w,h},i)=>`<a href="${src}" target="_blank" rel="noopener" style="aspect-ratio:${w}/${h}" aria-label="查看${title}第${i+1}张原尺寸设计稿"><img ${detailImageAttributes(src,detailPaperSizes)} alt="${title}设计稿第${i+1}部分" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></a>`).join('')}</section>
     </article>`;
   }
   const study=caseStudies[id];
@@ -289,7 +254,7 @@ function caseView(project){
   const gallery=screens.map((screen,i)=>`<figure class="evidence-screen ${screen.w/screen.h>1.1?'wide-screen':''}"><button type="button" class="case-enlarge" data-image="${screen.src}" aria-label="放大${screen.label}"><img loading="lazy" decoding="async" ${detailImageAttributes(screen.src,'auto, '+detailPaperSizes)} alt="${screen.label}"></button><figcaption><strong>${screen.label}</strong></figcaption></figure>`).join('');
   const theme={ai:'#1783ff',ai3:'#1783ff',work:'#1783ff','ai-web':'#1783ff',life:'#ff6b00',merchant:'#ff6b00',cabinet:'#ff6b00',ezvend:'#0865fe',grabot:'#0865fe',studio:'#8653df',charging:'#ff8a00','charge-h5':'#ff8a00',health:'#ff6b00','work-platform':'#222222','work-enterprise':'#222222',pos:'#0865fe',wine:'#9b6639',box:'#7251c7',arcade:'#7251c7'}[id]||'#252835';
   return `<article class="project-case editorial-case" style="--project-accent:${theme}" data-project-id="${id}" data-kind="${platform==='后台管理'?'admin':platform==='硬件大屏'?'hardware':'product'}">
-    <div class="case-topline"><a class="case-back" href="#projects">全部项目</a><span>${platform} · UI 设计作品</span></div>
+    <div class="case-topline"><a class="case-back" href="#home/featured">返回精选作品</a><span>${platform} · UI 设计作品</span></div>
     <header class="editorial-heading"><p class="case-scope">${scope}</p><h1>${title}</h1><p class="case-lead">${study.angle}</p><div class="case-facts"><div><span>服务人群</span><p>${study.audience}</p></div><div><span>设计范围</span><p>${study.scope}</p></div>${date?`<div><span>项目日期</span><p>${date}</p></div>`:''}${record?.status?'<div><span>上线状态</span><p>'+record.status+'</p></div>':''}</div></header>
     ${hero?`<figure class="editorial-hero"><button type="button" class="case-enlarge" data-image="${hero}" aria-label="放大项目主图"><img ${detailImageAttributes(hero,detailPaperSizes)} fetchpriority="high" decoding="async" alt="${title}项目展示"></button></figure>`:''}
     <section id="overview" class="editorial-section"><div class="section-title"><p>项目背景</p><h2>业务是什么，<br>设计负责什么。</h2></div><div class="section-body"><p class="large-copy">${summary}</p>${study.problem!==summary?'<p>'+study.problem+'</p>':''}</div></section>
@@ -321,11 +286,9 @@ function bindCase(){
   dialog?.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
   dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
 }
-// Coordinates follow each 1920 px Figma frame and exclude its shared site footer.
+const projectListReturn='#home/featured';
 
-let projectListReturn='#projects';
-
-const projectSequence = ['ai3','studio','work','ezvend','life','grabot','merchant'];
+const projectSequence = Object.keys(caseProjectNames);
 
 function loadImagesNearReader(root) {
   const images = root.querySelectorAll('img[data-src]');
@@ -361,58 +324,57 @@ function loadImagesNearReader(root) {
   };
 }
 
-function renderProjectLongform([id,title]){
-  const [introStart,introEnd,end] = projectLongforms[id];
-  const imageWidth = id === 'merchant' ? 5760 : 4200;
+function renderProjectLongform([id,title]) {
+  const sections = projectCaseSections[id];
   const position = projectSequence.indexOf(id);
-  const neighbor = (offset,label) => {
-    const neighborIndex = (position + offset + projectSequence.length) % projectSequence.length;
-    const project = projects.find(([candidate]) => candidate === projectSequence[neighborIndex]);
-    return project ? `<a href="#project/${project[0]}"><span>${label}</span><strong>${project[1]}</strong></a>` : '';
-  };
-  let tile = 0;
-  const artwork = (start,stop) => {
-    const parts = [];
-    for (let y = start; y < stop; y += 1024) {
-      const nextY = Math.min(stop,y+1024);
-      const height = Math.round(nextY*imageWidth/1920) - Math.round(y*imageWidth/1920);
-      const path = 'assets/case-artwork/' + id + '-' + String(tile).padStart(2,'0');
-      const revisedWatch = id === 'ai3' && tile === 24;
-      const sources = caseImageSources(path);
-      const attributes = tile === 0
-        ? `sizes="${caseImageSizes}" srcset="${sources}" src="${path}-sm.webp?v=2" fetchpriority="high"`
-        : `sizes="${caseImageSizes}" data-srcset="${sources}" data-src="${path}-sm.webp?v=${revisedWatch ? 'watch-home-3' : '2'}"`;
-      parts.push(`<div class="portfolio-art-tile" data-art-height="${nextY-y}"><a class="artwork-zoom-link" href="${path}.webp${revisedWatch ? '?v=watch-home-3' : ''}" style="aspect-ratio:${imageWidth} / ${height}" aria-label="放大${title}第 ${tile+1} 段设计稿"><img ${attributes} width="${imageWidth}" height="${height}" alt="${title} · ${tile===0?'项目封面':'设计稿第 '+(tile+1)+' 段'}" decoding="async"></a></div>`);
-      tile++;
-    }
-    return '<div class="portfolio-case-panel">'+parts.join('')+'</div>';
-  };
-  const intro = introEnd > introStart ? `<section class="portfolio-intro" aria-label="项目介绍" style="aspect-ratio:1920 / ${introEnd-introStart}"><div class="portfolio-intro-canvas" style="height:${introEnd-introStart}px">${caseIntros[id].replace(/(<img\b[^>]*?) src=/g, '$1 data-src=')}</div></section>` : '';
-  const content = intro ? artwork(0,introStart) + intro + artwork(introEnd,end) : artwork(0,end);
+  const adjacent = offset => projectSequence[(position + offset + projectSequence.length) % projectSequence.length];
+  const previous = adjacent(-1), next = adjacent(1);
+  const content = sections.map(([width,height,label],index) => {
+    const path = caseImagePath(id,index);
+    const sources = caseImageSources(path,width);
+    const attributes = index === 0
+      ? `srcset="${sources}" src="${path}-sm.webp" fetchpriority="high"`
+      : `data-srcset="${sources}" data-src="${path}-sm.webp"`;
+    return `<section class="portfolio-art-tile" aria-label="${label}">
+      <a class="artwork-zoom-link" href="${path}.webp" style="aspect-ratio:${width}/${height}" aria-label="查看${caseProjectNames[id]} · ${label}高清设计稿">
+        <img sizes="${caseImageSizes}" ${attributes} width="${width}" height="${height}" alt="${caseProjectNames[id]} · ${label}" decoding="async">
+      </a>
+      ${index === 1 ? projectIntroCopy[id] : ''}
+    </section>`;
+  }).join('');
   app.innerHTML = `<article class="portfolio-case" tabindex="0" aria-label="${title}">
     <div class="portfolio-case-paper">
-      ${content}
-      ${id === 'ai3' ? '<h2 class="portfolio-reading-thanks">感谢阅读！</h2>' : ''}
-      <nav class="portfolio-neighbors" aria-label="浏览其他项目">${neighbor(-1,'上一个项目')}${neighbor(1,'下一个项目')}</nav>
-    ${portfolioFooterHtml}
+      <div class="portfolio-case-panel case-2026-panels">${content}</div>
+      <nav class="case-turn-page" aria-label="浏览其他项目">
+        <img data-src="assets/case-2026/next-840.webp" data-srcset="assets/case-2026/next-840.webp 840w, assets/case-2026/next-1680.webp 1680w, assets/case-2026/next-3600.webp 3600w" sizes="(max-width: 600px) 94vw, (max-width: 1489px) 59vw, 875px" width="1200" height="255" alt="" decoding="async">
+        <a class="case-turn-prev" href="#project/${previous}" aria-label="上一个项目 · ${caseProjectNames[previous]}"><span>上一个项目</span></a>
+        <a class="case-turn-next" href="#project/${next}" aria-label="下一个项目 · ${caseProjectNames[next]}"><span><strong>${caseProjectNames[next]}</strong>下一个项目</span></a>
+      </nav>
+      ${portfolioFooterHtml}
     </div>
-  </article>
-  <button type="button" class="portfolio-back-top" hidden>↑　返回顶部</button>`;
+  </article><button type="button" class="portfolio-back-top" hidden>↑　返回顶部</button>`;
   const root = app.querySelector('.portfolio-case');
   window.mountDetailShell({root,projectId:id,title,backHref:projectListReturn});
-  enableCaseText(root,id);
-  bindArtworkZoom(root);
-  const introFrame = root.querySelector('.portfolio-intro');
-  let observer;
-  if (introFrame) {
-    const fitIntro = () => { introFrame.firstElementChild.style.transform = 'scale('+introFrame.clientWidth/1920+')'; };
-    fitIntro();
-    observer = new ResizeObserver(fitIntro);
-    observer.observe(introFrame);
+  const demo = window.portfolioDemoFiles?.[id];
+  if (demo?.url || demo?.entry) {
+    const header = app.querySelector('.detail-shell-header');
+    const actions = document.createElement('div');
+    actions.className = 'case-header-actions';
+    const store = header.querySelector('.detail-shell-store');
+    if (store) actions.append(store);
+    const link = document.createElement('a');
+    link.className = 'detail-shell-trial';
+    link.href = demo.url || 'demos/' + demo.entry;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = '试用演示版';
+    actions.append(link);
+    header.append(actions);
   }
+  bindArtworkZoom(root);
   const stopLoadingImages = loadImagesNearReader(root);
   const cleanup = window.cleanupDetailShell;
-  window.cleanupDetailShell = () => { observer?.disconnect(); stopLoadingImages(); cleanup(); };
+  window.cleanupDetailShell = () => { stopLoadingImages(); cleanup(); };
   const top = app.querySelector('.portfolio-back-top');
   root.addEventListener('scroll', () => { top.hidden = root.scrollTop <= 0; }, {passive:true});
   top.addEventListener('click', () => {
@@ -430,8 +392,6 @@ function addFeaturedLinks(card, id) {
   projectLink.setAttribute('aria-label', '查看' + title + '项目详情');
   card.dataset.action = '';
   card.firstElementChild.after(projectLink);
-
-  if (id === 'hardware' || id === 'operations') return;
 
   const tags = card.lastElementChild.lastElementChild;
   tags.classList.add('featured-tags');
@@ -454,20 +414,16 @@ function addFeaturedLinks(card, id) {
   tags.append(badge);
 }
 
-let cleanProjectFilters;
 function render(){
-  cleanProjectFilters?.();
-  cleanProjectFilters = null;
   window.cleanupDetailShell?.();
   const [page,id]=(location.hash.slice(1)||'home').split('/');
-  if(page==='resume'){location.replace('assets/song-bingyan-resume.pdf');return;}
-  if(page==='home'||page==='projects') projectListReturn=page==='home'?'#home':location.hash || '#projects';
-  const project=page==='project'&&featuredIds.has(id)&&projects.find(p=>p[0]===id);
-  const key=page==='projects'||(page==='project'&&!project)?'work':project?'detail':page;
-  if (project && standaloneDetails.has(id)) { location.replace(standaloneDetails.get(id)); return; }
-  if(project && projectLongforms[id]){renderProjectLongform(project);return;}
+  if(page==='resume'){location.replace(portfolioInterviewData.actions.resume.url);return;}
+  const project=page==='project'&&projects.find(p=>p[0]===id);
+  const key=project?'detail':page;
+  if (page === 'project' && standaloneDetails.has(id)) { location.replace(standaloneDetails.get(id)); return; }
+  if(project && Object.hasOwn(caseProjectNames,id)){renderProjectLongform(project);return;}
   if(page==='article'){renderArticle(id);return;}
-  const content = project ? caseView(project) : key === 'work' ? '' : (artboards[key] || artboards.home).html;
+  const content = project ? caseView(project) : (artboards[key] || artboards.home).html;
   app.innerHTML='<div class="artboard">'+content+'</div>';
   prepareLayout(key);
   bindNavigation(page);
@@ -497,9 +453,6 @@ function render(){
   }
   if(key==='home'){
     const grid=node('297:2685');
-    node('288:1552').textContent='精选项目';
-    node('292:1862').textContent='浏览项目';
-    for (const card of [...grid.children]) { if (!homeFeaturedProjects.some(([,n]) => n && card.dataset.nodeId === n)) card.remove(); }
     homeFeaturedProjects.forEach(([id,n])=>{
       if (n) return;
       const card=grid.firstElementChild.cloneNode(true);
@@ -510,29 +463,17 @@ function render(){
       titleGroup.firstElementChild.querySelector('p').textContent=project[1];
       const summary=card.querySelector('.project-card-summary');if(summary)summary.textContent=cardDescriptions[id]||project[5];
       const image=card.querySelector('img');image.src=workbookProjects[id].cover.src;image.alt=project[1]+'项目封面';image.loading='lazy';
-      const tag=card.lastElementChild.lastElementChild.querySelector('p');if(tag)tag.textContent={work:'AI 办公',operations:'运营活动',hardware:'智能硬件',pos:'终端硬件',haieasy:'AI 录音'}[id];
+      const tag=card.lastElementChild.lastElementChild.querySelector('p');if(tag)tag.textContent={work:'AI 办公',pos:'终端硬件',haieasy:'AI 录音'}[id];
       card.dataset.featuredId=id;
       grid.append(card);
     });
     for (const [id] of homeFeaturedProjects) {
       const card=grid.querySelector('[data-featured-id="'+id+'"]');
       if (!card) continue;
-      const cover = card.querySelector('img');
-      if (cover) { cover.loading = 'lazy'; cover.decoding = 'async'; }
       addFeaturedLinks(card, id);
       grid.append(card);
     }
   }
-  if(key==='home'){
-    const section=document.createElement('section');
-    section.className='home-toolkit';
-    section.innerHTML='<h2>工具包</h2><div></div>';
-    const collage=section.lastElementChild;
-    mountToolkit(collage);
-    collage.style.cssText='position:relative;aspect-ratio:2.4;container-type:inline-size;isolation:isolate;overflow:hidden;border:1px solid #e4e3e8;border-radius:24px;background:linear-gradient(120deg,#edeef1,#fff 62%,#f4f3f8)';
-    node('614:16771').before(section);
-  }
-  if(key==='work')cleanProjectFilters = mountProjectBrowser(app.querySelector('.artboard'), id);
   if (!app.querySelector("portfolio-footer")) app.insertAdjacentHTML("beforeend", portfolioFooterHtml);
   bindArticles();
   if(project){bindCase();window.mountDetailShell({root:app.querySelector('.project-case'),projectId:id,title:project[1],backHref:projectListReturn});}
@@ -541,6 +482,7 @@ function render(){
     setTimeout(()=>window.print(),450);
   }
   if(key==='about'&&id==='workflows')node('288:1598')?.scrollIntoView({block:'start'});
+  else if(key==='home'&&id==='featured')node('297:2783')?.scrollIntoView({block:'start'});
   else window.scrollTo({top:0,behavior:'instant'});
   installMotion();
   if(initialized){
@@ -552,18 +494,13 @@ function render(){
 let routeVersion = 0;
 async function route(event){
   const version = ++routeVersion;
-  const caseRoute = /^#project\/(ai3|studio|ezvend|work|life|merchant|grabot)(?:\/|$)/.exec(location.hash);
-  if (caseRoute) {
-    const detail = new URL(standaloneDetails.get(caseRoute[1]), location.href);
-    if (event?.oldURL) {
-      const previous = new URL(event.oldURL);
-      detail.searchParams.set('from', previous.hash.slice(1) || 'home');
-    }
-    location.replace(detail.href);
+  const [page, id] = location.hash.slice(1).split('/');
+  if (page === 'projects' || page === 'work' || (page === 'project' && !standaloneDetails.has(id) && !projects.some(p => p[0] === id))) {
+    location.replace('#home/featured');
     return;
   }
   try {
-    await preparePageAssets(location.hash.startsWith('#project/') && !featuredIds.has(location.hash.split('/')[1]) ? '#projects' : location.hash);
+    await preparePageAssets(location.hash);
   } catch {
     if (version !== routeVersion) return;
     window.cleanupDetailShell?.();
@@ -611,7 +548,7 @@ function renderArticle(id){
 }
 function installMotion(){
  revealObserver?.disconnect();
- if(motion.matches||matchMedia("(pointer: coarse)").matches||!('IntersectionObserver' in window))return;
+ if(motion.matches||!('IntersectionObserver' in window))return;
  const groups='[data-project],[data-node-id="297:2685"]>div,[data-node-id="288:1566"]>div,[data-node-id="288:1606"]>div,.tool-folder,.tool-sticker,.evidence-screen,.case-facts>div,.editorial-decisions>article,.strategy-list>div,.delivery-facts>div,.ai-responsibilities>div,.case-flow>li,.screen-reading,.workflow-article section';
  const blocks=[...app.querySelectorAll(groups)];
  const text=[...app.querySelectorAll('h1,h2,h3,.artboard p,.workflow-article header,.workflow-article>p,.workflow-article footer')].filter(el=>!el.closest(groups)&&!el.closest('.site-nav,.case-topline,dialog,.home-intro')&&!el.closest('[data-node-id="612:13663"],[data-node-id="612:13692"]'));
@@ -634,7 +571,7 @@ function installMotion(){
 
 let revealObserver;
 addEventListener('hashchange',route);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]')&&location.hash.startsWith('#project/'))location.hash='projects';});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]')&&location.hash.startsWith('#project/'))location.hash='home/featured';});
 route();
 function fitPaper(){
   app.style.setProperty('--paper-scale',Math.min(1,app.clientWidth/1200));
@@ -654,7 +591,7 @@ function hideDesignCursor(){
   designCursor.classList.remove('over-career','is-down');
 }
 function syncDesignCursor(){
-  document.documentElement.classList.toggle('custom-pointer',false);
+  document.documentElement.classList.toggle('custom-pointer',finePointer.matches);
   hideDesignCursor();
 }
 function updateDesignCursor(e){
@@ -671,8 +608,8 @@ function updateDesignCursor(e){
 }
 syncDesignCursor();
 finePointer.addEventListener('change',syncDesignCursor);
-// Native cursor avoids per-pointer-move layout updates.
-
+window.addEventListener('pointermove',updateDesignCursor,{passive:true});
+document.addEventListener('pointerover',updateDesignCursor,{passive:true});
 document.addEventListener('pointerleave',hideDesignCursor);
 window.addEventListener('blur',hideDesignCursor);
 window.addEventListener('hashchange',hideDesignCursor);

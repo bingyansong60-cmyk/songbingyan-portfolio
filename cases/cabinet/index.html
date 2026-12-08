@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>恒生活小程序｜宋冰艳</title>
+<meta name="description" content="宋冰艳的恒生活小程序 UI/UX 设计案例。通过真实设计稿，查看智能货柜的扫码开门、订单反馈与商户积分抵扣体验。">
+<link rel="icon" href="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/brand.webp"><style>:root{--ink:#201f1c;--muted:#686761;--soft:#fff;--line:#e8e6e2;--orange:#ff6b00;--burnt:#a14308;--sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px}body{margin:0;color:var(--ink);background:var(--soft);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}button,a,input{ -webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button{background:none;border:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #db620a;outline-offset:4px}img{display:block;max-width:100%;height:auto}p,h1,h2,h3,figure,dl,dd{margin:0}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}
+.skip{position:fixed;z-index:12;left:12px;top:-90px;padding:12px;color:white;background:var(--ink)}.skip:focus{top:12px}
+.layout{width:min(1500px,100%);margin:auto;display:grid;grid-template-columns:clamp(172px,17vw,248px) minmax(0,1fr);gap:clamp(34px,5.25vw,82px);padding:0 clamp(36px,5.7vw,88px) 0 clamp(28px,3.7vw,58px)}main{width:100%;min-width:0;max-width:1050px}
+.sidebar{position:sticky;top:120px;margin-top:120px;align-self:start;z-index:6}
+.sidebar nav{position:relative;display:flex;align-items:flex-start;flex-direction:column;gap:20px;padding-left:24px}
+.sidebar nav::before,.sidebar nav::after{content:"";position:absolute;left:0;top:0;width:2px;border-radius:2px;pointer-events:none}
+.sidebar nav::before{bottom:0;background:#e4e3df}
+.sidebar nav::after{height:var(--active-height,17px);transform:translateY(var(--active-y,0));background:#171717;transition:transform .32s cubic-bezier(.4,0,.2,1),height .32s cubic-bezier(.4,0,.2,1)}
+.toc,.toc-home{display:inline-flex;align-items:center;color:#757575;font:400 14px/1.2 var(--sans);letter-spacing:0;white-space:nowrap;transition:color .25s ease}
+.toc[aria-current],.toc:hover,.toc:focus-visible,.toc-home:hover,.toc-home:focus-visible{color:#171717;font-weight:500}
+.toc-home{gap:8px;margin:24px 0 0 24px}.toc-home svg{width:16px;height:16px}.mobile{display:none}
+
+.intro{padding-top:clamp(54px,5vw,80px)}h1{font-size:clamp(44px,4.7vw,74px);font-weight:720;letter-spacing:-.045em;line-height:1.18}h1 span,.signature span,.mobile>a span{color:var(--orange)}.subtitle{font-size:clamp(17px,1.5vw,23px);line-height:1.45;letter-spacing:.015em;color:#686660;margin-top:9px}.tags{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin-top:20px}.tags span{color:var(--muted);font-size:13px;line-height:1.5}.tags span+span{border-left:1px solid #d8d5cd;padding-left:16px}
+.cover-wrap{margin-top:34px}.cover{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.12/1;min-height:260px;background:#131310;border-radius:15px;color:#fff;transition:background .3s}.scene{position:absolute;inset:0;overflow:hidden;z-index:-1;animation:fade .35s ease}.scene-0{background:#171714}.photograph{width:82%;height:100%;margin-left:auto;object-fit:cover;object-position:54% 55%}.scene-0:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171714 0%,#171714 18%,rgba(23,23,20,.96) 25%,rgba(23,23,20,.64) 35%,transparent 57%)}.cover-copy{position:absolute;left:5%;top:8.5%;bottom:13%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.cover-brand img{width:clamp(33px,3.4vw,53px);height:auto;border-radius:21%}.cover-words h2{font-size:clamp(31px,3.1vw,50px);line-height:1.22;font-weight:650;letter-spacing:-.045em;margin-top:9px}.cover-words h2 span{display:block;color:#ff914b}.cover-controls{position:absolute;right:3.3%;bottom:7%;display:flex;align-items:center;gap:11px;padding:5px;border-radius:24px;background:#151511c4;color:white;backdrop-filter:blur(8px)}.circle{display:grid;place-items:center;border:1px solid #ffffff5c;border-radius:50%;width:29px;height:29px;padding:0;color:#fff;font:16px/1 Arial}.circle:hover{background:white;color:#222}.cover-controls>span{font:10px/1 var(--mono);letter-spacing:.08em}
+.cover[data-cover="1"]{background:#f3d7ba;color:#3d251b}.cover[data-cover="2"]{background:#e8e6d9;color:#2d352c}.cover[data-cover="1"] .cover-words h2 span{color:#9d420d}.cover[data-cover="2"] .cover-words h2 span{color:#37654c}.scene-1{background:radial-gradient(ellipse at 70% 25%,#ffeacb,transparent 63%),linear-gradient(110deg,#f6e0ca,#d7a684)}.scene-2{background:radial-gradient(ellipse at 80% 0,#f4f2d5,transparent 65%),linear-gradient(100deg,#e7e8d7,#9cac95)}.case-phone{position:absolute;padding:4px;border:2px solid #8c8b83;background:#191919;border-radius:clamp(15px,2vw,30px);overflow:hidden;width:24%;box-shadow:7px 21px 35px #2f231b50}.case-phone img{border-radius:clamp(9px,1.65vw,25px);width:100%}.phone-front{top:13%;right:27%;transform:rotate(8deg)}.phone-rear{top:-29%;right:6%;transform:rotate(8deg)}
+.bodytext,.detail-copy p,.state-note{color:var(--muted);font-size:15px;line-height:1.9}
+.icons-strip{display:grid;grid-template-columns:repeat(6,1fr);margin-top:25px;padding:26px 7px;background:#faf9f7;border:0;border-radius:13px}.icons-strip img{width:30px;height:30px;margin:auto}.icons-strip figcaption{text-align:center;font-size:12px;margin-top:8px;color:var(--muted)}.state-panel{margin-top:18px;padding:clamp(17px,2.4vw,34px);background:#f5f4f1;border-radius:13px}.state-heading{display:flex;align-items:center;justify-content:center;gap:10px}.switches{display:flex;flex-wrap:wrap;gap:5px}.switches button{font-size:12px;padding:6px 13px;border-radius:20px;border:1px solid #d5d1c9}.switches button[aria-pressed="true"]{color:#fff;background:#272720;border-color:#272720}.state-preview{max-width:440px;margin:22px auto 12px;border-radius:12px;overflow:hidden;background:#fff}.state-preview img{width:100%}.state-note{text-align:center;font-size:13px}
+
+
+footer{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);padding:33px 0 45px;margin-top:70px}.signature{font-size:23px;font-weight:740;letter-spacing:-.04em}.signature span{margin-left:2px}footer p{font-size:12px;color:var(--muted)}footer>a{font-size:13px}footer>a span{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:7px;border:1px solid var(--line);border-radius:50%}
+
+@keyframes fade{from{opacity:.55}to{opacity:1}}
+@media(min-width:1600px){.layout{gap:80px}.intro{padding-top:65px}}
+@media(max-width:1070px){.layout{grid-template-columns:155px minmax(0,1fr);gap:36px;padding:0 31px 0 30px}.intro{padding-top:42px}.cover{aspect-ratio:1.98}.cover-words h2{font-size:34px}}
+@media(max-width:760px){html{scroll-padding-top:68px}.layout{display:block;padding:0 22px;max-width:700px}.mobile{height:53px;position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;padding:0 21px;background:#fffffff5;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.mobile>a{font-size:15px;font-weight:720}.mobile button{font-size:12px;padding:8px 0 8px 10px}.mobile button span{margin-left:4px}.sidebar{display:none;position:fixed;z-index:8;top:53px;right:0;margin:0;width:195px;background:#fff;border:1px solid var(--line);padding:24px;border-radius:0 0 0 12px;box-shadow:0 12px 28px #29251c1c}.sidebar.open{display:block}.intro{padding-top:28px}h1{font-size:clamp(36px,7.8vw,51px)}.subtitle{font-size:17px;margin-top:7px}.tags{margin-top:14px;gap:6px 10px}.tags span{font-size:12px}.tags span+span{padding-left:10px}.cover-wrap{margin-top:19px}.cover{min-height:0;aspect-ratio:1.71;border-radius:11px}.cover-words h2{font-size:clamp(23px,4.5vw,34px)}.cover-brand img{width:31px}.cover-controls{gap:5px}.circle{width:23px;height:23px;font-size:14px}.cover-controls>span{font-size:8px}.state-heading{flex-wrap:wrap}footer{margin-top:40px}}
+@media(max-width:490px){.layout{padding:0 18px}.cover{aspect-ratio:1.55}.cover-copy{bottom:14%}.cover-controls{bottom:6%;right:4%}.photograph{width:83%;object-position:54% 53%}.scene-0:after{background:linear-gradient(90deg,#171714 3%,#171714 17%,#171714e6 24%,#17171480 37%,transparent 57%)}.cover-brand img{width:27px}.icons-strip{grid-template-columns:repeat(3,1fr);gap:18px 0}.state-note{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+@media(max-width:520px){.chapter+.chapter{margin-top:46px}}
+
+.activity-strip,.reward-layout{margin-top:var(--space-block);display:grid;gap:clamp(16px,1.8vw,28px);align-items:start}
+.activity-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.product-shot{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+
+.product-shot img{width:100%;height:auto;border:1px solid #e6e2dd;border-radius:12px}
+.activity-strip{align-items:stretch}.activity-strip .product-shot{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-content:start;gap:0}
+.activity-strip .open-shot{align-self:start}
+
+.reward-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(25px,4vw,60px);align-items:start}
+.reward-steps{display:grid;gap:26px}
+.reward-layout .product-shot img{max-width:375px}
+@media(max-width:760px){.sidebar.open{max-height:calc(100dvh - 53px);overflow-y:auto}}
+@media(max-width:600px){.activity-strip,.reward-layout{grid-template-columns:minmax(0,1fr);gap:32px}.activity-strip .product-shot{display:flex}.product-shot img{width:100%;max-width:375px;margin:0 auto}.reward-steps{gap:32px}}
+
+:root {
+  --space-section: clamp(52px, 6.1vw, 92px);
+  --space-block: clamp(28px, 3.1vw, 48px);
+  --space-text: clamp(16px, 1.5vw, 24px);
+  --heading-size: clamp(29px, 2.8vw, 44px);
+  --small-heading-size: clamp(18px, 1.5vw, 23px);
+}
+.chapter { padding-top: var(--space-section); scroll-margin-top: 24px; }
+.chapter + .chapter { margin-top: var(--space-section); border-top: 1px solid var(--line); }
+.chapter > h2, .gallery-marquee h2 {
+  font-size: var(--heading-size); line-height: 1.32; letter-spacing: -.025em; font-weight: 660;
+}
+.lead, .bodytext { max-width: 38em; text-wrap: pretty; }
+.lead { margin-top: var(--space-text); font-size: clamp(17px, 1.4vw, 21px); line-height: 1.85; color: #42413c; }
+.lead strong { color: #934408; font-weight: 650; }
+.bodytext { margin-top: 16px; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.9; color: var(--muted); }
+.project-facts {
+  margin-top: var(--space-block); padding: 24px 0; border-block: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px 24px;
+}
+.project-facts dt { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.project-facts dd { margin-top: 8px; font-weight: 540; font-size: 15px; line-height: 1.65; }
+.source-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+.source-links a { text-decoration: underline; text-decoration-color: #cbc8c2; text-underline-offset: 4px; }
+.source-links a:hover { color: var(--burnt); }
+.entry-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: var(--space-block); margin-top: var(--space-block); }
+.entry-visual {
+  display: grid; place-items: center; min-width: 0; padding: clamp(22px, 3vw, 42px) 16px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+}
+.entry-visual img {
+  display: block; width: min(100%, 282px); height: auto; border-radius: 10px;
+  box-shadow: 0 3px 18px #2420190d; border: 1px solid #eeece8;
+}
+.detail-copy { max-width: 26em; }
+.detail-copy h3, .product-shot h3, .campaign-marquee h3 {
+  font-size: var(--small-heading-size); line-height: 1.5; font-weight: 620; letter-spacing: -.012em;
+}
+.detail-copy p, .product-shot p { margin-top: 10px; font-size: 15px; line-height: 1.85; color: var(--muted); }
+.product-shot figcaption { margin-bottom: 20px; }
+.icons-strip { margin-top: var(--space-block); background: #fff; border: 1px solid var(--line); }
+.state-panel { background: #fafaf9; }
+.campaign-marquee { margin-top: var(--space-block); padding-top: var(--space-block); border-top: 1px solid var(--line); }
+.marquee { min-width: 0; --card-width: clamp(220px, 20vw, 278px); --card-gap: clamp(16px, 1.9vw, 28px); }
+.marquee-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.motion-toggle { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; }
+.motion-toggle:hover { border-color: #a5a29a; }
+.motion-toggle .play-icon, .motion-toggle[data-paused="true"] .pause-icon { display: none; }
+.motion-toggle[data-paused="true"] .play-icon { display: block; }
+.marquee-window { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.marquee-window::-webkit-scrollbar { display: none; }
+.marquee-window:focus-visible { outline: 2px solid var(--burnt); outline-offset: 5px; }
+.marquee-track, .marquee-row { display: flex; width: max-content; flex-wrap: nowrap; }
+.marquee-row { gap: var(--card-gap); padding-right: var(--card-gap); }
+.screen-tile { flex: none; width: var(--card-width); }
+.tile-window {
+  width: 100%; aspect-ratio: 1 / 1.95; display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr);
+  place-items: center; padding: clamp(10px, 1vw, 16px); border-radius: 12px; background: #f8f8f7;
+}
+.tile-window img { height: 100%; width: 100%; object-fit: contain; }
+.tile-caption { margin-top: 12px; font-size: 14px; line-height: 1.65; font-weight: 540; }
+@media (max-width: 760px) {
+  :root { --space-section: 48px; --space-block: 28px; --space-text: 16px; }
+  .chapter { scroll-margin-top: 6px; }
+  .project-facts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 16px; }
+  .project-facts dd { margin-top: 5px; }
+  .detail-copy p, .product-shot p { font-size: 14px; }
+  .product-shot figcaption { margin-bottom: 14px; }
+  .marquee { --card-width: clamp(218px, 62vw, 256px); --card-gap: 16px; }
+  .marquee-heading { margin-bottom: 18px; }
+}
+@media (max-width: 520px) {
+  .entry-detail { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .entry-visual img { width: min(100%, 250px); }
+}
+
+.open-shot {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+.entry-visual .open-shot { width: min(100%, 282px); }
+.reward-layout .open-shot { max-width: 375px; }
+.tile-window .open-shot { height: 100%; }
+.open-shot:hover img { outline: 1px solid #c8c6c0; outline-offset: 1px; }
+.points-strip { column-gap: clamp(18px, 2.2vw, 34px); }
+#shot-viewer {
+  width: min(760px, calc(100% - 48px));
+  height: min(92dvh, 1100px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fff;
+}
+#shot-viewer[open] { display: flex; flex-direction: column; }
+#shot-viewer::backdrop { background: rgb(18 18 16 / 65%); }
+html:has(#shot-viewer[open]) { overflow: hidden; }
+.viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+#shot-title { font: 600 16px/1.5 var(--sans); }
+.viewer-controls { display: flex; align-items: center; gap: 4px; flex: none; }
+.viewer-controls button {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; padding: 0; font: 20px/1 var(--sans);
+}
+.viewer-controls button:hover { background: #f3f2f0; }
+#shot-count { color: var(--muted); font: 12px/1.5 var(--mono); }
+#shot-close { margin-left: 4px; background: #f5f5f4; }
+.viewer-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  background: #f6f6f5;
+}
+#viewer-image { width: min(100%, 540px); height: auto; margin: 0 auto; }
+@media (max-width: 600px) {
+  .product-shot .open-shot { max-width: 375px; margin-inline: auto; }
+  #shot-viewer { width: 100%; height: 100dvh; border-radius: 0; }
+  .viewer-toolbar { padding: max(7px, env(safe-area-inset-top)) 8px 7px 16px; }
+  .viewer-controls { gap: 0; }
+  .viewer-scroll { padding: 0 0 env(safe-area-inset-bottom); }
+}
+@media (max-width: 520px) {
+  .entry-visual .open-shot { width: min(100%, 250px); }
+}
+</style>
+
+
+<link rel="stylesheet" href="../../detail-shell.css?v=portfolio-review-3">
+<script defer src="../../detail-shell.js?v=home-featured-only" data-case-title="恒生活小程序" data-case-id="cabinet"></script>
+<link rel="stylesheet" href="../../portfolio-nav.css?v=home-scroll-detail-nav-17">
+<script defer src="../../portfolio-nav.js?v=home-featured-only" data-case></script>
+</head>
+<body id="top">
+<a class="skip" href="#overview">跳至正文</a>
+<header class="mobile"><a href="#top">恒生活小程序<span>.</span></a><button id="mobile-toggle" aria-controls="side" aria-expanded="false">案例目录 <span aria-hidden="true">☰</span></button></header>
+<div class="layout">
+<aside class="sidebar" id="side" aria-label="案例章节">
+<nav aria-label="章节目录">
+<a class="toc" href="#overview" aria-current="location">项目概览</a>
+<a class="toc" href="#entry">扫码开门</a>
+<a class="toc" href="#feedback">订单反馈</a>
+<a class="toc" href="#points">积分抵扣</a>
+<a class="toc" href="#coupons">18 元券包</a>
+<a class="toc" href="#new-user-coupons">30 元新人券</a>
+<a class="toc" href="#app-campaign">恒小花 App 活动</a>
+<a class="toc" href="#reward-coupons">24 元货柜券</a>
+<a class="toc" href="#gallery">界面图集</a>
+</nav>
+<a class="toc-home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>返回首页</a>
+</aside>
+<main>
+<section class="intro" aria-labelledby="title">
+<h1 id="title">恒生活小程序<span>.</span></h1>
+<p class="subtitle">智能货柜购物体验设计</p>
+<div class="tags"><span>智慧零售</span><span>微信 / 支付宝小程序</span><span>已上线</span></div>
+<div class="cover-wrap" aria-label="项目封面">
+<div class="cover" data-cover="0" role="group" aria-roledescription="轮播图" aria-label="项目场景">
+<div class="scene scene-0"><img class="photograph" src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/cover.webp" alt="恒生活扫码开门首页，展示于深灰色石台上的手机样机" width="4000" height="3000"></div>
+<div class="scene scene-1" hidden><div class="case-phone phone-rear"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/receive.webp" alt="" width="1125" height="2496"></div><div class="case-phone phone-front"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/points.webp" alt="积分使用记录界面" width="1125" height="2496"></div></div>
+<div class="scene scene-2" hidden><div class="case-phone phone-rear"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/special.webp" alt="" width="1125" height="3369"></div><div class="case-phone phone-front"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/list.webp" alt="促销商品列表界面" width="1125" height="2436"></div></div>
+<div class="cover-copy"><div class="cover-brand"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/brand.webp" alt="恒生活" width="101" height="101"></div><div class="cover-words" aria-live="polite"><h2 id="cover-name">扫码开门<span>随手购。</span></h2></div></div>
+<div class="cover-controls"><button id="cover-prev" class="circle" aria-label="上一张封面">←</button><span id="cover-count">01 / 03</span><button id="cover-next" class="circle" aria-label="下一张封面">→</button></div>
+</div>
+</div>
+</section>
+<section id="overview" class="chapter">
+<h2>项目概览</h2>
+<p class="lead">恒生活把手机上的购物服务延伸到线下智能货柜。用户在柜前<strong>扫码开门、选取商品</strong>，关门后系统自动结算，订单留在手机上，方便核对。</p>
+<p class="bodytext">我独立负责智能货柜小程序的 UI 设计与迭代。首页让用户边看商品边开门，订单页解释扣款和积分抵扣。遇到异常时，用户也能查到处理进度。领券活动则把柜前购物延伸到 App。</p>
+<dl class="project-facts">
+<div><dt>项目周期</dt><dd>2026 年 4 月至 5 月</dd></div>
+<div><dt>产品平台</dt><dd>微信、支付宝小程序</dd></div>
+<div><dt>设计师</dt><dd>宋冰艳 · 独立 UI 设计</dd></div>
+<div><dt>协作团队</dt><dd>产品、研发、测试、运营</dd></div>
+</dl>
+<p class="source-links"><a href="https://apps.apple.com/cn/app/%E6%81%92%E7%94%9F%E6%B4%BB/id1619082404" target="_blank" rel="noopener">恒生活产品介绍</a><span aria-hidden="true">·</span><a href="https://i.ifeng.com/c/8b3MqKfH9NG" target="_blank" rel="noopener">智能货柜报道</a></p>
+</section>
+<section id="entry" class="chapter">
+<h2>让「开门」始终容易找到</h2>
+<p class="lead">广告、促销和商品共用一屏。想直接取货的用户，需要<strong>一眼找到开门入口</strong>。</p>
+<div class="entry-detail"><div class="entry-visual"><button class="open-shot" type="button" data-shot="微信扫码开门" aria-haspopup="dialog" aria-label="放大查看微信扫码开门"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/scan_wx.webp" loading="lazy" alt="微信扫码开门完整界面，从货柜信息、商品列表到开门按钮和底部导航" width="1125" height="2451"></button></div><div class="detail-copy"><h3>把开门和商品浏览放在同一屏</h3><p>圆形按钮悬浮在商品网格上，拇指可以直接触达。按钮下方保留支付服务名称和开门条件，操作前就能看到。</p></div></div>
+</section>
+<section id="feedback" class="chapter">
+<h2>关门之后，订单走到哪一步？</h2>
+<p class="lead">关门后，用户需要知道<strong>这笔交易是否结束</strong>。没有取货时显示「无购物」，订单异常时给出单独的状态提示。</p>
+<div class="icons-strip" aria-label="六种状态图标">
+<figure><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/status_calc.webp" loading="lazy" alt="" width="192" height="192"><figcaption>进行中</figcaption></figure>
+<figure><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/status_done.webp" loading="lazy" alt="" width="192" height="192"><figcaption>完成</figcaption></figure>
+<figure><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/status_empty.webp" loading="lazy" alt="" width="192" height="192"><figcaption>无购物</figcaption></figure>
+<figure><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/status_order.webp" loading="lazy" alt="" width="192" height="192"><figcaption>订单</figcaption></figure>
+<figure><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/status_warn.webp" loading="lazy" alt="" width="192" height="192"><figcaption>异常</figcaption></figure>
+<figure><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/status_fail.webp" loading="lazy" alt="" width="192" height="192"><figcaption>失败</figcaption></figure>
+</div>
+<div class="state-panel"><div class="state-heading"><div class="switches" id="states" aria-label="切换订单状态"><button data-state="done" aria-pressed="true">已完成</button><button data-state="empty" aria-pressed="false">无购物</button><button data-state="review" aria-pressed="false">审核中</button></div></div>
+<div class="state-preview"><img id="state-image" src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/state-done.webp" loading="lazy" alt="已完成状态的原稿局部" width="1125" height="660"></div><p class="state-note" id="state-note" aria-live="polite">勾选图标配合「已完成」和购物结束提示，明确这笔交易已经结束。</p></div>
+</section>
+<section id="points" class="chapter">
+<h2>让积分可以算，也可以查</h2>
+<p class="lead">付款时先看<strong>抵扣后应付金额</strong>。回头查账时，可以按商户核对积分来自哪里、花在哪笔购物上。</p>
+<div class="activity-strip points-strip">
+<figure class="product-shot">
+<figcaption><h3>确认订单</h3><p>商品金额、积分抵扣与实际应付放在一起，付款前就能核对。</p></figcaption>
+<button class="open-shot" type="button" data-shot="确认订单" aria-haspopup="dialog" aria-label="放大查看确认订单"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/pay.webp" width="1125" height="3243" loading="lazy" decoding="async" alt="确认订单完整设计稿"></button>
+</figure>
+<figure class="product-shot">
+<figcaption><h3>领取记录</h3><p>按商户查看余额和发放记录，每笔入账以正数标出。</p></figcaption>
+<button class="open-shot" type="button" data-shot="领取记录" aria-haspopup="dialog" aria-label="放大查看领取记录"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/receive.webp" width="1125" height="2496" loading="lazy" decoding="async" alt="领取记录完整设计稿"></button>
+</figure>
+<figure class="product-shot">
+<figcaption><h3>使用记录</h3><p>按时间核对抵扣记录，查看使用积分的商户和扣减数量。</p></figcaption>
+<button class="open-shot" type="button" data-shot="使用记录" aria-haspopup="dialog" aria-label="放大查看使用记录"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/points.webp" width="1125" height="2496" loading="lazy" decoding="async" alt="使用记录完整设计稿"></button>
+</figure>
+</div>
+</section>
+<section id="coupons" class="chapter campaign"><h2>18 元券包，从领取到使用</h2><p class="lead">小程序把<strong>领券与直接购物</strong>两个选择放在货柜首页。用户可先看券包明细，再按页面提示注册领取，或打开恒生活 App 用券。</p><div class="activity-strip"><figure class="product-shot"><figcaption><h3>限时券包弹窗</h3><p>小老虎形象配合倒计时，突出 18 元新人券包。弹窗下方可以直接进入购物。</p></figcaption><button class="open-shot" type="button" data-shot="限时券包弹窗" aria-haspopup="dialog" aria-label="放大查看限时券包弹窗"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/coupon_popup.webp" alt="限时券包弹窗完整设计稿" width="1125" height="2439" loading="lazy" decoding="async"></button></figure><figure class="product-shot"><figcaption><h3>券包领取页</h3><p>券面列出面额和使用门槛，下方同时提供「立即领取」和「打开恒生活」。</p></figcaption><button class="open-shot" type="button" data-shot="券包领取页" aria-haspopup="dialog" aria-label="放大查看券包领取页"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/voucher.webp" alt="券包领取页完整设计稿" width="1125" height="3642" loading="lazy" decoding="async"></button></figure><figure class="product-shot"><figcaption><h3>注册页面</h3><p>填写手机号和验证码前，就能看到券包的组成。使用规则和领取按钮接在表单下方。</p></figcaption><button class="open-shot" type="button" data-shot="注册页面" aria-haspopup="dialog" aria-label="放大查看注册页面"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/coupon_register.webp" alt="注册页面完整设计稿" width="1125" height="4185" loading="lazy" decoding="async"></button></figure></div></section>
+<section id="new-user-coupons" class="chapter campaign"><h2>30 元新人券</h2><p class="lead">用<strong>同一张 30 元券包</strong>串起小程序和 H5。用户在货柜首页发现活动，到注册页确认券包内容，领过券后再次进入还能查看明细。</p><div class="activity-strip"><figure class="product-shot"><figcaption><h3>货柜首页弹窗</h3><p>突出新人券金额，同时给出直接购物的入口。</p></figcaption><button class="open-shot" type="button" data-shot="货柜首页弹窗" aria-haspopup="dialog" aria-label="放大查看货柜首页弹窗"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/new30_entry.webp" alt="货柜首页弹窗完整设计稿" width="1125" height="2439" loading="lazy" decoding="async"></button></figure><figure class="product-shot"><figcaption><h3>H5 注册领取</h3><p>表单上方列出 2 张 5 元券、4 张 3 元券和 4 张 2 元券。</p></figcaption><button class="open-shot" type="button" data-shot="H5 注册领取" aria-haspopup="dialog" aria-label="放大查看H5 注册领取"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/new30_signup.webp" alt="H5 注册领取完整设计稿" width="1125" height="3711" loading="lazy" decoding="async"></button></figure><figure class="product-shot"><figcaption><h3>再次进入活动</h3><p>券面逐张展示使用门槛，并提供打开 App 的入口。</p></figcaption><button class="open-shot" type="button" data-shot="再次进入活动" aria-haspopup="dialog" aria-label="放大查看再次进入活动"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/new30_return.webp" alt="再次进入活动完整设计稿" width="1125" height="3138" loading="lazy" decoding="async"></button></figure></div><div class="marquee campaign-marquee">
+<div class="marquee-heading"><h3 id="new-user-variants-label">新人券活动界面</h3><button class="motion-toggle" type="button" aria-controls="new-user-variants-window" aria-label="暂停自动滚动" title="暂停自动滚动" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="pause-icon" fill="currentColor" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/><path class="play-icon" fill="currentColor" d="m7 4 13 8-13 8z"/></svg></button></div>
+<div class="marquee-window" id="new-user-variants-window" tabindex="0" role="region" aria-labelledby="new-user-variants-label"><div class="marquee-track"><div class="marquee-row">
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="小程序领券页" aria-haspopup="dialog" aria-label="放大查看小程序领券页"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/new30_claim.webp" alt="小程序领券页完整设计稿" width="1125" height="3075" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">小程序领券页</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="验证码已发送" aria-haspopup="dialog" aria-label="放大查看验证码已发送"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/new30_code.webp" alt="验证码已发送完整设计稿" width="1125" height="3711" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">验证码已发送</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="App 下载指引" aria-haspopup="dialog" aria-label="放大查看App 下载指引"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/new30_download.webp" alt="App 下载指引完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">App 下载指引</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="注册协议确认" aria-haspopup="dialog" aria-label="放大查看注册协议确认"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/new30_consent.webp" alt="注册协议确认完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">注册协议确认</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="老用户提示" aria-haspopup="dialog" aria-label="放大查看老用户提示"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/new30_existing.webp" alt="老用户提示完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">老用户提示</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="下载链接已复制" aria-haspopup="dialog" aria-label="放大查看下载链接已复制"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/new30_link.webp" alt="下载链接已复制完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">下载链接已复制</figcaption></figure>
+</div></div></div>
+</div></section>
+<section id="app-campaign" class="chapter campaign"><h2>恒小花 App 活动</h2><p class="lead">这套蓝绿色视觉把<strong>领券、下载和扫码用券</strong>接成一条路径。货柜页负责引导领取，券包页解释优惠，下载页说明如何继续购物。</p><div class="activity-strip"><figure class="product-shot"><figcaption><h3>货柜活动入口</h3><p>在扫码开门页展示专享 18 元券包。</p></figcaption><button class="open-shot" type="button" data-shot="货柜活动入口" aria-haspopup="dialog" aria-label="放大查看货柜活动入口"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/app18_entry.webp" alt="货柜活动入口完整设计稿" width="1125" height="2439" loading="lazy" decoding="async"></button></figure><figure class="product-shot"><figcaption><h3>领取与券包明细</h3><p>用票券分组呈现面额，领取入口紧接在明细下方。</p></figcaption><button class="open-shot" type="button" data-shot="领取与券包明细" aria-haspopup="dialog" aria-label="放大查看领取与券包明细"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/app18_claim.webp" alt="领取与券包明细完整设计稿" width="1125" height="3231" loading="lazy" decoding="async"></button></figure><figure class="product-shot"><figcaption><h3>App 下载指引</h3><p>用 App 首页示意图指出扫码入口，底部提供下载按钮。</p></figcaption><button class="open-shot" type="button" data-shot="App 下载指引" aria-haspopup="dialog" aria-label="放大查看App 下载指引"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/app18_download.webp" alt="App 下载指引完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></figure></div><div class="marquee campaign-marquee">
+<div class="marquee-heading"><h3 id="app-variants-label">恒小花活动界面</h3><button class="motion-toggle" type="button" aria-controls="app-variants-window" aria-label="暂停自动滚动" title="暂停自动滚动" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="pause-icon" fill="currentColor" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/><path class="play-icon" fill="currentColor" d="m7 4 13 8-13 8z"/></svg></button></div>
+<div class="marquee-window" id="app-variants-window" tabindex="0" role="region" aria-labelledby="app-variants-label"><div class="marquee-track"><div class="marquee-row">
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="领取后再次进入" aria-haspopup="dialog" aria-label="放大查看领取后再次进入"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/app18_return.webp" alt="领取后再次进入完整设计稿" width="1125" height="3642" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">领取后再次进入</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="注册表单" aria-haspopup="dialog" aria-label="放大查看注册表单"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/app18_signup.webp" alt="注册表单完整设计稿" width="1125" height="3846" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">注册表单</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="已填写验证码" aria-haspopup="dialog" aria-label="放大查看已填写验证码"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/app18_code.webp" alt="已填写验证码完整设计稿" width="1125" height="3825" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">已填写验证码</figcaption></figure>
+</div></div></div>
+</div></section>
+<section id="reward-coupons" class="chapter campaign"><h2>24 元货柜券回馈用户</h2>
+<p class="lead">活动长图用<strong>扫码注册、下载 App、登录领券</strong>三个步骤说明领取方式。券面把今天能用和后续生效的优惠分开，用户可以先看清规则，再决定是否参加。</p>
+<div class="reward-layout"><figure class="product-shot"><figcaption><h3>活动长图</h3><p>从券包介绍、领券步骤到扫码使用，完整展示活动指引。</p></figcaption><button class="open-shot" type="button" data-shot="活动长图" aria-haspopup="dialog" aria-label="放大查看活动长图"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/reward24_poster.webp" alt="活动长图完整设计稿" width="1125" height="6492" loading="lazy" decoding="async"></button></figure><div class="reward-steps"><figure class="product-shot"><figcaption><h3>H5 注册领取</h3><p>输入手机号并验证，页面下方保留使用规则。</p></figcaption><button class="open-shot" type="button" data-shot="H5 注册领取" aria-haspopup="dialog" aria-label="放大查看H5 注册领取"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/reward24_signup.webp" alt="H5 注册领取完整设计稿" width="1125" height="4086" loading="lazy" decoding="async"></button></figure><figure class="product-shot"><figcaption><h3>小程序领取结果</h3><p>展示已获得的优惠与使用教程，自然衔接 App 购物。</p></figcaption><button class="open-shot" type="button" data-shot="小程序领取结果" aria-haspopup="dialog" aria-label="放大查看小程序领取结果"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/reward24_mini.webp" alt="小程序领取结果完整设计稿" width="1125" height="2607" loading="lazy" decoding="async"></button></figure></div></div><div class="marquee campaign-marquee">
+<div class="marquee-heading"><h3 id="reward-variants-label">货柜券活动界面</h3><button class="motion-toggle" type="button" aria-controls="reward-variants-window" aria-label="暂停自动滚动" title="暂停自动滚动" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="pause-icon" fill="currentColor" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/><path class="play-icon" fill="currentColor" d="m7 4 13 8-13 8z"/></svg></button></div>
+<div class="marquee-window" id="reward-variants-window" tabindex="0" role="region" aria-labelledby="reward-variants-label"><div class="marquee-track"><div class="marquee-row">
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="H5 验证码已填写" aria-haspopup="dialog" aria-label="放大查看H5 验证码已填写"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/reward24_code.webp" alt="H5 验证码已填写完整设计稿" width="1125" height="4086" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">H5 验证码已填写</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="下载 App" aria-haspopup="dialog" aria-label="放大查看下载 App"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/reward24_download.webp" alt="下载 App完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">下载 App</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="H5 领取结果" aria-haspopup="dialog" aria-label="放大查看H5 领取结果"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/reward24_success.webp" alt="H5 领取结果完整设计稿" width="1125" height="2676" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">H5 领取结果</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="老用户提示" aria-haspopup="dialog" aria-label="放大查看老用户提示"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/reward24_dialog.webp" alt="老用户提示完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">老用户提示</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="下载链接已复制" aria-haspopup="dialog" aria-label="放大查看下载链接已复制"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/reward24_link.webp" alt="下载链接已复制完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">下载链接已复制</figcaption></figure>
+</div></div></div>
+</div></section>
+<section id="gallery" class="chapter gallery">
+<div class="marquee gallery-marquee">
+<div class="marquee-heading"><h2 id="screens-label">界面图集</h2><button class="motion-toggle" type="button" aria-controls="screens-window" aria-label="暂停自动滚动" title="暂停自动滚动" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="pause-icon" fill="currentColor" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/><path class="play-icon" fill="currentColor" d="m7 4 13 8-13 8z"/></svg></button></div>
+<div class="marquee-window" id="screens-window" tabindex="0" role="region" aria-labelledby="screens-label"><div class="marquee-track"><div class="marquee-row" id="gallery-grid">
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="扫码开门 · 促销入口" aria-haspopup="dialog" aria-label="放大查看扫码开门 · 促销入口"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/scan.webp" alt="扫码开门 · 促销入口完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">扫码开门 · 促销入口</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="促销商品列表" aria-haspopup="dialog" aria-label="放大查看促销商品列表"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/list.webp" alt="促销商品列表完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">促销商品列表</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="确认订单" aria-haspopup="dialog" aria-label="放大查看确认订单"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/pay.webp" alt="确认订单完整设计稿" width="1125" height="3243" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">确认订单</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="扫码开门 · 微信" aria-haspopup="dialog" aria-label="放大查看扫码开门 · 微信"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/scan_wx.webp" alt="扫码开门 · 微信完整设计稿" width="1125" height="2451" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">扫码开门 · 微信</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="扫码开门 · 支付宝" aria-haspopup="dialog" aria-label="放大查看扫码开门 · 支付宝"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/scan_ali.webp" alt="扫码开门 · 支付宝完整设计稿" width="1125" height="2439" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">扫码开门 · 支付宝</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="格子柜商品列表" aria-haspopup="dialog" aria-label="放大查看格子柜商品列表"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/special.webp" alt="格子柜商品列表完整设计稿" width="1125" height="3369" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">格子柜商品列表</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="积分余额 · 领取记录" aria-haspopup="dialog" aria-label="放大查看积分余额 · 领取记录"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/receive.webp" alt="积分余额 · 领取记录完整设计稿" width="1125" height="2496" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">积分余额 · 领取记录</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="积分余额 · 使用记录" aria-haspopup="dialog" aria-label="放大查看积分余额 · 使用记录"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/points.webp" alt="积分余额 · 使用记录完整设计稿" width="1125" height="2496" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">积分余额 · 使用记录</figcaption></figure>
+<figure class="screen-tile"><div class="tile-window"><button class="open-shot" type="button" data-shot="我的 · 服务入口" aria-haspopup="dialog" aria-label="放大查看我的 · 服务入口"><img src="https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/account.webp" alt="我的 · 服务入口完整设计稿" width="1125" height="2436" loading="lazy" decoding="async"></button></div><figcaption class="tile-caption">我的 · 服务入口</figcaption></figure>
+</div></div></div>
+</div>
+</section>
+<footer><div><div class="signature">宋冰艳<span>.</span></div><p>UI/UX 设计作品集</p></div><a href="#top">返回顶部 <span>↑</span></a></footer>
+</main></div>
+<dialog id="shot-viewer" aria-labelledby="shot-title">
+  <header class="viewer-toolbar">
+    <h2 id="shot-title"></h2>
+    <div class="viewer-controls">
+      <button type="button" id="shot-prev" aria-label="上一张界面">←</button>
+      <span id="shot-count"></span>
+      <button type="button" id="shot-next" aria-label="下一张界面">→</button>
+      <button type="button" id="shot-close" aria-label="关闭原图" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="viewer-scroll" tabindex="0" aria-label="查看完整设计稿">
+    <img id="viewer-image" alt="">
+  </div>
+</dialog>
+<script>
+'use strict';
+const one = (query) => document.querySelector(query);
+const all = (query) => [...document.querySelectorAll(query)];
+const covers = [
+  {first:'扫码开门',second:'随手购。'},
+  {first:'每笔积分',second:'有迹可查。'},
+  {first:'打开货柜前',second:'先看商品。'}
+];
+let coverIndex = 0;
+function setCover(index) {
+  coverIndex = (index + covers.length) % covers.length;
+  const cover = covers[coverIndex];
+  one('.cover').dataset.cover = coverIndex;
+  all('.scene').forEach((scene,i) => {scene.hidden = i !== coverIndex;});
+  const second = document.createElement('span');
+  second.textContent = cover.second;
+  one('#cover-name').replaceChildren(cover.first,second);
+  one('#cover-count').textContent = '0' + (coverIndex + 1) + ' / 03';
+}
+one('#cover-prev').addEventListener('click', () => setCover(coverIndex-1));
+one('#cover-next').addEventListener('click', () => setCover(coverIndex+1));
+const states = {
+  done:['已完成','勾选图标配合「已完成」和购物结束提示，明确这笔交易已经结束。'],
+  empty:['无购物','空购物篮配合「无购物」，单独表达开门后没有取走商品这一结果。'],
+  review:['审核中','从提交申请到处理完成，四个步骤展示售后进度，当前步骤用橙色突出。']
+};
+all('[data-state]').forEach(btn => btn.addEventListener('click', () => {
+  const key = btn.dataset.state;
+  all('[data-state]').forEach(b => b.setAttribute('aria-pressed',String(b===btn)));
+  const img = one('#state-image');
+  img.src = 'https://bingyansong60-cmyk.github.io/songbingyan-portfolio/cases/cabinet/assets/state-' + key + '.webp';
+  img.alt = states[key][0] + '状态的原稿局部';
+  one('#state-note').textContent = states[key][1];
+}));
+const mobileMenu = one('#mobile-toggle');
+function toggleMenu(on) {
+  one('#side').classList.toggle('open',on);
+  mobileMenu.setAttribute('aria-expanded',String(on));
+  if(on) scheduleChapter();
+}
+mobileMenu.addEventListener('click',() => toggleMenu(mobileMenu.getAttribute('aria-expanded')!=='true'));
+all('#side a').forEach(link => link.addEventListener('click',() => toggleMenu(false)));
+document.addEventListener('click',event => {
+  if(!event.target.closest('#side, #mobile-toggle')) toggleMenu(false);
+});
+document.addEventListener('keydown',event => {
+  if(event.key==='Escape' && mobileMenu.getAttribute('aria-expanded')==='true'){toggleMenu(false);mobileMenu.focus();}
+});
+const chapters = all('.chapter'), links = all('.toc');
+let queued = false;
+function updateChapter() {
+  queued = false;
+  const line = window.innerHeight*.26;
+  let active = chapters[0].id;
+  for(const section of chapters) {
+    if(section.getBoundingClientRect().top <= line) active = section.id;
+  }
+  links.forEach(link => {
+    const on = link.hash === '#' + active;
+    if(on){
+      link.setAttribute('aria-current','location');
+      const nav = link.parentElement;
+      nav.style.setProperty('--active-y',link.offsetTop + 'px');
+      nav.style.setProperty('--active-height',link.offsetHeight + 'px');
+    } else link.removeAttribute('aria-current');
+  });
+}
+function scheduleChapter() {
+  if(!queued){queued = true;requestAnimationFrame(updateChapter);}
+}
+window.addEventListener('scroll',scheduleChapter,{passive:true});
+window.addEventListener('resize',scheduleChapter);
+updateChapter();
+
+function setupMarquee(marquee) {
+  const viewport = marquee.querySelector('.marquee-window');
+  const row = marquee.querySelector('.marquee-row');
+  const track = row.parentElement;
+  const button = marquee.querySelector('.motion-toggle');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hover = matchMedia('(hover: hover)');
+  let paused = motion.matches;
+  let visible = false;
+  let hovering = false;
+  let touching = false;
+  let keyboardFocus = false;
+  let frame = 0;
+  let previous = 0;
+  let fraction = 0;
+  let rowWidth = 0;
+
+  function resize() {
+    rowWidth = row.getBoundingClientRect().width;
+    if (!rowWidth) return;
+    const groups = 1 + Math.ceil(viewport.clientWidth / rowWidth);
+    while (track.children.length < groups) {
+      const copy = row.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('button').forEach(button => { button.tabIndex = -1; });
+      track.append(copy);
+    }
+    while (track.children.length > groups) track.lastElementChild.remove();
+  }
+
+  function advance(now) {
+    if (previous && rowWidth) {
+      fraction += Math.min(now - previous, 80) * 0.032;
+      const distance = Math.floor(fraction);
+      if (distance) {
+        fraction -= distance;
+        viewport.scrollLeft = (viewport.scrollLeft + distance) % rowWidth;
+      }
+    }
+    previous = now;
+    frame = requestAnimationFrame(advance);
+  }
+
+  function update() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    previous = 0;
+    const action = paused ? '播放自动滚动' : '暂停自动滚动';
+    button.dataset.paused = String(paused);
+    button.setAttribute('aria-label', action);
+    button.title = action;
+    if (visible && !paused && !hovering && !touching && !keyboardFocus && !document.hidden && !viewer.open) {
+      frame = requestAnimationFrame(advance);
+    }
+  }
+
+  button.hidden = false;
+  button.addEventListener('click', () => { paused = !paused; update(); });
+  motion.addEventListener('change', () => { paused = motion.matches; update(); });
+  viewport.addEventListener('pointerenter', event => { hovering = hover.matches && event.pointerType === 'mouse'; update(); });
+  viewport.addEventListener('pointerleave', () => { hovering = false; update(); });
+  viewport.addEventListener('touchstart', () => { touching = true; update(); }, {passive: true});
+  for (const event of ['touchend', 'touchcancel']) {
+    viewport.addEventListener(event, () => { touching = false; update(); }, {passive: true});
+  }
+  viewport.addEventListener('focusin', event => {
+    keyboardFocus = event.target.matches(':focus-visible');
+    update();
+  });
+  viewport.addEventListener('focusout', event => {
+    if (!viewport.contains(event.relatedTarget)) { keyboardFocus = false; update(); }
+  });
+  viewer.addEventListener('toggle', update);
+  document.addEventListener('visibilitychange', update);
+  new ResizeObserver(resize).observe(viewport);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(viewport);
+  resize();
+  update();
+}
+
+const viewer = one('#shot-viewer');
+const viewerScroll = viewer.querySelector('.viewer-scroll');
+const fullImage = one('#viewer-image');
+const previousShot = one('#shot-prev');
+const nextShot = one('#shot-next');
+const shotCount = one('#shot-count');
+let shots = [];
+let shotIndex = 0;
+let opener;
+
+function showShot(index) {
+  shotIndex = (index + shots.length) % shots.length;
+  const shot = shots[shotIndex];
+  const image = shot.querySelector('img');
+  fullImage.width = Number(image.getAttribute('width'));
+  fullImage.height = Number(image.getAttribute('height'));
+  fullImage.src = image.currentSrc || image.src;
+  fullImage.alt = image.alt;
+  one('#shot-title').textContent = shot.dataset.shot;
+  shotCount.textContent = (shotIndex + 1) + ' / ' + shots.length;
+  for (const control of [previousShot, nextShot, shotCount]) control.hidden = shots.length < 2;
+  viewerScroll.scrollTop = 0;
+}
+
+document.addEventListener('click', event => {
+  const selected = event.target.closest('[data-shot]');
+  if (!selected) return;
+  const group = selected.closest('.marquee, .activity-strip, .reward-layout, .entry-detail');
+  const originals = group.querySelector('.marquee-row') || group;
+  shots = [...originals.querySelectorAll('[data-shot]')];
+  const index = shots.findIndex(shot => shot.querySelector('img').src === selected.querySelector('img').src);
+  if (index < 0) return;
+  opener = selected;
+  showShot(index);
+  viewer.showModal();
+});
+
+previousShot.addEventListener('click', () => showShot(shotIndex - 1));
+nextShot.addEventListener('click', () => showShot(shotIndex + 1));
+one('#shot-close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showShot(shotIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+viewer.addEventListener('click', event => {
+  if (event.target !== viewer) return;
+  const rect = viewer.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+});
+viewer.addEventListener('close', () => {
+  opener?.focus({preventScroll: true});
+  fullImage.removeAttribute('src');
+});
+
+all('.marquee').forEach(setupMarquee);
+
+</script>
+</body></html>

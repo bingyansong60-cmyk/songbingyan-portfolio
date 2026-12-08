@@ -77,72 +77,43 @@ html.custom-pointer:has(dialog[open]) .design-cursor,body.custom-pointer:has(dia
 .custom-pointer:has(.toolkit-inline:hover) .design-cursor{opacity:0!important}
 portfolio-footer .folio-social a[aria-label="小红书"] {padding:4px 10px}
 portfolio-footer .folio-social a[aria-label="小红书"] img {width:34px;height:34px}
+html.gallery-open,html.gallery-open body{overflow:hidden;overscroll-behavior:none}
+dialog.play-sheet {
+  position:fixed;inset:0;margin:0;box-sizing:border-box;max-width:none;max-height:none;
+  width:100%;height:100%;height:100dvh;border:0;padding:0;color:#fafafa;background:#0b0b0d;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.play-sheet[open]{animation:gallery-reveal .4s cubic-bezier(.22,1,.36,1)}
+.play-sheet::backdrop{background:#0b0b0d}
+.wave-gallery{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.wave-heading,.wave-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,3vw,44px)}
+.wave-heading{padding-top:max(16px,env(safe-area-inset-top))}
+.wave-heading h2{margin:0;color:#fff;line-height:1.2;font-family:inherit;font-size:clamp(19px,2vw,30px);font-weight:500;letter-spacing:-.03em}
+.wave-heading h2 span{color:#9a999e;font-variant-numeric:tabular-nums}
+.wave-heading form{margin:0}
+.wave-heading button{border:1px solid #424248;background:#151517;border-radius:32px;color:#fafafa;padding:8px 14px;min-height:38px;font:inherit;font-size:13px;cursor:pointer}
+.wave-heading button:hover{background:#2c2b2f}
+.wave-heading button:focus-visible,.wave-tile:focus-visible{outline:2px solid white;outline-offset:3px}
+.wave-stage{position:relative;min-height:0;overflow:hidden;isolation:isolate;touch-action:none;user-select:none}
+.wave-cards{position:absolute;inset:0}
+.wave-tile{position:absolute;left:50%;top:50%;width:var(--tile-width,160px);display:block;color:white;text-decoration:none;will-change:transform;-webkit-user-drag:none}
+.wave-cover{position:relative;display:block;width:100%;aspect-ratio:var(--featured-cover-ratio);overflow:hidden;background:#29292e;box-shadow:-2px 3px 8px #0005}
+.wave-cover img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.wave-tile:is(:hover,:focus-visible) .wave-cover{outline:1px solid #fff8}
+.wave-footer{min-height:40px;box-sizing:content-box;padding-bottom:max(12px,env(safe-area-inset-bottom));color:#a1a1a9;font-size:13px}
+.wave-selected{margin:0;max-width:54%;color:#ebebef;font-size:clamp(13px,1.25vw,18px)}
+.wave-guide{margin-left:auto}
+@keyframes gallery-reveal{from{clip-path:circle(0 at 100% 100%)}to{clip-path:circle(145vmax at 100% 100%)}}
 @media(max-width:640px){
   portfolio-footer .folio-rule{display:none}portfolio-footer .folio-social{gap:5px}
+  .wave-heading,.wave-footer{gap:8px;padding-inline:14px}
+  .wave-heading button{min-height:44px;padding:7px 11px}
+  .wave-footer{display:grid;gap:3px;font-size:11px}.wave-guide{margin-left:0}.wave-selected{max-width:100%}
 }
+@media(prefers-reduced-motion:reduce){.play-sheet[open]{animation:none;transition:none}}
+@media print{.play-sheet{display:none}}
 
 @media (max-width:360px) {
   portfolio-footer .folio-social {display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:8px}
   portfolio-footer .folio-email {grid-column:1/-1;justify-self:center}
-}
-
-/* Project detail header, Figma 290:74117. */
-html:is(.portfolio-case-document,:has(.detail-shell-page)) body header.detail-shell-header {
- position:fixed;inset:0 0 auto;z-index:1000;width:100%;max-width:none;height:56px;min-height:56px;
- margin:0;padding:0 clamp(16px,4.1667vw,80px);box-sizing:border-box;display:grid;
- grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:8px;
- background:rgba(250,250,250,.8);backdrop-filter:blur(14px);border:0;border-radius:0;box-shadow:none;
- font:400 14px/20px "PingFang SC","Microsoft YaHei",sans-serif;color:#191919;
-}
-html body #app:has(> .portfolio-case)>header.detail-shell-header{position:relative;inset:auto}
-html body header.detail-shell-header .detail-shell-back{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;color:inherit;text-decoration:none;font:inherit}
-html body header.detail-shell-header .detail-shell-back svg{width:20px;height:20px}
-html body header.detail-shell-header .portfolio-detail-title{grid-column:2;grid-row:1;justify-self:center;text-align:center;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;color:inherit;font:inherit}
-html body header.detail-shell-header :is(.detail-shell-trial,.case-reading-progress){display:none}
-
-.detail-shell-header .project-actions{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:8px}
-.detail-shell-header .project-actions a{display:inline-flex;align-items:center;justify-content:center;height:36px;box-sizing:border-box;padding:0 14px;border:1px solid #dedede;border-radius:999px;background:white;color:#191919;text-decoration:none;white-space:nowrap;font:500 14px/1.2 "PingFang SC",sans-serif}
-.detail-shell-header .project-actions a:hover{background:#f2f3f5}
-.detail-shell-header .project-actions a:focus-visible{outline:2px solid #1783ff;outline-offset:2px}
-.detail-shell-header .project-actions .project-store-icon{width:36px;padding:0}
-.project-store-icon svg{width:20px;height:20px}
-@media(max-width:600px){html body header.detail-shell-header:has(.project-actions){--action-space:84px;grid-template-columns:var(--action-space) minmax(0,1fr) var(--action-space);gap:6px}html body header.detail-shell-header:has(.project-actions a + a){--action-space:112px}html body header.detail-shell-header .portfolio-detail-title{max-width:100%}.detail-shell-header .project-actions{gap:5px}.detail-shell-header .project-actions a{font-size:12px;padding-inline:10px}}
-
-/* Case chapter navigation follows the charging case. */
-.portfolio-case-document .reading .rail nav{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:20px;margin:0;padding:0 0 0 24px;border:0}
-.portfolio-case-document .reading .rail nav::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;border-radius:2px;background:#e4e3df}
-.portfolio-case-document .reading .rail a{position:relative;display:inline-flex;align-items:center;padding:0;border:0;color:#757575;font:400 14px/1.2 "PingFang SC",sans-serif;white-space:nowrap;background:none}
-.portfolio-case-document .reading .rail nav a::before{content:none}
-.portfolio-case-document .reading .rail nav a.active{font-weight:500;color:#171717}
-.portfolio-case-document .reading .rail nav a.active::after{content:"";position:absolute;inset:0 auto 0 -24px;width:2px;background:#171717;border-radius:2px}
-@media(min-width:1024px){
-  html.portfolio-case-document :is(.reading .rail,.case-toc,.layout>.sidebar){position:sticky;top:120px;align-self:start;margin-top:0}
-  html.portfolio-case-document .case-layout:has(.case-toc){display:grid;grid-template-columns:150px minmax(0,1fr)}
-  html.portfolio-case-document .case-layout>.case-toc{display:block}
-}
-@media(max-width:1023px){
-  html.portfolio-case-document :is(.case-layout:has(.case-toc),.layout:has(>.sidebar),.reading:has(.rail)){display:block}
-  html.portfolio-case-document :is(.case-layout>.case-toc,.layout>.sidebar,.reading .rail){position:sticky;inset:56px auto auto;z-index:8;display:block;width:100%;max-width:100%;height:auto;margin:0;padding:0;background:#fffffff2;border:0;border-bottom:1px solid #e4e3df;border-radius:0;box-shadow:none;backdrop-filter:blur(12px)}
-  html.portfolio-case-document :is(#caseNav,.layout>.sidebar,.reading .rail){display:flex;align-items:center;gap:10px}
-  html.portfolio-case-document :is(.case-toc,.layout>.sidebar,.reading .rail) nav{display:flex;min-width:0;flex:1;flex-direction:row;align-items:center;gap:18px;padding:0 8px;overflow-x:auto;scrollbar-width:none}
-  html.portfolio-case-document :is(.case-toc,.layout>.sidebar,.reading .rail) nav a{padding:14px 0}
-  html.portfolio-case-document :is(.case-toc,.layout>.sidebar,.reading .rail) nav a:is([aria-current],.active){box-shadow:inset 0 -2px #171717}
-  html.portfolio-case-document :is(.case-toc,.layout>.sidebar,.reading .rail) nav::before,html.portfolio-case-document :is(.case-toc,.layout>.sidebar,.reading .rail) nav::after,html.portfolio-case-document .reading .rail nav a.active::after{display:none}
-  html.portfolio-case-document :is(.case-toc,.layout>.sidebar,.reading .rail) .toc-home{margin:0;padding:10px 6px;font-size:0}
-  html.portfolio-case-document body:has(.layout>.sidebar) header.mobile{display:none}
-  html.portfolio-case-document .reading>.chapter{width:92%;margin-inline:auto}
-  html.portfolio-case-document:has(.case-toc,.layout>.sidebar,.reading .rail){scroll-padding-top:110px}
-}
-.portfolio-case-document nav.contents{position:sticky;align-self:start;top:120px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:0 0 0 24px;border:0;background:transparent;box-shadow:none}
-.portfolio-case-document nav.contents>p{display:none}
-.portfolio-case-document nav.contents::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:#e4e3df}
-.portfolio-case-document nav.contents>a{position:relative;display:inline-flex;align-items:center;margin:0;padding:0;border:0;background:none;color:#757575;font:400 14px/1.2 "PingFang SC",sans-serif;white-space:nowrap}
-.portfolio-case-document nav.contents>a[aria-current]{font-weight:500;color:#171717}
-.portfolio-case-document nav.contents>a[aria-current]::after{content:"";position:absolute;inset:0 auto 0 -24px;width:2px;background:#171717}
-@media(max-width:1023px){
-.portfolio-case-document :is(div,main,section):has(>nav.contents){display:block}
-.portfolio-case-document nav.contents{top:56px;z-index:8;flex-direction:row;gap:18px;overflow-x:auto;scrollbar-width:none;padding:0 8px;background:#fffffff2}
-.portfolio-case-document nav.contents>a{padding:14px 0}
-.portfolio-case-document nav.contents::before,.portfolio-case-document nav.contents>a[aria-current]::after{display:none}
-.portfolio-case-document nav.contents>a[aria-current]{box-shadow:inset 0 -2px #171717}
 }

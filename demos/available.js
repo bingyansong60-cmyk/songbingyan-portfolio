@@ -1,34 +1,4 @@
 window.portfolioDemoFiles = {
-  "arcade": {
-    "name": "小橙游艺",
-    "screen": "arcade/screen.html",
-    "entry": "arcade/",
-    "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/arcade/"
-  },
-  "auto": {
-    "name": "车商城",
-    "screen": "hengshenghuo/channels/car.html",
-    "entry": "auto/",
-    "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/auto/"
-  },
-  "installment": {
-    "name": "分期商城",
-    "screen": "hengshenghuo/channels/installment.html",
-    "entry": "installment/",
-    "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/installment/"
-  },
-  "drama": {
-    "name": "短剧",
-    "screen": "mini-loading.html",
-    "entry": "drama/",
-    "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/drama/"
-  },
-  "book": {
-    "name": "小说",
-    "screen": "mini-loading.html",
-    "entry": "book/",
-    "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/book/"
-  },
   "charging": {
     "name": "劲来电",
     "url": "https://bingyansong60-cmyk.github.io/songbingyan-portfolio/demos/charging/"

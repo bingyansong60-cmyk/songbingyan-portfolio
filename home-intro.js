@@ -38,7 +38,7 @@ const interviewIntents = [
   ['Q003', /(?:完成|接到|拿到|接手|处理|对接|做).*(?:一项|一个|新的?)需求|(?:你的|平时的)?设计流程|从需求到交付/],
   ['Q006', /演示|在线体验|可交互的原型|试用版|demo/],
   ['Q018', /简历|履历|^cv$|resume/], ['Q043', /薪资|薪水|到岗|薪酬/],
-  ['Q019', /邮箱|邮件地址|微信号|^微信$|加.{0,3}微信|联系方式|怎么联系|约面试|约个面试/],
+  ['Q019', /邮箱|联系方式|怎么联系|约面试|约个面试/],
   ['Q044', /(?:多端|跨端).*(?:项目|经验|案例)|(?:项目|经验).*(?:多端|跨端)/],
   ['Q002', /全部项目|所有项目|负责哪些设计|(?:项目|作品).*(?:职责范围|职责分工)/],
   ['Q007', /怎么用ai|如何用ai|使用ai|用ai做|ai做的|ai工作流|codex|chatgpt/],
@@ -101,9 +101,8 @@ function mountHomeIntro(frame, featured) {
             <div class="intro-shortcuts" aria-label="快捷入口">
               <div class="intro-shortcut-row" data-interview-topics aria-label="推荐提问"></div>
               <div class="intro-shortcut-row">
-                <a href="#projects">精选作品 <span>↗</span></a>
                 <a href="#contact">联系我 <span>↗</span></a>
-                <a href="#resume">简历&amp;作品集 <span>↗</span></a>
+                <a href="${portfolioInterviewData.actions.resume.url}" target="_blank" rel="noopener">简历 <span>↗</span></a>
                 <a href="#about">关于我 <span>↗</span></a>
               </div>
             </div>
@@ -111,12 +110,12 @@ function mountHomeIntro(frame, featured) {
         </div>
         <form class="intro-question">
           <span class="intro-prompt" aria-hidden="true">›_</span>
-          <input type="text" aria-label="向宋冰艳提问" placeholder="作品集智能导览：了解项目或设计经历……" maxlength="220" autocomplete="off">
+          <input type="text" aria-label="向宋冰艳提问" placeholder="问问冰艳的作品或设计经历……" maxlength="220" autocomplete="off">
           <button type="submit" aria-label="发送问题" disabled>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </form>
-        <p class="intro-credit">5 年 UI/UX 设计经验 · AI 产品 · APP / Web / 桌面端 / 智能硬件 · 0–1 独立设计</p>
+        <p class="intro-credit">5 年设计经验 · 50 余个项目上线</p>
         <p class="intro-chat-note" hidden>回复来自我的作品集资料。<a href="#contact">联系我 ↗</a></p>
         <span class="intro-sr" role="status" aria-atomic="true"></span>
       </div>
@@ -141,7 +140,7 @@ function mountHomeIntro(frame, featured) {
   let previous = null;
 
   function projectLink(project) {
-    if (!projects.some(([id]) => id === project)) return {label: '浏览全部作品', href: '#projects/all'};
+    if (!projects.some(([id]) => id === project)) return {label: '查看精选作品', href: '#home/featured'};
     return {label: '查看项目', href: '#project/' + project};
   }
   function entryAnswer(entry, explicitProject) {
@@ -155,11 +154,8 @@ function mountHomeIntro(frame, featured) {
     }
     const links = entry.actions.map(action => {
       const item = portfolioInterviewData.actions[action];
-      if (action === 'projects') return project ? projectLink(project) : {label: showPortfolio ? '浏览全部作品' : item.label, href: '#projects'};
-      if (action === 'resume') return {label: item.label, href: item.url};
-      const url = new URL(item.url);
-      const internal = url.origin === location.origin && url.pathname === location.pathname;
-      return {label: item.label, href: internal ? (url.hash || url.pathname + url.search) : item.url};
+      if (action === 'projects') return project ? projectLink(project) : {label: showPortfolio ? '查看精选作品' : item.label, href: '#home/featured'};
+      return {label: item.label, href: item.url};
     });
     if (entry.id === 'Q007') links.push({label:'看我的设计工作流', href:'#about/workflows'});
     return {text:entry.answer, links, next:entry.follow_ups, project, showPortfolio};
@@ -282,6 +278,12 @@ function mountHomeIntro(frame, featured) {
       button.dataset.question = id;
       return button;
     });
+    if (!home) {
+      const more = el('button', 'intro-more-questions', '返回热门问题');
+      more.type = 'button';
+      more.dataset.home = '';
+      buttons.push(more);
+    }
     topics.replaceChildren(...buttons);
     topics.setAttribute('aria-label', home ? '热门问题' : '继续追问');
   }
@@ -300,7 +302,7 @@ function mountHomeIntro(frame, featured) {
     syncControls();
     followThread();
   }
-  function ask(question, answer, typed = false) {
+  function ask(question, answer) {
     if (thinking || !question) return;
     openChat();
     pinned = true;
@@ -363,7 +365,7 @@ function mountHomeIntro(frame, featured) {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const question = input.value.trim();
-    if (question && !thinking) ask(question, answerFor(question), true);
+    if (question && !thinking) ask(question, answerFor(question));
   });
   hero.addEventListener('keydown', event => {
     if (focused && event.key === 'Escape' && !event.isComposing) { event.preventDefault(); closeChat(); }
